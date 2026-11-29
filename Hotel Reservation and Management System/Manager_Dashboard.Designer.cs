@@ -347,7 +347,7 @@
             Controls.Add(pnlDashboardCard);
             ForeColor = Color.Black;
             Name = "Manager_Dashboard";
-            Text = "Manager Dashboard";
+            Text = "Admin Dashboard";
             Resize += Manager_Dashboard_Resize;
             pnlDashboardCard.ResumeLayout(false);
             pnlDashboardCard.PerformLayout();
