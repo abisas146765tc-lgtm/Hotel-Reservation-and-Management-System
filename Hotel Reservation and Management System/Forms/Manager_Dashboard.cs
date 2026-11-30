@@ -17,6 +17,53 @@ namespace Hotel_Reservation_and_Management_System
         {
             InitializeComponent();
 
+        private void btnRateManagement_Click(object sender, EventArgs e)
+        {
+            var rateForm = new RateManagement();
+            rateForm.ShowDialog();
+        }
+
+        private void btnReports_Click(object sender, EventArgs e)
+        {
+            var reportsForm = new Reports();
+            reportsForm.ShowDialog();
+        }
+
+        private void btnNewReservation_Click(object sender, EventArgs e)
+        {
+            var newResForm = new NewReservation();
+            newResForm.ShowDialog();
+        }
+
+        private void btnCheckIn_Click(object sender, EventArgs e)
+        {
+            var checkInForm = new CheckIn();
+            checkInForm.ShowDialog();
+        }
+
+        private void btnCheckOut_Click(object sender, EventArgs e)
+        {
+            var checkOutForm = new CheckOut();
+            checkOutForm.ShowDialog();
+        }
+
+        private void btnSearchReservation_Click(object sender, EventArgs e)
+        {
+            var searchResForm = new SearchReservation();
+            searchResForm.ShowDialog();
+        }
+
+        private void btnGuestRecords_Click(object sender, EventArgs e)
+        {
+            var guestRecordsForm = new GuestRecords();
+            guestRecordsForm.ShowDialog();
+        }
+
+        private void btnBilling_Click(object sender, EventArgs e)
+        {
+            var billingForm = new Billing();
+            billingForm.ShowDialog();
+        }
             // Frosted glass + rounded corners on the main card
             pnlDashboardCard.BackColor = Color.FromArgb(45, 255, 255, 255);
             RoundControl(pnlDashboardCard, 30);

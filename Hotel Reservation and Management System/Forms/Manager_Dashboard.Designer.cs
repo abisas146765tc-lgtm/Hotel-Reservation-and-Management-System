@@ -251,6 +251,7 @@
             btnSearchReservation.Text = "Search Reservation";
             btnSearchReservation.TextImageRelation = TextImageRelation.ImageAboveText;
             btnSearchReservation.UseVisualStyleBackColor = false;
+            btnSearchReservation.Click += btnSearchReservation_Click;
             // 
             // btnCheckout
             // 
@@ -302,6 +303,7 @@
             btnNewReservation.Text = "New Reservation";
             btnNewReservation.TextImageRelation = TextImageRelation.ImageAboveText;
             btnNewReservation.UseVisualStyleBackColor = false;
+            btnNewReservation.Click += btnNewReservation_Click;
             // 
             // pnlDashboardDivider
             // 
