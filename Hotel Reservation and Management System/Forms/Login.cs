@@ -188,7 +188,10 @@ namespace Hotel_Reservation_and_Management_System
             this.Hide();
         }
 
-  
+        private void frmLogin_Load_1(object sender, EventArgs e)
+        {
+
+        }
     }
 
 }

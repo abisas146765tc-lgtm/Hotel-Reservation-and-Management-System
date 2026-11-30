@@ -51,12 +51,12 @@
             // 
             lblNameLogin.AutoSize = true;
             lblNameLogin.BackColor = Color.Transparent;
-            lblNameLogin.Font = new Font("Showcard Gothic", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblNameLogin.Font = new Font("Microsoft Sans Serif", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblNameLogin.ForeColor = Color.White;
             lblNameLogin.Location = new Point(44, 42);
             lblNameLogin.Margin = new Padding(4, 0, 4, 0);
             lblNameLogin.Name = "lblNameLogin";
-            lblNameLogin.Size = new Size(248, 54);
+            lblNameLogin.Size = new Size(149, 36);
             lblNameLogin.TabIndex = 0;
             lblNameLogin.Text = "StaySync";
             lblNameLogin.Click += label1_Click;
@@ -70,7 +70,7 @@
             lblTagline.Location = new Point(55, 96);
             lblTagline.Name = "lblTagline";
             lblTagline.RightToLeft = RightToLeft.Yes;
-            lblTagline.Size = new Size(529, 29);
+            lblTagline.Size = new Size(349, 20);
             lblTagline.TabIndex = 1;
             lblTagline.Text = "Seamless reservations, smarter hotel operations";
             lblTagline.TextAlign = ContentAlignment.TopCenter;
@@ -127,7 +127,7 @@
             cmbRole.Items.AddRange(new object[] { "Super Admin", "Front Desk" });
             cmbRole.Location = new Point(4, 15);
             cmbRole.Name = "cmbRole";
-            cmbRole.Size = new Size(293, 30);
+            cmbRole.Size = new Size(293, 23);
             cmbRole.TabIndex = 0;
             cmbRole.TabStop = false;
             cmbRole.SelectedIndexChanged += cmbRole_SelectedIndexChanged;
@@ -152,7 +152,7 @@
             lblEye.Font = new Font("Segoe UI Symbol", 9F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblEye.Location = new Point(267, 20);
             lblEye.Name = "lblEye";
-            lblEye.Size = new Size(30, 25);
+            lblEye.Size = new Size(19, 15);
             lblEye.TabIndex = 1;
             lblEye.Text = "👁";
             lblEye.Click += lblEye_Click;
@@ -162,7 +162,7 @@
             txtPassword.Location = new Point(3, 20);
             txtPassword.Name = "txtPassword";
             txtPassword.PlaceholderText = "Enter Password";
-            txtPassword.Size = new Size(294, 28);
+            txtPassword.Size = new Size(294, 21);
             txtPassword.TabIndex = 0;
             txtPassword.TabStop = false;
             txtPassword.UseSystemPasswordChar = true;
@@ -186,7 +186,7 @@
             txtUsername.Location = new Point(3, 15);
             txtUsername.Name = "txtUsername";
             txtUsername.PlaceholderText = "Enter Username";
-            txtUsername.Size = new Size(294, 28);
+            txtUsername.Size = new Size(294, 21);
             txtUsername.TabIndex = 0;
             txtUsername.TabStop = false;
             txtUsername.Enter += txtUsername_Enter;
@@ -197,12 +197,12 @@
             lblLoginInpnl.Anchor = AnchorStyles.None;
             lblLoginInpnl.AutoSize = true;
             lblLoginInpnl.BackColor = Color.Transparent;
-            lblLoginInpnl.Font = new Font("Showcard Gothic", 12F, FontStyle.Bold);
+            lblLoginInpnl.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Bold);
             lblLoginInpnl.ForeColor = SystemColors.Control;
             lblLoginInpnl.Location = new Point(185, 38);
             lblLoginInpnl.Margin = new Padding(4, 0, 4, 0);
             lblLoginInpnl.Name = "lblLoginInpnl";
-            lblLoginInpnl.Size = new Size(87, 30);
+            lblLoginInpnl.Size = new Size(64, 20);
             lblLoginInpnl.TabIndex = 0;
             lblLoginInpnl.Text = "LOGIN";
             // 
@@ -212,7 +212,7 @@
             AutoSize = true;
             BackgroundImage = (Image)resources.GetObject("$this.BackgroundImage");
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1384, 644);
+            ClientSize = new Size(1370, 661);
             Controls.Add(pnlTitle);
             Controls.Add(lblTagline);
             Controls.Add(lblNameLogin);
@@ -222,6 +222,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Login";
             WindowState = FormWindowState.Maximized;
+            Load += frmLogin_Load_1;
             Shown += frmLogin_Shown;
             Resize += frmLogin_Resize;
             pnlTitle.ResumeLayout(false);
