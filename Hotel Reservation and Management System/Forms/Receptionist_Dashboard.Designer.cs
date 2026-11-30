@@ -173,6 +173,7 @@
             btnlogoutReceptionist.TabIndex = 7;
             btnlogoutReceptionist.Text = "⍈ Logout";
             btnlogoutReceptionist.UseVisualStyleBackColor = false;
+            btnlogoutReceptionist.Click += btnlogoutReceptionist_Click;
             // 
             // lblTaglineDashboardReceptionist
             // 
@@ -220,6 +221,7 @@
             // 
             AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
+            AutoSize = true;
             BackColor = SystemColors.ButtonHighlight;
             BackgroundImage = Properties.Resources.artistic_blurry_colorful_wallpaper_background;
             BackgroundImageLayout = ImageLayout.Stretch;
@@ -236,6 +238,7 @@
             Name = "Receptionist_Dashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Receptionist";
+            WindowState = FormWindowState.Maximized;
             Load += Receptionist_Dashboard_Load;
             pnlDashboardCardReceptionist.ResumeLayout(false);
             pnlDashboardCardReceptionist.PerformLayout();

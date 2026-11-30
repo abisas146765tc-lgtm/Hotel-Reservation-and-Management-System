@@ -87,6 +87,7 @@
             btnlogout.TabIndex = 3;
             btnlogout.Text = "⍈ Logout";
             btnlogout.UseVisualStyleBackColor = false;
+            btnlogout.Click += btnlogout_Click;
             // 
             // pnlDashboardCard
             // 
@@ -338,6 +339,7 @@
             // Manager_Dashboard
             // 
             AutoScaleMode = AutoScaleMode.None;
+            AutoSize = true;
             BackgroundImage = Properties.Resources.artistic_blurry_colorful_wallpaper_background;
             BackgroundImageLayout = ImageLayout.Stretch;
             ClientSize = new Size(1384, 735);
@@ -347,7 +349,9 @@
             Controls.Add(pnlDashboardCard);
             ForeColor = Color.Black;
             Name = "Manager_Dashboard";
+            StartPosition = FormStartPosition.CenterScreen;
             Text = "Admin Dashboard";
+            WindowState = FormWindowState.Maximized;
             Resize += Manager_Dashboard_Resize;
             pnlDashboardCard.ResumeLayout(false);
             pnlDashboardCard.PerformLayout();

@@ -55,5 +55,31 @@ namespace Hotel_Reservation_and_Management_System
             int centerY = (this.ClientSize.Height - pnlDashboardCard.Height) / 2 + 30;
             pnlDashboardCard.Top = Math.Max(120, centerY);
         }
+
+        private void btnRoomManagement_Click(object sender, EventArgs e)
+        {
+            var roomForm = new RoomManagement();
+            roomForm.ShowDialog();
+        }
+
+        private void btnUserManagement_Click(object sender, EventArgs e)
+        {
+            var userForm = new UserManagement();
+            userForm.ShowDialog();
+        }
+
+        private void btnlogout_Click(object sender, EventArgs e)
+        {
+         DialogResult result = MessageBox.Show(
+            "Are you sure you want to log out?",
+            "Confirm Logout",
+            MessageBoxButtons.YesNo,
+            MessageBoxIcon.Question);
+
+            if (result == DialogResult.Yes)
+            {
+                this.Close(); // Triggers FormClosed in Login.cs, clears fields, and shows Login again!
+            }
+        }
     }
 }
