@@ -5,7 +5,6 @@ namespace Hotel_Reservation_and_Management_System
     internal static class Program
     {
         /// <summary>
-        ///  The main entry point for the application.
         /// </summary>
         [STAThread]
         static void Main()
@@ -15,7 +14,9 @@ namespace Hotel_Reservation_and_Management_System
             ApplicationConfiguration.Initialize();
 
             try { UserRepository.EnsureDefaultAdmin(); }
-            catch{ MessageBox.Show("Cannot connect to database"); }
+            catch (Exception ex)
+            { MessageBox.Show(ex.Message); }
+
             Application.Run(new frmLogin());
         }
     }

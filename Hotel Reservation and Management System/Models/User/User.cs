@@ -9,7 +9,14 @@ namespace Hotel_Reservation_and_Management_System.Models.User
     public class User
     {
         public int UserId { get; set; }
-        public string Username { get; set; } = "";
-        public string Role { get; set; } = "";
+        public string EmployeeId { get; set; } = string.Empty;
+        public string Username { get; set; } = string.Empty;
+        public string FirstName { get; set; } = string.Empty;
+        public string? MiddleName { get; set; }
+        public string LastName { get; set; } = string.Empty;
+        public string? Email { get; set; }
+        public DateTime? Birthday { get; set; }
+        public string Role { get; set; } = string.Empty;
+        public bool IsActive { get; set; }
     }
 }

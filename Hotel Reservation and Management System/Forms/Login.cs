@@ -1,14 +1,16 @@
-﻿using System;
+﻿using Hotel_Reservation_and_Management_System;
+using Hotel_Reservation_and_Management_System.Data;
+using System;
 using System.Collections.Generic;
 using System.ComponentModel;
 using System.Data;
 using System.Drawing;
+using System.Drawing.Drawing2D;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
-using System.Drawing.Drawing2D;
-using Hotel_Reservation_and_Management_System.Data;
+using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
 
 namespace Hotel_Reservation_and_Management_System
 {
@@ -131,34 +133,62 @@ namespace Hotel_Reservation_and_Management_System
 
         private void btnLogin_Click(object sender, EventArgs e)
         {
-            string username = txtUsername.Text.Trim();
-            string password = txtPassword.Text;
+            string selectedRole = cmbRole.SelectedItem?.ToString().Trim();
 
-            if (username == "" || password == "")
+            if (string.IsNullOrEmpty(selectedRole))
             {
-                MessageBox.Show("Please enter both username and password.", "Login Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                MessageBox.Show("Please select a role.", "No Role Selected", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
-            try
-            {
-                var user = UserRepository.Authenticate(username, password);
 
-                if (user == null)
-                {
-                    MessageBox.Show("Invalid username or password.");
-                    txtPassword.Clear();
-                    txtPassword.Focus();
-                    return;
-                }
-                Form next = user.Role == "Manager" ? new Manager_Dashboard() : new Receptionist_Dashboard();
-                next.FormClosed += (s, args) => Application.Exit();
-                next.Show();
-                this.Hide();
-            }
-            catch (Microsoft.Data.SqlClient.SqlException)
+            string username = txtUsername.Text;
+            string password = txtPassword.Text;
+
+            if (string.IsNullOrWhiteSpace(username) || username == "Enter Username" ||
+           string.IsNullOrWhiteSpace(password) || password == "Enter Password")
+
             {
-                MessageBox.Show("Cannot connect to the database.");
+                MessageBox.Show("Please enter both username and password.", "Input Required", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
             }
+
+            var user = UserRepository.Authenticate(username, password);
+            if (user == null || user.Role != selectedRole)
+
+            {
+                MessageBox.Show("Invalid credentials or role selection.", "Login Failed", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
+
+            Form nextForm = null;
+
+            switch (selectedRole)
+            {
+                case "Super Admin":
+                    nextForm = new Manager_Dashboard();
+                    break;
+
+                case "Front Desk":
+                    nextForm = new Receptionist_Dashboard();
+                    break;
+
+                default:
+                    MessageBox.Show("Unknown role selected.", "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                    return;
+            }
+
+            nextForm.FormClosed += (s, args) =>
+            {
+                txtUsername.Clear();
+                txtPassword.Clear();
+                cmbRole.SelectedIndex = -1;
+                this.Show();
+            };
+            nextForm.Show();
+            this.Hide();
         }
+
+  
     }
+
 }

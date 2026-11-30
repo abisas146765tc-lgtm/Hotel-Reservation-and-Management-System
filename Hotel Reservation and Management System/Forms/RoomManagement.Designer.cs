@@ -361,26 +361,32 @@ namespace Hotel_Reservation_and_Management_System
             dgvRooms.CellClick += dgvRooms_CellClick;
 
             colRoomNumber.HeaderText = "Room #";
+            colRoomNumber.MinimumWidth = 8;
             colRoomNumber.Name = "colRoomNumber";
             colRoomNumber.FillWeight = 70;
 
             colRoomType.HeaderText = "Type";
+            colRoomType.MinimumWidth = 8;
             colRoomType.Name = "colRoomType";
             colRoomType.FillWeight = 80;
 
             colStatus.HeaderText = "Status";
+            colStatus.MinimumWidth = 8;
             colStatus.Name = "colStatus";
             colStatus.FillWeight = 90;
 
             colCapacity.HeaderText = "Capacity";
+            colCapacity.MinimumWidth = 8;
             colCapacity.Name = "colCapacity";
             colCapacity.FillWeight = 70;
 
             colPrice.HeaderText = "Price/Night";
+            colPrice.MinimumWidth = 8;
             colPrice.Name = "colPrice";
             colPrice.FillWeight = 85;
 
             colDescription.HeaderText = "Description";
+            colDescription.MinimumWidth = 8;
             colDescription.Name = "colDescription";
             colDescription.FillWeight = 140;
 
@@ -397,6 +403,7 @@ namespace Hotel_Reservation_and_Management_System
             ClientSize = new System.Drawing.Size(1200, 720);
             Controls.Add(pnlBody);
             Controls.Add(pnlHeader);
+            Margin = new Padding(4);
             Name = "RoomManagement";
             Text = "Room Management — StaySync";
             Load += RoomManagement_Load;

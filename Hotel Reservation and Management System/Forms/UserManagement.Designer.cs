@@ -413,26 +413,32 @@ namespace Hotel_Reservation_and_Management_System
             dgvUsers.CellClick += dgvUsers_CellClick;
 
             colId.HeaderText = "ID";
+            colId.MinimumWidth = 8;
             colId.Name = "colId";
             colId.FillWeight = 40;
 
             colUsername.HeaderText = "Username";
+            colUsername.MinimumWidth = 8;
             colUsername.Name = "colUsername";
             colUsername.FillWeight = 80;
 
             colFullName.HeaderText = "Full Name";
+            colFullName.MinimumWidth = 8;
             colFullName.Name = "colFullName";
             colFullName.FillWeight = 100;
 
             colEmail.HeaderText = "Email";
+            colEmail.MinimumWidth = 8;
             colEmail.Name = "colEmail";
             colEmail.FillWeight = 130;
 
             colRole.HeaderText = "Role";
+            colRole.MinimumWidth = 8;
             colRole.Name = "colRole";
             colRole.FillWeight = 90;
 
             colStatus.HeaderText = "Status";
+            colStatus.MinimumWidth = 8;
             colStatus.Name = "colStatus";
             colStatus.FillWeight = 70;
 
@@ -449,6 +455,7 @@ namespace Hotel_Reservation_and_Management_System
             ClientSize = new System.Drawing.Size(1200, 720);
             Controls.Add(pnlBody);
             Controls.Add(pnlHeader);
+            Margin = new Padding(4);
             Name = "UserManagement";
             Text = "User Management — StaySync";
             Load += UserManagement_Load;
