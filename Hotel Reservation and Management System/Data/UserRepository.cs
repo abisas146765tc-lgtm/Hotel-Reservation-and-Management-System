@@ -72,7 +72,7 @@ namespace Hotel_Reservation_and_Management_System.Data
             command.Parameters.AddWithValue("@r", role);
 
             connection.Open();
-            command.ExecuteNonQuery();
+            command.ExecuteNonQuery();  
         }
 
         // Overload kept so any existing 3-argument calls still compile without errors

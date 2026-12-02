@@ -222,6 +222,7 @@
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Login";
             WindowState = FormWindowState.Maximized;
+            Load += frmLogin_Load_1;
             Shown += frmLogin_Shown;
             Resize += frmLogin_Resize;
             pnlTitle.ResumeLayout(false);

@@ -70,16 +70,21 @@ namespace Hotel_Reservation_and_Management_System
 
         private void btnlogout_Click(object sender, EventArgs e)
         {
-         DialogResult result = MessageBox.Show(
-            "Are you sure you want to log out?",
-            "Confirm Logout",
-            MessageBoxButtons.YesNo,
-            MessageBoxIcon.Question);
+            DialogResult result = MessageBox.Show(
+               "Are you sure you want to log out?",
+               "Confirm Logout",
+               MessageBoxButtons.YesNo,
+               MessageBoxIcon.Question);
 
             if (result == DialogResult.Yes)
             {
                 this.Close(); // Triggers FormClosed in Login.cs, clears fields, and shows Login again!
             }
+        }
+
+        private void navNewReservation_Click(object sender, EventArgs e)
+        {
+
         }
     }
 }
