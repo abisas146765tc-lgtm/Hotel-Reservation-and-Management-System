@@ -36,8 +36,6 @@ namespace Hotel_Reservation_and_Management_System
             cmbStatus = new ComboBox();
             lblCapacity = new Label();
             nudCapacity = new NumericUpDown();
-            lblPrice = new Label();
-            txtPrice = new TextBox();
             lblDescription = new Label();
             txtDescription = new TextBox();
             tlpButtons = new TableLayoutPanel();
@@ -51,7 +49,6 @@ namespace Hotel_Reservation_and_Management_System
             colRoomType = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
             colCapacity = new DataGridViewTextBoxColumn();
-            colPrice = new DataGridViewTextBoxColumn();
             colDescription = new DataGridViewTextBoxColumn();
             pnlSearchBar = new Panel();
             txtSearch = new TextBox();
@@ -178,8 +175,6 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.Controls.Add(cmbStatus, 0, 5);
             pnlFormFields.Controls.Add(lblCapacity, 0, 6);
             pnlFormFields.Controls.Add(nudCapacity, 0, 7);
-            pnlFormFields.Controls.Add(lblPrice, 0, 8);
-            pnlFormFields.Controls.Add(txtPrice, 0, 9);
             pnlFormFields.Controls.Add(lblDescription, 0, 10);
             pnlFormFields.Controls.Add(txtDescription, 0, 11);
             pnlFormFields.Dock = DockStyle.Top;
@@ -194,8 +189,8 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 38F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 49F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 15F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 26F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 96F));
             pnlFormFields.Size = new Size(398, 442);
@@ -294,28 +289,6 @@ namespace Hotel_Reservation_and_Management_System
             nudCapacity.Size = new Size(392, 26);
             nudCapacity.TabIndex = 7;
             nudCapacity.Value = new decimal(new int[] { 1, 0, 0, 0 });
-            // 
-            // lblPrice
-            // 
-            lblPrice.Dock = DockStyle.Fill;
-            lblPrice.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblPrice.ForeColor = Color.FromArgb(80, 80, 80);
-            lblPrice.Location = new Point(3, 256);
-            lblPrice.Name = "lblPrice";
-            lblPrice.Size = new Size(392, 26);
-            lblPrice.TabIndex = 8;
-            lblPrice.Text = "Price Per Night ($)";
-            lblPrice.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // txtPrice
-            // 
-            txtPrice.Dock = DockStyle.Fill;
-            txtPrice.Font = new Font("Segoe UI", 10.5F);
-            txtPrice.Location = new Point(3, 285);
-            txtPrice.Name = "txtPrice";
-            txtPrice.PlaceholderText = "e.g. 120.00";
-            txtPrice.Size = new Size(392, 26);
-            txtPrice.TabIndex = 9;
             // 
             // lblDescription
             // 
@@ -459,7 +432,7 @@ namespace Hotel_Reservation_and_Management_System
             dgvRooms.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRooms.ColumnHeadersHeight = 42;
             dgvRooms.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvRooms.Columns.AddRange(new DataGridViewColumn[] { colRoomNumber, colRoomType, colStatus, colCapacity, colPrice, colDescription });
+            dgvRooms.Columns.AddRange(new DataGridViewColumn[] { colRoomNumber, colRoomType, colStatus, colCapacity, colDescription });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -514,14 +487,6 @@ namespace Hotel_Reservation_and_Management_System
             colCapacity.MinimumWidth = 8;
             colCapacity.Name = "colCapacity";
             colCapacity.ReadOnly = true;
-            // 
-            // colPrice
-            // 
-            colPrice.FillWeight = 85F;
-            colPrice.HeaderText = "Price/Night";
-            colPrice.MinimumWidth = 8;
-            colPrice.Name = "colPrice";
-            colPrice.ReadOnly = true;
             // 
             // colDescription
             // 
@@ -626,8 +591,6 @@ namespace Hotel_Reservation_and_Management_System
         private ComboBox cmbStatus;
         private Label lblCapacity;
         private NumericUpDown nudCapacity;
-        private Label lblPrice;
-        private TextBox txtPrice;
         private Label lblDescription;
         private TextBox txtDescription;
         private TableLayoutPanel tlpButtons;
@@ -645,7 +608,6 @@ namespace Hotel_Reservation_and_Management_System
         private DataGridViewTextBoxColumn colRoomType;
         private DataGridViewTextBoxColumn colStatus;
         private DataGridViewTextBoxColumn colCapacity;
-        private DataGridViewTextBoxColumn colPrice;
         private DataGridViewTextBoxColumn colDescription;
     }
 }
