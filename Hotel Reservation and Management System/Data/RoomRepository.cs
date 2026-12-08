@@ -9,26 +9,26 @@ using Microsoft.Data.SqlClient;
 
 namespace Hotel_Reservation_and_Management_System.Data
 {
-    public class RoomRepository : IRoomRepository
+    public class RoomRepository : IRoomRepository //Implements IRoomRepository and performs Database operations
     {
         // GET ALL ROOMS
-        public List<Room> GetAllRooms()
+        public List<Room> GetAllRooms() //retrieves all rooms from the database
         {
-            List<Room> rooms = new();
+            List<Room> rooms = new(); //Creates a new list that will hold room objects
 
-            using var connection = Database.GetConnection();
+            using var connection = Database.GetConnection(); //request connection to the database
 
-            string query = "SELECT * FROM Rooms";
+            string query = "SELECT * FROM Rooms"; //tells sql to retrieve all records from the Rooms table
 
-            using var command = new SqlCommand(query, connection);
+            using var command = new SqlCommand(query, connection); //Prepares sql command using database connection
 
-            connection.Open();
+            connection.Open(); //Open connection to the database
 
-            using var reader = command.ExecuteReader();
+            using var reader = command.ExecuteReader(); //executes the query and gives reader that can read the returned records
 
-            while (reader.Read())
+            while (reader.Read()) //read database records at a time.
             {
-                rooms.Add(MapRoom(reader));
+                rooms.Add(MapRoom(reader)); //convert current database record into C# Room object and puts it inside the list
             }
 
             return rooms;
@@ -37,24 +37,27 @@ namespace Hotel_Reservation_and_Management_System.Data
         // GET ROOM BY ID
         public Room? GetById(int roomId)
         {
-            using var connection = Database.GetConnection();
+            using var connection = Database.GetConnection(); //request connection to the database
 
-            string query = "SELECT * FROM Rooms WHERE RoomId = @id";
+            string query = "SELECT * FROM Rooms WHERE RoomId = @id"; //Why @id instead of roomId directly?
+                                                                     //Because we are using parameterized queries to prevent SQL injection attacks.
+                                                                     //The @id is a placeholder for the actual value that will be provided later.
 
-            using var command = new SqlCommand(query, connection);
+            using var command = new SqlCommand(query, connection); //prepares sql command to be executed using the database connection
 
-            command.Parameters.AddWithValue("@id", roomId);
+            command.Parameters.AddWithValue("@id", roomId);//supplies actual value for @id. If roomId is 2,
+                                                           //parameter @id will be replaced with 2 when the query is executed.
 
-            connection.Open();
+            connection.Open();//opens the connection to the database
 
-            using var reader = command.ExecuteReader();
+            using var reader = command.ExecuteReader(); //executes the query and gives reader that can read the returned records
 
-            if (reader.Read())
+            if (reader.Read()) //if a record is found, read it and convert it into a Room object
             {
-                return MapRoom(reader);
+                return MapRoom(reader);//convert current database record into C# Room object and return it
             }
 
-            return null;
+            return null; //if no record is found, return null
         }
 
         // SEARCH ROOMS
@@ -87,34 +90,31 @@ namespace Hotel_Reservation_and_Management_System.Data
             return rooms;
         }
 
-        // GET AVAILABLE ROOMS
+        // GET AVAILABLE ROOMS - temporarily not used, but will be used in the future for booking rooms
         public List<Room> GetAvailableRooms(
             DateTime checkIn,
             DateTime checkOut)
         {
-            List<Room> rooms = new();
+            List<Room> rooms = new(); //Creates a new list that will hold room objects
 
-            using var connection = Database.GetConnection();
+            using var connection = Database.GetConnection(); //request connection to the database
 
-            // Temporary: retrieves rooms marked Available.
-            // Reservation date checking will be added later.
+            string query = @"
+            SELECT * FROM Rooms 
+            Where Status = 'Available'";//tells sql to retrieve all records that are available from the Rooms table
 
-                string query = @"
-            SELECT * FROM Rooms
-            WHERE RoomStatus = 'Available'";
+            using var command = new SqlCommand(query, connection); //prepares the sql command to be executed using the database connection
 
-            using var command = new SqlCommand(query, connection);
+            connection.Open(); //opens the connection to the database
 
-            connection.Open();
+            using var reader = command.ExecuteReader(); //executes the query and gives reader that can read the returned records
 
-            using var reader = command.ExecuteReader();
-
-            while (reader.Read())
+            while (reader.Read()) //read database records at a time.
             {
-                rooms.Add(MapRoom(reader));
+                rooms.Add(MapRoom(reader)); //convert current database into C# Room object and puts it inside the list
             }
 
-            return rooms;
+            return rooms; //sends the list of rooms back to the caller
         }
 
         // ADD ROOM

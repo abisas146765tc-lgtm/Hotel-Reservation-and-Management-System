@@ -18,5 +18,7 @@ namespace Hotel_Reservation_and_Management_System.Interface
         void UpdateRoom(Room room);
         void DeleteRoom(int roomId);
 
+
+
     }
 }

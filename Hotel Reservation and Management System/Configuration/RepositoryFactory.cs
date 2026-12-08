@@ -12,7 +12,7 @@ namespace Hotel_Reservation_and_Management_System.Configuration
     {
         public static IRoomRepository CreateRoomRepository()
         {
-            return new RoomRepository();
+            return new RoomRepository(); //Creates a RoomRepository object and returns it as an IRoomRepository interface
         }
     }
 }
