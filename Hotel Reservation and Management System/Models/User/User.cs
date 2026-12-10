@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Hotel_Reservation_and_Management_System.Models.User
 {
-    public class User
+    public abstract class User
     {
         public int UserId { get; set; }
         public string EmployeeId { get; set; } = string.Empty;

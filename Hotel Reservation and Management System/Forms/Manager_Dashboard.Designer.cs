@@ -69,13 +69,13 @@
             // 
             lblTaglineDashboard.AutoSize = true;
             lblTaglineDashboard.BackColor = Color.Transparent;
-            lblTaglineDashboard.Font = new Font("Segoe UI Variable Display", 9F);
+            lblTaglineDashboard.Font = new Font("Microsoft Sans Serif", 9F);
             lblTaglineDashboard.ForeColor = Color.White;
             lblTaglineDashboard.Location = new Point(22, 69);
             lblTaglineDashboard.MaximumSize = new Size(210, 0);
             lblTaglineDashboard.Name = "lblTaglineDashboard";
             lblTaglineDashboard.RightToLeft = RightToLeft.No;
-            lblTaglineDashboard.Size = new Size(205, 48);
+            lblTaglineDashboard.Size = new Size(206, 30);
             lblTaglineDashboard.TabIndex = 1;
             lblTaglineDashboard.Text = "Seamless reservation, smarter hotel operations";
             // 
@@ -340,11 +340,11 @@
             // 
             lblStaySyncDashboard.AutoSize = true;
             lblStaySyncDashboard.BackColor = Color.Transparent;
-            lblStaySyncDashboard.Font = new Font("Showcard Gothic", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStaySyncDashboard.Font = new Font("Microsoft Sans Serif", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStaySyncDashboard.ForeColor = Color.White;
             lblStaySyncDashboard.Location = new Point(0, 9);
             lblStaySyncDashboard.Name = "lblStaySyncDashboard";
-            lblStaySyncDashboard.Size = new Size(248, 54);
+            lblStaySyncDashboard.Size = new Size(149, 36);
             lblStaySyncDashboard.TabIndex = 0;
             lblStaySyncDashboard.Text = "StaySync";
             // 
@@ -410,7 +410,7 @@
             navDashboard.FlatAppearance.BorderSize = 0;
             navDashboard.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navDashboard.FlatStyle = FlatStyle.Flat;
-            navDashboard.Font = new Font("Segoe UI Variable Display", 9F);
+            navDashboard.Font = new Font("Microsoft Sans Serif", 9F);
             navDashboard.ForeColor = Color.FromArgb(226, 232, 240);
             navDashboard.Image = Properties.Resources.dashboard;
             navDashboard.ImageAlign = ContentAlignment.MiddleLeft;
@@ -431,7 +431,7 @@
             navNewReservation.FlatAppearance.BorderSize = 0;
             navNewReservation.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navNewReservation.FlatStyle = FlatStyle.Flat;
-            navNewReservation.Font = new Font("Segoe UI Variable Display", 9F);
+            navNewReservation.Font = new Font("Microsoft Sans Serif", 9F);
             navNewReservation.ForeColor = Color.FromArgb(226, 232, 240);
             navNewReservation.Image = Properties.Resources.new_reservation;
             navNewReservation.ImageAlign = ContentAlignment.MiddleLeft;
@@ -444,7 +444,7 @@
             navNewReservation.TextAlign = ContentAlignment.MiddleLeft;
             navNewReservation.TextImageRelation = TextImageRelation.ImageBeforeText;
             navNewReservation.UseVisualStyleBackColor = false;
-            navNewReservation.Click += navNewReservation_Click;
+            navNewReservation.Click += btnNewReservation_Click;
             // 
             // navCheckIn
             // 
@@ -453,7 +453,7 @@
             navCheckIn.FlatAppearance.BorderSize = 0;
             navCheckIn.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navCheckIn.FlatStyle = FlatStyle.Flat;
-            navCheckIn.Font = new Font("Segoe UI Variable Display", 9F);
+            navCheckIn.Font = new Font("Microsoft Sans Serif", 9F);
             navCheckIn.ForeColor = Color.FromArgb(226, 232, 240);
             navCheckIn.Image = Properties.Resources.check_in;
             navCheckIn.ImageAlign = ContentAlignment.MiddleLeft;
@@ -466,6 +466,7 @@
             navCheckIn.TextAlign = ContentAlignment.MiddleLeft;
             navCheckIn.TextImageRelation = TextImageRelation.ImageBeforeText;
             navCheckIn.UseVisualStyleBackColor = false;
+            navCheckIn.Click += btnCheckIn_Click;
             // 
             // navCheckout
             // 
@@ -474,7 +475,7 @@
             navCheckout.FlatAppearance.BorderSize = 0;
             navCheckout.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navCheckout.FlatStyle = FlatStyle.Flat;
-            navCheckout.Font = new Font("Segoe UI Variable Display", 9F);
+            navCheckout.Font = new Font("Microsoft Sans Serif", 9F);
             navCheckout.ForeColor = Color.FromArgb(226, 232, 240);
             navCheckout.Image = Properties.Resources.check_out;
             navCheckout.ImageAlign = ContentAlignment.MiddleLeft;
@@ -487,6 +488,7 @@
             navCheckout.TextAlign = ContentAlignment.MiddleLeft;
             navCheckout.TextImageRelation = TextImageRelation.ImageBeforeText;
             navCheckout.UseVisualStyleBackColor = false;
+            navCheckout.Click += btnCheckOut_Click;
             // 
             // navSearchReservation
             // 
@@ -495,7 +497,7 @@
             navSearchReservation.FlatAppearance.BorderSize = 0;
             navSearchReservation.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navSearchReservation.FlatStyle = FlatStyle.Flat;
-            navSearchReservation.Font = new Font("Segoe UI Variable Display", 9F);
+            navSearchReservation.Font = new Font("Microsoft Sans Serif", 9F);
             navSearchReservation.ForeColor = Color.FromArgb(226, 232, 240);
             navSearchReservation.Image = Properties.Resources.search_reservations;
             navSearchReservation.ImageAlign = ContentAlignment.MiddleLeft;
@@ -508,6 +510,7 @@
             navSearchReservation.TextAlign = ContentAlignment.MiddleLeft;
             navSearchReservation.TextImageRelation = TextImageRelation.ImageBeforeText;
             navSearchReservation.UseVisualStyleBackColor = false;
+            navSearchReservation.Click += btnSearchReservation_Click;
             // 
             // navGuestRecords
             // 
@@ -516,7 +519,7 @@
             navGuestRecords.FlatAppearance.BorderSize = 0;
             navGuestRecords.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navGuestRecords.FlatStyle = FlatStyle.Flat;
-            navGuestRecords.Font = new Font("Segoe UI Variable Display", 9F);
+            navGuestRecords.Font = new Font("Microsoft Sans Serif", 9F);
             navGuestRecords.ForeColor = Color.FromArgb(226, 232, 240);
             navGuestRecords.Image = Properties.Resources.guest_records;
             navGuestRecords.ImageAlign = ContentAlignment.MiddleLeft;
@@ -529,6 +532,7 @@
             navGuestRecords.TextAlign = ContentAlignment.MiddleLeft;
             navGuestRecords.TextImageRelation = TextImageRelation.ImageBeforeText;
             navGuestRecords.UseVisualStyleBackColor = false;
+            navGuestRecords.Click += btnGuestRecords_Click;
             // 
             // navBilling
             // 
@@ -537,7 +541,7 @@
             navBilling.FlatAppearance.BorderSize = 0;
             navBilling.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navBilling.FlatStyle = FlatStyle.Flat;
-            navBilling.Font = new Font("Segoe UI Variable Display", 9F);
+            navBilling.Font = new Font("Microsoft Sans Serif", 9F);
             navBilling.ForeColor = Color.FromArgb(226, 232, 240);
             navBilling.Image = Properties.Resources.billing;
             navBilling.ImageAlign = ContentAlignment.MiddleLeft;
@@ -550,6 +554,7 @@
             navBilling.TextAlign = ContentAlignment.MiddleLeft;
             navBilling.TextImageRelation = TextImageRelation.ImageBeforeText;
             navBilling.UseVisualStyleBackColor = false;
+            navBilling.Click += btnBilling_Click;
             // 
             // navRoomManagement
             // 
@@ -558,7 +563,7 @@
             navRoomManagement.FlatAppearance.BorderSize = 0;
             navRoomManagement.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navRoomManagement.FlatStyle = FlatStyle.Flat;
-            navRoomManagement.Font = new Font("Segoe UI Variable Display", 9F);
+            navRoomManagement.Font = new Font("Microsoft Sans Serif", 9F);
             navRoomManagement.ForeColor = Color.FromArgb(226, 232, 240);
             navRoomManagement.Image = Properties.Resources.room_management;
             navRoomManagement.Location = new Point(3, 381);
@@ -570,6 +575,7 @@
             navRoomManagement.TextAlign = ContentAlignment.MiddleLeft;
             navRoomManagement.TextImageRelation = TextImageRelation.ImageBeforeText;
             navRoomManagement.UseVisualStyleBackColor = false;
+            navRoomManagement.Click += btnRoomManagement_Click;
             // 
             // navUserManagement
             // 
@@ -578,7 +584,7 @@
             navUserManagement.FlatAppearance.BorderSize = 0;
             navUserManagement.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navUserManagement.FlatStyle = FlatStyle.Flat;
-            navUserManagement.Font = new Font("Segoe UI Variable Display", 9F);
+            navUserManagement.Font = new Font("Microsoft Sans Serif", 9F);
             navUserManagement.ForeColor = Color.FromArgb(226, 232, 240);
             navUserManagement.Image = Properties.Resources.user_management;
             navUserManagement.ImageAlign = ContentAlignment.MiddleLeft;
@@ -591,6 +597,7 @@
             navUserManagement.TextAlign = ContentAlignment.MiddleLeft;
             navUserManagement.TextImageRelation = TextImageRelation.ImageBeforeText;
             navUserManagement.UseVisualStyleBackColor = false;
+            navUserManagement.Click += btnUserManagement_Click;
             // 
             // navRateManagement
             // 
@@ -598,7 +605,7 @@
             navRateManagement.FlatAppearance.BorderSize = 0;
             navRateManagement.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navRateManagement.FlatStyle = FlatStyle.Flat;
-            navRateManagement.Font = new Font("Segoe UI Variable Display", 9F);
+            navRateManagement.Font = new Font("Microsoft Sans Serif", 9F);
             navRateManagement.ForeColor = Color.FromArgb(226, 232, 240);
             navRateManagement.Image = Properties.Resources.rate_management;
             navRateManagement.ImageAlign = ContentAlignment.MiddleLeft;
@@ -611,6 +618,7 @@
             navRateManagement.TextAlign = ContentAlignment.MiddleLeft;
             navRateManagement.TextImageRelation = TextImageRelation.ImageBeforeText;
             navRateManagement.UseVisualStyleBackColor = false;
+            navRateManagement.Click += btnRateManagement_Click;
             // 
             // navReports
             // 
@@ -618,7 +626,7 @@
             navReports.FlatAppearance.BorderSize = 0;
             navReports.FlatAppearance.MouseOverBackColor = Color.FromArgb(30, 41, 59);
             navReports.FlatStyle = FlatStyle.Flat;
-            navReports.Font = new Font("Segoe UI Variable Display", 9F);
+            navReports.Font = new Font("Microsoft Sans Serif", 9F);
             navReports.ForeColor = Color.FromArgb(226, 232, 240);
             navReports.Image = Properties.Resources.reports;
             navReports.ImageAlign = ContentAlignment.MiddleLeft;
@@ -631,6 +639,7 @@
             navReports.TextAlign = ContentAlignment.MiddleLeft;
             navReports.TextImageRelation = TextImageRelation.ImageBeforeText;
             navReports.UseVisualStyleBackColor = false;
+            navReports.Click += btnReports_Click;
             // 
             // Manager_Dashboard
             // 
@@ -639,11 +648,11 @@
             BackColor = Color.FromArgb(15, 23, 42);
             BackgroundImage = Properties.Resources.artistic_blurry_colorful_wallpaper_background;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(1384, 735);
+            ClientSize = new Size(1370, 735);
             Controls.Add(pnlSidebarManager);
             Controls.Add(pnlDashboardCard);
             Cursor = Cursors.Hand;
-            Font = new Font("Segoe UI Variable Display", 9F);
+            Font = new Font("Microsoft Sans Serif", 9F);
             ForeColor = Color.FromArgb(226, 232, 240);
             Name = "Manager_Dashboard";
             StartPosition = FormStartPosition.CenterScreen;

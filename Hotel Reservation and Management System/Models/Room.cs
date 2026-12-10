@@ -20,7 +20,7 @@ namespace Hotel_Reservation_and_Management_System.Models
         public string RoomType { get; set; } = "";
         public RoomStatus Status { get; set; }
         public int MaxOccupancy { get; set; }
-        public string? Description { get; set; }
+        public string? Description { get; set; } //nullable
 
     }
 }
