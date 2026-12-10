@@ -3,10 +3,17 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using Hotel_Reservation_and_Management_System.Models;
 
 namespace Hotel_Reservation_and_Management_System.Interface
 {
-    internal interface IGuestRepository
+    public interface IGuestRepository
     {
+        List<Guest> GetAllGuests();
+        Guest GetByID(int id);
+        List<Guest> Search(string keyword);
+        void Add(Guest guest);
+        void Update(Guest guest);
+        void Delete(int id);
     }
 }
