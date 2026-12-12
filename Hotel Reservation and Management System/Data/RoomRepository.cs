@@ -223,9 +223,9 @@ namespace Hotel_Reservation_and_Management_System.Data
         private Room MapRoom(SqlDataReader reader)
         {
             return new Room
-        {
-            RoomId = reader.GetInt32(
-                reader.GetOrdinal("RoomId")),
+            {
+                RoomId = reader.GetInt32(
+                    reader.GetOrdinal("RoomId")),
                 RoomNumber = reader.GetString(
                         reader.GetOrdinal("RoomNumber")),
 
