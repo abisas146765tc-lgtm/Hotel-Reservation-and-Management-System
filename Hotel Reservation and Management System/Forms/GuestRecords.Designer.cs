@@ -28,6 +28,9 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormContainer = new Panel();
             pnlFormScroll = new Panel();
             pnlFormFields = new TableLayoutPanel();
+            lblClassification = new Label();
+            txtIdNumber = new TextBox();
+            lblIdNumber = new Label();
             lblGuestId = new Label();
             txtGuestId = new TextBox();
             lblFullName = new Label();
@@ -36,14 +39,7 @@ namespace Hotel_Reservation_and_Management_System
             txtPhone = new TextBox();
             lblEmail = new Label();
             txtEmail = new TextBox();
-            lblIdType = new Label();
-            cmbIdType = new ComboBox();
-            lblIdNumber = new Label();
-            txtIdNumber = new TextBox();
-            lblNationality = new Label();
-            txtNationality = new TextBox();
-            lblAddress = new Label();
-            txtAddress = new TextBox();
+            cmbClassification = new ComboBox();
             tlpButtons = new TableLayoutPanel();
             btnSave = new Button();
             btnDelete = new Button();
@@ -52,13 +48,11 @@ namespace Hotel_Reservation_and_Management_System
             pnlGridContainer = new Panel();
             dgvGuests = new DataGridView();
             colGuestId = new DataGridViewTextBoxColumn();
-            colFullName = new DataGridViewTextBoxColumn();
+            colName = new DataGridViewTextBoxColumn();
             colPhone = new DataGridViewTextBoxColumn();
             colEmail = new DataGridViewTextBoxColumn();
-            colIdType = new DataGridViewTextBoxColumn();
             colIdNumber = new DataGridViewTextBoxColumn();
-            colNationality = new DataGridViewTextBoxColumn();
-            colTotalStays = new DataGridViewTextBoxColumn();
+            colClassification = new DataGridViewTextBoxColumn();
             pnlSearchBar = new Panel();
             txtSearch = new TextBox();
             lblSearchIcon = new Label();
@@ -175,6 +169,9 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.AutoSizeMode = AutoSizeMode.GrowAndShrink;
             pnlFormFields.ColumnCount = 1;
             pnlFormFields.ColumnStyles.Add(new ColumnStyle(SizeType.Percent, 100F));
+            pnlFormFields.Controls.Add(lblClassification, 0, 10);
+            pnlFormFields.Controls.Add(txtIdNumber, 0, 9);
+            pnlFormFields.Controls.Add(lblIdNumber, 0, 8);
             pnlFormFields.Controls.Add(lblGuestId, 0, 0);
             pnlFormFields.Controls.Add(txtGuestId, 0, 1);
             pnlFormFields.Controls.Add(lblFullName, 0, 2);
@@ -183,14 +180,7 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.Controls.Add(txtPhone, 0, 5);
             pnlFormFields.Controls.Add(lblEmail, 0, 6);
             pnlFormFields.Controls.Add(txtEmail, 0, 7);
-            pnlFormFields.Controls.Add(lblIdType, 0, 8);
-            pnlFormFields.Controls.Add(cmbIdType, 0, 9);
-            pnlFormFields.Controls.Add(lblIdNumber, 0, 10);
-            pnlFormFields.Controls.Add(txtIdNumber, 0, 11);
-            pnlFormFields.Controls.Add(lblNationality, 0, 12);
-            pnlFormFields.Controls.Add(txtNationality, 0, 13);
-            pnlFormFields.Controls.Add(lblAddress, 0, 14);
-            pnlFormFields.Controls.Add(txtAddress, 0, 15);
+            pnlFormFields.Controls.Add(cmbClassification, 0, 11);
             pnlFormFields.Dock = DockStyle.Top;
             pnlFormFields.Location = new Point(0, 4);
             pnlFormFields.Name = "pnlFormFields";
@@ -213,6 +203,40 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
             pnlFormFields.Size = new Size(381, 520);
             pnlFormFields.TabIndex = 0;
+            // 
+            // lblClassification
+            // 
+            lblClassification.Dock = DockStyle.Fill;
+            lblClassification.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblClassification.ForeColor = Color.FromArgb(80, 80, 80);
+            lblClassification.Location = new Point(3, 300);
+            lblClassification.Name = "lblClassification";
+            lblClassification.Size = new Size(375, 24);
+            lblClassification.TabIndex = 18;
+            lblClassification.Text = "Classification";
+            lblClassification.TextAlign = ContentAlignment.BottomLeft;
+            // 
+            // txtIdNumber
+            // 
+            txtIdNumber.Dock = DockStyle.Fill;
+            txtIdNumber.Font = new Font("Segoe UI", 10.5F);
+            txtIdNumber.Location = new Point(3, 267);
+            txtIdNumber.Name = "txtIdNumber";
+            txtIdNumber.PlaceholderText = "Enter ID number";
+            txtIdNumber.Size = new Size(375, 26);
+            txtIdNumber.TabIndex = 17;
+            // 
+            // lblIdNumber
+            // 
+            lblIdNumber.Dock = DockStyle.Fill;
+            lblIdNumber.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            lblIdNumber.ForeColor = Color.FromArgb(80, 80, 80);
+            lblIdNumber.Location = new Point(3, 240);
+            lblIdNumber.Name = "lblIdNumber";
+            lblIdNumber.Size = new Size(375, 24);
+            lblIdNumber.TabIndex = 16;
+            lblIdNumber.Text = "ID Number";
+            lblIdNumber.TextAlign = ContentAlignment.BottomLeft;
             // 
             // lblGuestId
             // 
@@ -304,97 +328,15 @@ namespace Hotel_Reservation_and_Management_System
             txtEmail.Size = new Size(375, 26);
             txtEmail.TabIndex = 7;
             // 
-            // lblIdType
+            // cmbClassification
             // 
-            lblIdType.Dock = DockStyle.Fill;
-            lblIdType.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblIdType.ForeColor = Color.FromArgb(80, 80, 80);
-            lblIdType.Location = new Point(3, 240);
-            lblIdType.Name = "lblIdType";
-            lblIdType.Size = new Size(375, 24);
-            lblIdType.TabIndex = 8;
-            lblIdType.Text = "ID Type";
-            lblIdType.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // cmbIdType
-            // 
-            cmbIdType.Dock = DockStyle.Fill;
-            cmbIdType.DropDownStyle = ComboBoxStyle.DropDownList;
-            cmbIdType.Font = new Font("Segoe UI", 10.5F);
-            cmbIdType.FormattingEnabled = true;
-            cmbIdType.Items.AddRange(new object[] { "National ID", "Passport", "Driver's License", "Company ID" });
-            cmbIdType.Location = new Point(3, 267);
-            cmbIdType.Name = "cmbIdType";
-            cmbIdType.Size = new Size(375, 27);
-            cmbIdType.TabIndex = 9;
-            // 
-            // lblIdNumber
-            // 
-            lblIdNumber.Dock = DockStyle.Fill;
-            lblIdNumber.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblIdNumber.ForeColor = Color.FromArgb(80, 80, 80);
-            lblIdNumber.Location = new Point(3, 300);
-            lblIdNumber.Name = "lblIdNumber";
-            lblIdNumber.Size = new Size(375, 24);
-            lblIdNumber.TabIndex = 10;
-            lblIdNumber.Text = "ID Number";
-            lblIdNumber.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // txtIdNumber
-            // 
-            txtIdNumber.Dock = DockStyle.Fill;
-            txtIdNumber.Font = new Font("Segoe UI", 10.5F);
-            txtIdNumber.Location = new Point(3, 327);
-            txtIdNumber.Name = "txtIdNumber";
-            txtIdNumber.PlaceholderText = "Enter ID number";
-            txtIdNumber.Size = new Size(375, 26);
-            txtIdNumber.TabIndex = 11;
-            // 
-            // lblNationality
-            // 
-            lblNationality.Dock = DockStyle.Fill;
-            lblNationality.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblNationality.ForeColor = Color.FromArgb(80, 80, 80);
-            lblNationality.Location = new Point(3, 360);
-            lblNationality.Name = "lblNationality";
-            lblNationality.Size = new Size(375, 24);
-            lblNationality.TabIndex = 12;
-            lblNationality.Text = "Nationality";
-            lblNationality.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // txtNationality
-            // 
-            txtNationality.Dock = DockStyle.Fill;
-            txtNationality.Font = new Font("Segoe UI", 10.5F);
-            txtNationality.Location = new Point(3, 387);
-            txtNationality.Name = "txtNationality";
-            txtNationality.PlaceholderText = "e.g. Filipino";
-            txtNationality.Size = new Size(375, 26);
-            txtNationality.TabIndex = 13;
-            // 
-            // lblAddress
-            // 
-            lblAddress.Dock = DockStyle.Fill;
-            lblAddress.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
-            lblAddress.ForeColor = Color.FromArgb(80, 80, 80);
-            lblAddress.Location = new Point(3, 420);
-            lblAddress.Name = "lblAddress";
-            lblAddress.Size = new Size(375, 24);
-            lblAddress.TabIndex = 14;
-            lblAddress.Text = "Home Address";
-            lblAddress.TextAlign = ContentAlignment.BottomLeft;
-            // 
-            // txtAddress
-            // 
-            txtAddress.Dock = DockStyle.Fill;
-            txtAddress.Font = new Font("Segoe UI", 10.5F);
-            txtAddress.Location = new Point(3, 447);
-            txtAddress.Multiline = true;
-            txtAddress.Name = "txtAddress";
-            txtAddress.PlaceholderText = "Street, City, Province / Country";
-            txtAddress.ScrollBars = ScrollBars.Vertical;
-            txtAddress.Size = new Size(375, 70);
-            txtAddress.TabIndex = 15;
+            cmbClassification.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
+            cmbClassification.FormattingEnabled = true;
+            cmbClassification.Items.AddRange(new object[] { "Regular", "VIP", "Corporate", "Walk-in", "Returning" });
+            cmbClassification.Location = new Point(3, 327);
+            cmbClassification.Name = "cmbClassification";
+            cmbClassification.Size = new Size(375, 28);
+            cmbClassification.TabIndex = 19;
             // 
             // tlpButtons
             // 
@@ -514,7 +456,7 @@ namespace Hotel_Reservation_and_Management_System
             dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvGuests.ColumnHeadersHeight = 42;
             dgvGuests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvGuests.Columns.AddRange(new DataGridViewColumn[] { colGuestId, colFullName, colPhone, colEmail, colIdType, colIdNumber, colNationality, colTotalStays });
+            dgvGuests.Columns.AddRange(new DataGridViewColumn[] { colGuestId, colName, colPhone, colEmail, colIdNumber, colClassification });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -545,12 +487,12 @@ namespace Hotel_Reservation_and_Management_System
             colGuestId.Name = "colGuestId";
             colGuestId.ReadOnly = true;
             // 
-            // colFullName
+            // colName
             // 
-            colFullName.FillWeight = 110F;
-            colFullName.HeaderText = "Full Name";
-            colFullName.Name = "colFullName";
-            colFullName.ReadOnly = true;
+            colName.FillWeight = 110F;
+            colName.HeaderText = "Name";
+            colName.Name = "colName";
+            colName.ReadOnly = true;
             // 
             // colPhone
             // 
@@ -566,13 +508,6 @@ namespace Hotel_Reservation_and_Management_System
             colEmail.Name = "colEmail";
             colEmail.ReadOnly = true;
             // 
-            // colIdType
-            // 
-            colIdType.FillWeight = 80F;
-            colIdType.HeaderText = "ID Type";
-            colIdType.Name = "colIdType";
-            colIdType.ReadOnly = true;
-            // 
             // colIdNumber
             // 
             colIdNumber.FillWeight = 85F;
@@ -580,19 +515,11 @@ namespace Hotel_Reservation_and_Management_System
             colIdNumber.Name = "colIdNumber";
             colIdNumber.ReadOnly = true;
             // 
-            // colNationality
+            // colClassification
             // 
-            colNationality.FillWeight = 75F;
-            colNationality.HeaderText = "Nationality";
-            colNationality.Name = "colNationality";
-            colNationality.ReadOnly = true;
-            // 
-            // colTotalStays
-            // 
-            colTotalStays.FillWeight = 50F;
-            colTotalStays.HeaderText = "Stays";
-            colTotalStays.Name = "colTotalStays";
-            colTotalStays.ReadOnly = true;
+            colClassification.HeaderText = "Classification";
+            colClassification.Name = "colClassification";
+            colClassification.ReadOnly = true;
             // 
             // pnlSearchBar
             // 
@@ -675,10 +602,24 @@ namespace Hotel_Reservation_and_Management_System
         private Panel pnlBody;
         private TableLayoutPanel tlpMain;
 
+        private Panel pnlGridContainer;
+        private Label lblGridTitle;
+        private Panel pnlSearchBar;
+        private Label lblSearchIcon;
+        private TextBox txtSearch;
+        private DataGridView dgvGuests;
+        private DataGridViewTextBoxColumn colGuestId;
+        private DataGridViewTextBoxColumn colName;
+        private DataGridViewTextBoxColumn colPhone;
+        private DataGridViewTextBoxColumn colEmail;
+        private DataGridViewTextBoxColumn colIdNumber;
+        private DataGridViewTextBoxColumn colClassification;
         private Panel pnlFormContainer;
-        private Label lblFormTitle;
         private Panel pnlFormScroll;
         private TableLayoutPanel pnlFormFields;
+        private Label lblClassification;
+        private TextBox txtIdNumber;
+        private Label lblIdNumber;
         private Label lblGuestId;
         private TextBox txtGuestId;
         private Label lblFullName;
@@ -687,32 +628,11 @@ namespace Hotel_Reservation_and_Management_System
         private TextBox txtPhone;
         private Label lblEmail;
         private TextBox txtEmail;
-        private Label lblIdType;
-        private ComboBox cmbIdType;
-        private Label lblIdNumber;
-        private TextBox txtIdNumber;
-        private Label lblNationality;
-        private TextBox txtNationality;
-        private Label lblAddress;
-        private TextBox txtAddress;
+        private ComboBox cmbClassification;
         private TableLayoutPanel tlpButtons;
         private Button btnSave;
         private Button btnDelete;
         private Button btnClear;
-
-        private Panel pnlGridContainer;
-        private Label lblGridTitle;
-        private Panel pnlSearchBar;
-        private Label lblSearchIcon;
-        private TextBox txtSearch;
-        private DataGridView dgvGuests;
-        private DataGridViewTextBoxColumn colGuestId;
-        private DataGridViewTextBoxColumn colFullName;
-        private DataGridViewTextBoxColumn colPhone;
-        private DataGridViewTextBoxColumn colEmail;
-        private DataGridViewTextBoxColumn colIdType;
-        private DataGridViewTextBoxColumn colIdNumber;
-        private DataGridViewTextBoxColumn colNationality;
-        private DataGridViewTextBoxColumn colTotalStays;
+        private Label lblFormTitle;
     }
 }
