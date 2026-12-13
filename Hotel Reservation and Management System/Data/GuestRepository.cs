@@ -96,7 +96,7 @@ namespace Hotel_Reservation_and_Management_System.Data
             
             command.Parameters.AddWithValue("@idNumber", guest.IdNumber);
             
-            command.Parameters.AddWithValue("@classification", guest.Classification);
+            command.Parameters.AddWithValue("@classification", guest.Classification.ToString());
             
             connection.Open();
             
@@ -123,7 +123,7 @@ namespace Hotel_Reservation_and_Management_System.Data
 
             command.Parameters.AddWithValue("@idNumber", guest.IdNumber);
 
-            command.Parameters.AddWithValue("@classification", guest.Classification);
+            command.Parameters.AddWithValue("@classification", guest.Classification.ToString());
 
             command.Parameters.AddWithValue("@id", guest.GuestId);
 

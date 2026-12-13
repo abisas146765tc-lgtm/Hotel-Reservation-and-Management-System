@@ -65,9 +65,9 @@ namespace Hotel_Reservation_and_Management_System
                     ClearForm(); //Clears the form fields after saving the guest information
                     LoadGuests(); //Reloads the guest data in the DataGridView after saving the guest information
                 }
-                catch
+                catch (Exception ex)
                 {
-                    MessageBox.Show("Could not save guest information. Please try again.");
+                    MessageBox.Show("Could not save guest information.\n\n" + ex.Message);
                 }
             }
         }
@@ -114,6 +114,7 @@ namespace Hotel_Reservation_and_Management_System
                 Guest guest = (Guest)dgvGuests.Rows[e.RowIndex].DataBoundItem;
 
                 selectedGuestId = guest.GuestId; // set the selected guest ID to the clicked guest's ID
+                txtGuestId.Text = guest.GuestId.ToString();
                 txtFullName.Text = guest.Name; 
                 txtPhone.Text = guest.Phone;
                 txtEmail.Text = guest.Email;
@@ -135,6 +136,7 @@ namespace Hotel_Reservation_and_Management_System
         {
             dgvGuests.AutoGenerateColumns = false;
 
+            colGuestId.DataPropertyName = nameof(Guest.GuestId);    
             colName.DataPropertyName = nameof(Guest.Name);
             colPhone.DataPropertyName = nameof(Guest.Phone);
             colEmail.DataPropertyName = nameof(Guest.Email);
@@ -144,22 +146,31 @@ namespace Hotel_Reservation_and_Management_System
 
         private void LoadGuests()
         {
-            string keyword = txtSearch.Text.Trim(); //get the search keyword from the search text box
-            if (keyword == "")
+            try 
             {
-                dgvGuests.DataSource = _guestRepository.GetAllGuests(); //fetch current collection of guests
-                                                                        //from the database and display them in the DataGridView  
+                string keyword = txtSearch.Text.Trim(); //get the search keyword from the search text box
+                if (keyword == "")
+                {
+                    dgvGuests.DataSource = _guestRepository.GetAllGuests(); //fetch current collection of guests
+                                                                            //from the database and display them in the DataGridView  
+                }
+                else
+                {
+                    dgvGuests.DataSource = _guestRepository.Search(keyword); //fetch current collection of guests
+                                                                             //from the database that match the search keyword and display them in the DataGridView  
+                }
             }
-            else
+            catch (Exception ex)
             {
-                dgvGuests.DataSource = _guestRepository.Search(keyword); //fetch current collection of guests
-                                                                         //from the database that match the search keyword and display them in the DataGridView  
+                MessageBox.Show("Could not load guests.\n\n" + ex.Message);
             }
+
         }
 
         private void ClearForm()
         {
             selectedGuestId = 0; // reset the selected guest ID to 0, indicating no guest is selected
+            txtGuestId.Clear();
             txtFullName.Clear(); // Clear the text box for the guest's full name
             txtPhone.Clear(); // Clear the text box for the guest's phone number
             txtEmail.Clear(); // Clear the text box for the guest's email address
