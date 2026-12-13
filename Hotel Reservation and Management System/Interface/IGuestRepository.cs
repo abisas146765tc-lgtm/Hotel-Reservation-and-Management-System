@@ -10,7 +10,7 @@ namespace Hotel_Reservation_and_Management_System.Interface
     public interface IGuestRepository
     {
         List<Guest> GetAllGuests();
-        Guest GetById(int guestId);
+        Guest? GetById(int guestId);
         List<Guest> Search(string keyword);
         void Add(Guest guest);
         void Update(Guest guest);

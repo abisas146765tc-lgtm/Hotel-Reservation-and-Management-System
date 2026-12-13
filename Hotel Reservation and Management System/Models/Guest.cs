@@ -6,6 +6,14 @@ using System.Threading.Tasks;
 
 namespace Hotel_Reservation_and_Management_System.Models
 {
+    public enum GuestClassification
+    {
+        Regular,
+        VIP,
+        Corporate,
+        WalkIn,
+        Returning
+    }
     public class Guest
     {
         private int guestId { get; set; }
@@ -13,10 +21,10 @@ namespace Hotel_Reservation_and_Management_System.Models
         private string email { get; set; } = "";
         private string phone { get; set; } = "";
         private string idNumber { get; set; } = "";
-        private string classification { get; set; } = "";
+        private GuestClassification classification { get; set; } = GuestClassification.Regular;
 
-        public int GuestId 
-        { 
+        public int GuestId
+        {
             get { return guestId; }
             set { guestId = value; }
         }
@@ -43,7 +51,7 @@ namespace Hotel_Reservation_and_Management_System.Models
             get { return idNumber; }
             set { idNumber = value; }
         }
-        public string Classification
+        public GuestClassification Classification
         {
             get { return classification; }
             set { classification = value; }

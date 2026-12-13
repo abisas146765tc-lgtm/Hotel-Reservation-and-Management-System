@@ -35,7 +35,7 @@ namespace Hotel_Reservation_and_Management_System.Data
         }
 
         // get guest by id
-        public Guest GetById(int guestId)
+        public Guest? GetById(int guestId)
         {
             using var connection = Database.GetConnection();
             string query = "SELECT * FROM Guests WHERE GuestId = @id";
@@ -49,8 +49,10 @@ namespace Hotel_Reservation_and_Management_System.Data
             {
                 return MapGuest(reader);
             }
-            return null;
-                
+            else
+            {
+                return null;
+            }    
         }
 
         // search
@@ -149,7 +151,8 @@ namespace Hotel_Reservation_and_Management_System.Data
                 Email = reader["email"].ToString() ?? string.Empty,
                 Phone = reader["phone"].ToString() ?? string.Empty,
                 IdNumber = reader["idNumber"].ToString() ?? string.Empty,
-                Classification = reader["classification"].ToString() ?? string.Empty
+                Classification = Enum.Parse<GuestClassification>(
+                    reader.GetString(reader.GetOrdinal("Classification")))
             };
         }
     }

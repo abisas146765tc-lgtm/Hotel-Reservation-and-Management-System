@@ -43,35 +43,37 @@ namespace Hotel_Reservation_and_Management_System
                 MessageBox.Show("Please fill in Room Number, Room Type, and Status.");
                 return;   // stop here, don't save
             }
-
-            Room room = new Room(); // Calls the Room class to create a new room object
-            room.RoomNumber = txtRoomNumber.Text.Trim(); // assign the room number to the room object
-            room.RoomType = cmbRoomType.Text; //Assign the room type to the room object
-            room.Status = Enum.Parse<RoomStatus>(cmbStatus.Text); //Assign the room status to the room object
-            room.MaxOccupancy = (int)nudCapacity.Value; //Assign the room capacity to the room object
-            room.Description = txtDescription.Text.Trim(); //Assign the room description to the room object
-
-            try
+            else
             {
-                if (selectedRoomId == 0)
-                { // if selectedRoomId is 0, it means we are adding a new room
+                Room room = new Room(); // Calls the Room class to create a new room object
+                room.RoomNumber = txtRoomNumber.Text.Trim(); // assign the room number to the room object
+                room.RoomType = cmbRoomType.Text; //Assign the room type to the room object
+                room.Status = Enum.Parse<RoomStatus>(cmbStatus.Text); //Assign the room status to the room object
+                room.MaxOccupancy = (int)nudCapacity.Value; //Assign the room capacity to the room object
+                room.Description = txtDescription.Text.Trim(); //Assign the room description to the room object
 
-                    _roomRepository.AddRoom(room); // Calls addRoom from RoomRepo to add room to the database
-                    MessageBox.Show("Room Added Successfully!"); // Show a message box to the user
-                }
-                else
+                try
                 {
-                    room.RoomId = selectedRoomId; // if selectedRoomId is not 0, it means we are updating an existing room
-                    _roomRepository.UpdateRoom(room); // Calls updateRoom from RoomRepo to update the room in the database
-                    MessageBox.Show("Room Updated Successfully!"); // Show a message box to the user
-                }
+                    if (selectedRoomId == 0)
+                    { // if selectedRoomId is 0, it means we are adding a new room
 
-                ClearForm(); // Clear the form after adding the room
-                LoadRooms(); // Reload the rooms to show the new room in the grid
-            }
-            catch 
-            {
-                MessageBox.Show("Could not save. That room number may already exist.");
+                        _roomRepository.AddRoom(room); // Calls addRoom from RoomRepo to add room to the database
+                        MessageBox.Show("Room Added Successfully!"); // Show a message box to the user
+                    }
+                    else
+                    {
+                        room.RoomId = selectedRoomId; // if selectedRoomId is not 0, it means we are updating an existing room
+                        _roomRepository.UpdateRoom(room); // Calls updateRoom from RoomRepo to update the room in the database
+                        MessageBox.Show("Room Updated Successfully!"); // Show a message box to the user
+                    }
+
+                    ClearForm(); // Clear the form after adding the room
+                    LoadRooms(); // Reload the rooms to show the new room in the grid
+                }
+                catch
+                {
+                    MessageBox.Show("Could not save. That room number may already exist.");
+                }
             }
         }
 
@@ -114,17 +116,19 @@ namespace Hotel_Reservation_and_Management_System
         private void dgvRooms_CellClick(object sender, DataGridViewCellEventArgs e)
         {
             if (e.RowIndex < 0) return;   // the user clicked the header row, ignore it
+            else 
+            { 
+                // Get the Room that belongs to the clicked row
+                Room room = (Room)dgvRooms.Rows[e.RowIndex].DataBoundItem;
 
-            // Get the Room that belongs to the clicked row
-            Room room = (Room)dgvRooms.Rows[e.RowIndex].DataBoundItem;
-
-            selectedRoomId = room.RoomId;          // remember which room we are editing 
-            txtRoomNumber.Text = room.RoomNumber; 
-            cmbRoomType.SelectedItem = room.RoomType;
-            cmbStatus.SelectedItem = room.Status.ToString();
-            nudCapacity.Value = room.MaxOccupancy;
-            txtDescription.Text = room.Description;
-            btnSave.Text = "Update Room";      // button now says Update
+                selectedRoomId = room.RoomId;          // remember which room we are editing 
+                txtRoomNumber.Text = room.RoomNumber; 
+                cmbRoomType.SelectedItem = room.RoomType;
+                cmbStatus.SelectedItem = room.Status.ToString();
+                nudCapacity.Value = room.MaxOccupancy;
+                txtDescription.Text = room.Description;
+                btnSave.Text = "Update Room";      // button now says Update
+            }
         }
 
         private void txtSearch_TextChanged(object sender, EventArgs e)
