@@ -9,11 +9,11 @@ namespace Hotel_Reservation_and_Management_System.Interface
 {
     public interface IRateRepository
     {
-        List<RatePlan> GetRatePlans();
-        RatePlan GetById(int id);
-        List<RatePlan> GetByRoomType(string roomType);
-        void AddRatePlan(RatePlan ratePlan);
-        void UpdateRatePlan(RatePlan ratePlan);
-        void DeleteRatePlan(int id);
+        public List<RatePlan> GetRatePlans();
+        public RatePlan? GetById(int id);
+        public List<RatePlan> GetByRoomType(string roomType);
+        public void AddRatePlan(RatePlan ratePlan);
+        public void UpdateRatePlan(RatePlan ratePlan);
+        public void DeleteRatePlan(int id);
     }
 }

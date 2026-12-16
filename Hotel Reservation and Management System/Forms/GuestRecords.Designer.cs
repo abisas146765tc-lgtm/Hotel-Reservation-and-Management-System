@@ -330,9 +330,10 @@ namespace Hotel_Reservation_and_Management_System
             // 
             // cmbClassification
             // 
+            cmbClassification.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbClassification.Font = new Font("Segoe UI", 11.25F, FontStyle.Regular, GraphicsUnit.Point, 0);
             cmbClassification.FormattingEnabled = true;
-            cmbClassification.Items.AddRange(new object[] { "Regular", "VIP", "Corporate", "Walk-in", "Returning" });
+            cmbClassification.Items.AddRange(new object[] { "Regular", "VIP", "Corporate", "WalkIn", "Returning" });
             cmbClassification.Location = new Point(3, 327);
             cmbClassification.Name = "cmbClassification";
             cmbClassification.Size = new Size(375, 28);
