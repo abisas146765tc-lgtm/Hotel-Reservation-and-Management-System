@@ -53,6 +53,10 @@ namespace Hotel_Reservation_and_Management_System
             lblFormTitle = new Label();
             pnlGridContainer = new Panel();
             dgvRates = new DataGridView();
+            pnlSearchBar = new Panel();
+            txtSearch = new TextBox();
+            lblSearchIcon = new Label();
+            lblGridTitle = new Label();
             colRateId = new DataGridViewTextBoxColumn();
             colRoomType = new DataGridViewTextBoxColumn();
             colSeason = new DataGridViewTextBoxColumn();
@@ -61,10 +65,7 @@ namespace Hotel_Reservation_and_Management_System
             colEffectiveFrom = new DataGridViewTextBoxColumn();
             colEffectiveTo = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
-            pnlSearchBar = new Panel();
-            txtSearch = new TextBox();
-            lblSearchIcon = new Label();
-            lblGridTitle = new Label();
+            colDescription = new DataGridViewTextBoxColumn();
             pnlHeader.SuspendLayout();
             pnlBody.SuspendLayout();
             tlpMain.SuspendLayout();
@@ -547,7 +548,7 @@ namespace Hotel_Reservation_and_Management_System
             dgvRates.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRates.ColumnHeadersHeight = 42;
             dgvRates.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            dgvRates.Columns.AddRange(new DataGridViewColumn[] { colRateId, colRoomType, colSeason, colBaseRate, colWeekend, colEffectiveFrom, colEffectiveTo, colStatus });
+            dgvRates.Columns.AddRange(new DataGridViewColumn[] { colRateId, colRoomType, colSeason, colBaseRate, colWeekend, colEffectiveFrom, colEffectiveTo, colStatus, colDescription });
             dataGridViewCellStyle3.Alignment = DataGridViewContentAlignment.MiddleLeft;
             dataGridViewCellStyle3.BackColor = SystemColors.Window;
             dataGridViewCellStyle3.Font = new Font("Segoe UI", 10F);
@@ -570,61 +571,6 @@ namespace Hotel_Reservation_and_Management_System
             dgvRates.Size = new Size(634, 488);
             dgvRates.TabIndex = 0;
             dgvRates.CellClick += dgvRates_CellClick;
-            // 
-            // colRateId
-            // 
-            colRateId.FillWeight = 45F;
-            colRateId.HeaderText = "ID";
-            colRateId.Name = "colRateId";
-            colRateId.ReadOnly = true;
-            // 
-            // colRoomType
-            // 
-            colRoomType.FillWeight = 90F;
-            colRoomType.HeaderText = "Room Type";
-            colRoomType.Name = "colRoomType";
-            colRoomType.ReadOnly = true;
-            // 
-            // colSeason
-            // 
-            colSeason.HeaderText = "Season / Tier";
-            colSeason.Name = "colSeason";
-            colSeason.ReadOnly = true;
-            // 
-            // colBaseRate
-            // 
-            colBaseRate.FillWeight = 80F;
-            colBaseRate.HeaderText = "Base Rate";
-            colBaseRate.Name = "colBaseRate";
-            colBaseRate.ReadOnly = true;
-            // 
-            // colWeekend
-            // 
-            colWeekend.FillWeight = 75F;
-            colWeekend.HeaderText = "Weekend +%";
-            colWeekend.Name = "colWeekend";
-            colWeekend.ReadOnly = true;
-            // 
-            // colEffectiveFrom
-            // 
-            colEffectiveFrom.FillWeight = 80F;
-            colEffectiveFrom.HeaderText = "From";
-            colEffectiveFrom.Name = "colEffectiveFrom";
-            colEffectiveFrom.ReadOnly = true;
-            // 
-            // colEffectiveTo
-            // 
-            colEffectiveTo.FillWeight = 80F;
-            colEffectiveTo.HeaderText = "To";
-            colEffectiveTo.Name = "colEffectiveTo";
-            colEffectiveTo.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.FillWeight = 65F;
-            colStatus.HeaderText = "Status";
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
             // 
             // pnlSearchBar
             // 
@@ -671,6 +617,64 @@ namespace Hotel_Reservation_and_Management_System
             lblGridTitle.Text = "Configured Room Rates";
             lblGridTitle.TextAlign = ContentAlignment.MiddleLeft;
             lblGridTitle.UseMnemonic = false;
+            // 
+            // colRateId
+            // 
+            colRateId.FillWeight = 45F;
+            colRateId.HeaderText = "ID";
+            colRateId.Name = "colRateId";
+            colRateId.ReadOnly = true;
+            // 
+            // colRoomType
+            // 
+            colRoomType.FillWeight = 90F;
+            colRoomType.HeaderText = "Room Type";
+            colRoomType.Name = "colRoomType";
+            colRoomType.ReadOnly = true;
+            // 
+            // colSeason
+            // 
+            colSeason.HeaderText = "Season";
+            colSeason.Name = "colSeason";
+            colSeason.ReadOnly = true;
+            // 
+            // colBaseRate
+            // 
+            colBaseRate.FillWeight = 80F;
+            colBaseRate.HeaderText = "Base Rate";
+            colBaseRate.Name = "colBaseRate";
+            colBaseRate.ReadOnly = true;
+            // 
+            // colWeekend
+            // 
+            colWeekend.HeaderText = "Weekend";
+            colWeekend.Name = "colWeekend";
+            colWeekend.ReadOnly = true;
+            // 
+            // colEffectiveFrom
+            // 
+            colEffectiveFrom.HeaderText = "Effective From";
+            colEffectiveFrom.Name = "colEffectiveFrom";
+            colEffectiveFrom.ReadOnly = true;
+            // 
+            // colEffectiveTo
+            // 
+            colEffectiveTo.HeaderText = "Effective To";
+            colEffectiveTo.Name = "colEffectiveTo";
+            colEffectiveTo.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.HeaderText = "Status";
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
+            // colDescription
+            // 
+            colDescription.FillWeight = 75F;
+            colDescription.HeaderText = "Description";
+            colDescription.Name = "colDescription";
+            colDescription.ReadOnly = true;
             // 
             // RateManagement
             // 
@@ -749,5 +753,6 @@ namespace Hotel_Reservation_and_Management_System
         private DataGridViewTextBoxColumn colEffectiveFrom;
         private DataGridViewTextBoxColumn colEffectiveTo;
         private DataGridViewTextBoxColumn colStatus;
+        private DataGridViewTextBoxColumn colDescription;
     }
 }
