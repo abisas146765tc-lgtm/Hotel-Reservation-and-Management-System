@@ -144,6 +144,10 @@ namespace Hotel_Reservation_and_Management_System
             }
         }
 
+        private void navNewReservation_Click(object sender, EventArgs e)
+        {
+            new NewReservation().Show();
+        }
         private void Manager_Dashboard_Load(object sender, EventArgs e)
         {
 
