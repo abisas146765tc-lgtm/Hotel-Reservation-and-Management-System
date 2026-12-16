@@ -17,7 +17,7 @@ namespace Hotel_Reservation_and_Management_System
             catch (Exception ex)
             { MessageBox.Show(ex.Message); }
 
-            Application.Run(new GuestRecords());
+            Application.Run(new RateManagement());
         }
     }
 }
