@@ -8,11 +8,11 @@ namespace Hotel_Reservation_and_Management_System.Models
 {
     public class Bill
     {
-        int BillId { get; set; }
-        int ReservationId { get; set; }
-        DateTime BillDate { get; set; }
-        decimal Subtotal { get; set; }
-        decimal Tax { get; set; }
-        decimal TotalAmount { get; set; }
+        public int BillId { get; set; }
+        public int ReservationId { get; set; }
+        public DateTime BillDate { get; set; }
+        public decimal Subtotal { get; set; }
+        public decimal Tax { get; set; }
+        public decimal TotalAmount { get; set; }
     }
 }
