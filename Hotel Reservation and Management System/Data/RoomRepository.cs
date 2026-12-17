@@ -90,7 +90,7 @@ namespace Hotel_Reservation_and_Management_System.Data
             return rooms;
         }
 
-        // GET AVAILABLE ROOMS - temporarily not used, but will be used in the future for booking rooms
+        // GET AVAILABLE ROOMS
         public List<Room> GetAvailableRooms(
             DateTime checkIn,
             DateTime checkOut)
@@ -101,9 +101,17 @@ namespace Hotel_Reservation_and_Management_System.Data
 
             string query = @"
             SELECT * FROM Rooms 
-            Where Status = 'Available'";//tells sql to retrieve all records that are available from the Rooms table
+            WHERE RoomStatus = 'Available'
+              AND RoomId NOT IN (
+                  SELECT RoomId FROM Reservations
+                  WHERE Status IN ('Pending', 'Confirmed', 'CheckedIn')
+                    AND CheckInDate < @checkOut
+                    AND CheckOutDate > @checkIn
+              )";
 
             using var command = new SqlCommand(query, connection); //prepares the sql command to be executed using the database connection
+            command.Parameters.AddWithValue("@checkIn", checkIn);
+            command.Parameters.AddWithValue("@checkOut", checkOut);
 
             connection.Open(); //opens the connection to the database
 

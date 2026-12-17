@@ -16,12 +16,17 @@ namespace Hotel_Reservation_and_Management_System.Models
     }
     public class Reservation
     {
-        int ReservationID { get; set; }
-        int GuestID { get; set; }
-        int RoomID { get; set; }
-        DateTime CheckInDate { get; set; }
-        DateTime CheckOutDate { get; set; }
-        int NumberOfGuests { get; set; }
-        ReservationStatus Status { get; set; }
+        public int ReservationID { get; set; }
+        public int GuestID { get; set; }
+        public int RoomID { get; set; }
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
+        public int NumberOfGuests { get; set; }
+        public ReservationStatus Status { get; set; }
+
+        // Display properties populated from joined Guests and Rooms tables
+        public string GuestName { get; set; } = "";
+        public string RoomNumber { get; set; } = "";
+        public string RoomType { get; set; } = "";
     }
 }
