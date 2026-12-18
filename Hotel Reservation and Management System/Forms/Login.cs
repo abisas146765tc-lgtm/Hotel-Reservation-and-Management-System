@@ -11,11 +11,15 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Windows.Forms;
 using static System.Windows.Forms.VisualStyles.VisualStyleElement.StartPanel;
+using Hotel_Reservation_and_Management_System.Configuration;
+using Hotel_Reservation_and_Management_System.Interface;
 
 namespace Hotel_Reservation_and_Management_System
 {
     public partial class frmLogin : Form
     {
+        private readonly IUserRepository _userRepository = RepositoryFactory.CreateUserRepository();
+
         public frmLogin()
         {
             InitializeComponent();
@@ -152,7 +156,7 @@ namespace Hotel_Reservation_and_Management_System
                 return;
             }
 
-            var user = UserRepository.Authenticate(username, password);
+            var user = _userRepository.Authenticate(username, password);
             if (user == null || user.Role != selectedRole)
 
             {
