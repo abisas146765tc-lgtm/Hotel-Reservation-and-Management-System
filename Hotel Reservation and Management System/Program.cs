@@ -18,7 +18,9 @@ namespace Hotel_Reservation_and_Management_System
             { MessageBox.Show(ex.Message); }
 
             Application.Run(new frmLogin());
+
             Application.Run(new GuestRecords());
+
         }
     }
 }
