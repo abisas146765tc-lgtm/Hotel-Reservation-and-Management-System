@@ -6,7 +6,7 @@ using System.Threading.Tasks;
 
 namespace Hotel_Reservation_and_Management_System.Models.User
 {
-    public class User
+    public abstract class User
     {
         public int UserId { get; set; }
         public string EmployeeId { get; set; } = string.Empty;
@@ -18,5 +18,15 @@ namespace Hotel_Reservation_and_Management_System.Models.User
         public DateTime? Birthday { get; set; }
         public string Role { get; set; } = string.Empty;
         public bool IsActive { get; set; }
+
+        public string FullName
+        {
+            get
+            {
+                return string.Join(" ",
+                    new[] { FirstName, MiddleName, LastName }
+                    .Where(name => !string.IsNullOrWhiteSpace(name)));
+            }
+        }
     }
 }

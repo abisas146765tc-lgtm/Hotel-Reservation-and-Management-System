@@ -28,5 +28,9 @@ namespace Hotel_Reservation_and_Management_System.Configuration
         {
             return new RateRepository();
         }
+        public static IUserRepository CreateUserRepository()
+        {
+            return new UserRepository();
+        }
     }
 }
