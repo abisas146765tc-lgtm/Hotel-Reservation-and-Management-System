@@ -12,11 +12,12 @@ namespace Hotel_Reservation_and_Management_System.Data
     public class RoomRepository : IRoomRepository //Implements IRoomRepository and performs Database operations
     {
         // GET ALL ROOMS
-        public List<Room> GetAllRooms() //retrieves all rooms from the database
+        public List<Room> GetAllRooms() //retrieves a list of rooms from the database
         {
             List<Room> rooms = new(); //Creates a new list that will hold room objects
 
             using var connection = Database.GetConnection(); //request connection to the database
+                                                             //var dispose object when no longer needed
 
             string query = "SELECT * FROM Rooms"; //tells sql to retrieve all records from the Rooms table
 
