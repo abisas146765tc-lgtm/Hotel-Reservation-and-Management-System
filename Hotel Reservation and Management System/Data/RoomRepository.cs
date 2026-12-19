@@ -102,7 +102,7 @@ namespace Hotel_Reservation_and_Management_System.Data
 
             string query = @"
             SELECT * FROM Rooms 
-            Where Status = 'Available'";//tells sql to retrieve all records that are available from the Rooms table
+            WHERE RoomStatus = 'Available'";//tells sql to retrieve all records that are available from the Rooms table
 
             using var command = new SqlCommand(query, connection); //prepares the sql command to be executed using the database connection
 

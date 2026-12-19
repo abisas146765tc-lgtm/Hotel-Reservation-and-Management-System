@@ -74,26 +74,25 @@ namespace Hotel_Reservation_and_Management_System
 
         private void btnDelete_Click(object sender, EventArgs e)
         {
-            if(selectedGuestId == 0)
+            if (selectedGuestId == 0)
             {
                 MessageBox.Show("Please select a guest to delete.");
                 return;
             }
-            else
+
+            DialogResult answer = MessageBox.Show("Are you sure to delete this guest?", "Confirm", MessageBoxButtons.YesNo);
+            if (answer != DialogResult.Yes) return;
+
+            try
             {
-                DialogResult answer = MessageBox.Show("Are you sure to delete this guest?", "Confirm", MessageBoxButtons.YesNo);
-                
-                if (answer == DialogResult.Yes)
-                {
-                    _guestRepository.Delete(selectedGuestId); // Calls delete from GuestRepo to delete the guest from the database
-                    MessageBox.Show("Guest deleted successfully.");
-                    ClearForm(); //Clears the form fields after deleting the guest information
-                    LoadGuests();
-                }
-                else
-                {
-                    return; // if the user clicks No
-                }
+                _guestRepository.Delete(selectedGuestId);
+                MessageBox.Show("Guest deleted successfully.");
+                ClearForm();
+                LoadGuests();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message, "Delete Blocked", MessageBoxButtons.OK, MessageBoxIcon.Warning);
             }
         }
 

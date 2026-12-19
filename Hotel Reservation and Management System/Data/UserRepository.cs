@@ -247,7 +247,29 @@ namespace Hotel_Reservation_and_Management_System.Data
                     throw new InvalidOperationException(
                         "Unknown user role: " + role);
             }
+
+        }
+        // SEED INITIAL ADMIN FROM LOCAL CONFIG IF USERS TABLE IS EMPTY
+        public void EnsureDefaultAdmin()
+        {
+            using var connection = Database.GetConnection();
+            connection.Open();
+            using var check = new SqlCommand("SELECT COUNT(*) FROM Users", connection);
+            if ((int)check.ExecuteScalar()! > 0) return;
+
+            var (adminUser, adminPass) = Database.GetInitialAdminCredentials();
+            Add(new Admin
+            {
+                EmployeeId = "EMP-001",
+                Username = adminUser,
+                FirstName = "System",
+                LastName = "Admin",
+                Role = "Super Admin",
+                IsActive = true
+            }, adminPass);
+
         }
     }
 }
+
 

@@ -9,7 +9,6 @@ namespace Hotel_Reservation_and_Management_System.Models.payment
     public class PaymentRecord
     {
         public int PaymentId { get; set; }
-        public string ReservationId { get; set; } = string.Empty;
         public string GuestName { get; set; } = string.Empty;
         public decimal Amount { get; set; }
         public DateTime PaymentDate { get; set; }

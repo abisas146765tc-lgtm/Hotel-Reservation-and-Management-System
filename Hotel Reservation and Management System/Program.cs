@@ -13,10 +13,17 @@ namespace Hotel_Reservation_and_Management_System
             // see https://aka.ms/applicationconfiguration.
             ApplicationConfiguration.Initialize();
 
+            try
+            {
+                new UserRepository().EnsureDefaultAdmin();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show(ex.Message);
+            }
+
+
             Application.Run(new frmLogin());
-
-            Application.Run(new GuestRecords());
-
         }
     }
 }
