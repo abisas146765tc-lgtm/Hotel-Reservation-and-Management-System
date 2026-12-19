@@ -482,3 +482,8 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+*.zip
+dbconfig.txt
+appsettings.local.json
+
