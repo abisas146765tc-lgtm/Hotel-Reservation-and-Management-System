@@ -52,10 +52,9 @@
             btnGuestRecordsReceptionist.Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnGuestRecordsReceptionist.ForeColor = Color.White;
             btnGuestRecordsReceptionist.Image = Properties.Resources.guest_records;
-            btnGuestRecordsReceptionist.Location = new Point(370, 164);
-            btnGuestRecordsReceptionist.Margin = new Padding(2, 2, 2, 2);
+            btnGuestRecordsReceptionist.Location = new Point(529, 273);
             btnGuestRecordsReceptionist.Name = "btnGuestRecordsReceptionist";
-            btnGuestRecordsReceptionist.Size = new Size(164, 57);
+            btnGuestRecordsReceptionist.Size = new Size(234, 95);
             btnGuestRecordsReceptionist.TabIndex = 7;
             btnGuestRecordsReceptionist.Text = "Guest Records";
             btnGuestRecordsReceptionist.TextImageRelation = TextImageRelation.ImageAboveText;
@@ -71,10 +70,9 @@
             btnSearchReservationManageReceptionist.Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnSearchReservationManageReceptionist.ForeColor = Color.White;
             btnSearchReservationManageReceptionist.Image = Properties.Resources.search_reservations;
-            btnSearchReservationManageReceptionist.Location = new Point(151, 164);
-            btnSearchReservationManageReceptionist.Margin = new Padding(2, 2, 2, 2);
+            btnSearchReservationManageReceptionist.Location = new Point(216, 273);
             btnSearchReservationManageReceptionist.Name = "btnSearchReservationManageReceptionist";
-            btnSearchReservationManageReceptionist.Size = new Size(164, 57);
+            btnSearchReservationManageReceptionist.Size = new Size(234, 95);
             btnSearchReservationManageReceptionist.TabIndex = 6;
             btnSearchReservationManageReceptionist.Text = "Search/Manage Reservation";
             btnSearchReservationManageReceptionist.TextImageRelation = TextImageRelation.ImageAboveText;
@@ -90,10 +88,9 @@
             btnCheckoutReceptionist.Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnCheckoutReceptionist.ForeColor = Color.White;
             btnCheckoutReceptionist.Image = Properties.Resources.check_out;
-            btnCheckoutReceptionist.Location = new Point(470, 89);
-            btnCheckoutReceptionist.Margin = new Padding(2, 2, 2, 2);
+            btnCheckoutReceptionist.Location = new Point(671, 148);
             btnCheckoutReceptionist.Name = "btnCheckoutReceptionist";
-            btnCheckoutReceptionist.Size = new Size(164, 57);
+            btnCheckoutReceptionist.Size = new Size(234, 95);
             btnCheckoutReceptionist.TabIndex = 5;
             btnCheckoutReceptionist.Text = "Check-out";
             btnCheckoutReceptionist.TextImageRelation = TextImageRelation.ImageAboveText;
@@ -109,10 +106,9 @@
             btnCheckinReceptionist.Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnCheckinReceptionist.ForeColor = Color.White;
             btnCheckinReceptionist.Image = Properties.Resources.check_in;
-            btnCheckinReceptionist.Location = new Point(260, 89);
-            btnCheckinReceptionist.Margin = new Padding(2, 2, 2, 2);
+            btnCheckinReceptionist.Location = new Point(371, 148);
             btnCheckinReceptionist.Name = "btnCheckinReceptionist";
-            btnCheckinReceptionist.Size = new Size(164, 57);
+            btnCheckinReceptionist.Size = new Size(234, 95);
             btnCheckinReceptionist.TabIndex = 4;
             btnCheckinReceptionist.Text = "Check-in";
             btnCheckinReceptionist.TextImageRelation = TextImageRelation.ImageAboveText;
@@ -128,10 +124,9 @@
             btnNewReservationReceptionist.Font = new Font("Microsoft Sans Serif", 11F, FontStyle.Regular, GraphicsUnit.Point, 0);
             btnNewReservationReceptionist.ForeColor = Color.White;
             btnNewReservationReceptionist.Image = Properties.Resources.new_reservation;
-            btnNewReservationReceptionist.Location = new Point(51, 89);
-            btnNewReservationReceptionist.Margin = new Padding(2, 2, 2, 2);
+            btnNewReservationReceptionist.Location = new Point(73, 148);
             btnNewReservationReceptionist.Name = "btnNewReservationReceptionist";
-            btnNewReservationReceptionist.Size = new Size(164, 57);
+            btnNewReservationReceptionist.Size = new Size(234, 95);
             btnNewReservationReceptionist.TabIndex = 3;
             btnNewReservationReceptionist.Text = "New Reservation";
             btnNewReservationReceptionist.TextImageRelation = TextImageRelation.ImageAboveText;
@@ -141,10 +136,9 @@
             // pnlDashboardDividerReceptionist
             // 
             pnlDashboardDividerReceptionist.BackColor = Color.FromArgb(166, 191, 212);
-            pnlDashboardDividerReceptionist.Location = new Point(133, 58);
-            pnlDashboardDividerReceptionist.Margin = new Padding(2, 2, 2, 2);
+            pnlDashboardDividerReceptionist.Location = new Point(190, 97);
             pnlDashboardDividerReceptionist.Name = "pnlDashboardDividerReceptionist";
-            pnlDashboardDividerReceptionist.Size = new Size(469, 1);
+            pnlDashboardDividerReceptionist.Size = new Size(670, 2);
             pnlDashboardDividerReceptionist.TabIndex = 2;
             // 
             // lblReceptionist
@@ -153,10 +147,9 @@
             lblReceptionist.BackColor = Color.Transparent;
             lblReceptionist.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblReceptionist.ForeColor = Color.White;
-            lblReceptionist.Location = new Point(24, 45);
-            lblReceptionist.Margin = new Padding(2, 0, 2, 0);
+            lblReceptionist.Location = new Point(34, 75);
             lblReceptionist.Name = "lblReceptionist";
-            lblReceptionist.Size = new Size(98, 20);
+            lblReceptionist.Size = new Size(147, 29);
             lblReceptionist.TabIndex = 1;
             lblReceptionist.Text = "Receptionist";
             // 
@@ -167,10 +160,9 @@
             lblDashboardReceptionist.FlatStyle = FlatStyle.Flat;
             lblDashboardReceptionist.Font = new Font("Microsoft Sans Serif", 18F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblDashboardReceptionist.ForeColor = Color.White;
-            lblDashboardReceptionist.Location = new Point(24, 15);
-            lblDashboardReceptionist.Margin = new Padding(2, 0, 2, 0);
+            lblDashboardReceptionist.Location = new Point(34, 25);
             lblDashboardReceptionist.Name = "lblDashboardReceptionist";
-            lblDashboardReceptionist.Size = new Size(140, 29);
+            lblDashboardReceptionist.Size = new Size(202, 40);
             lblDashboardReceptionist.TabIndex = 0;
             lblDashboardReceptionist.Text = "Dashboard";
             // 
@@ -180,10 +172,9 @@
             btnlogoutReceptionist.BackColor = Color.Transparent;
             btnlogoutReceptionist.FlatStyle = FlatStyle.Flat;
             btnlogoutReceptionist.ForeColor = Color.White;
-            btnlogoutReceptionist.Location = new Point(868, 24);
-            btnlogoutReceptionist.Margin = new Padding(2, 2, 2, 2);
+            btnlogoutReceptionist.Location = new Point(1240, 40);
             btnlogoutReceptionist.Name = "btnlogoutReceptionist";
-            btnlogoutReceptionist.Size = new Size(80, 25);
+            btnlogoutReceptionist.Size = new Size(114, 42);
             btnlogoutReceptionist.TabIndex = 7;
             btnlogoutReceptionist.Text = "⍈ Logout";
             btnlogoutReceptionist.UseVisualStyleBackColor = false;
@@ -195,11 +186,10 @@
             lblTaglineDashboardReceptionist.BackColor = Color.Transparent;
             lblTaglineDashboardReceptionist.Font = new Font("Microsoft Sans Serif", 12F, FontStyle.Regular, GraphicsUnit.Point, 0);
             lblTaglineDashboardReceptionist.ForeColor = Color.White;
-            lblTaglineDashboardReceptionist.Location = new Point(22, 47);
-            lblTaglineDashboardReceptionist.Margin = new Padding(2, 0, 2, 0);
+            lblTaglineDashboardReceptionist.Location = new Point(31, 78);
             lblTaglineDashboardReceptionist.Name = "lblTaglineDashboardReceptionist";
             lblTaglineDashboardReceptionist.RightToLeft = RightToLeft.Yes;
-            lblTaglineDashboardReceptionist.Size = new Size(341, 20);
+            lblTaglineDashboardReceptionist.Size = new Size(517, 29);
             lblTaglineDashboardReceptionist.TabIndex = 6;
             lblTaglineDashboardReceptionist.Text = "Seamless reservation, smarter hotel operations";
             // 
@@ -207,12 +197,11 @@
             // 
             lblStaySyncDashboardReceptionist.AutoSize = true;
             lblStaySyncDashboardReceptionist.BackColor = Color.Transparent;
-            lblStaySyncDashboardReceptionist.Font = new Font("Microsoft Sans Serif", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStaySyncDashboardReceptionist.Font = new Font("Showcard Gothic", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStaySyncDashboardReceptionist.ForeColor = Color.White;
-            lblStaySyncDashboardReceptionist.Location = new Point(22, 15);
-            lblStaySyncDashboardReceptionist.Margin = new Padding(2, 0, 2, 0);
+            lblStaySyncDashboardReceptionist.Location = new Point(31, 25);
             lblStaySyncDashboardReceptionist.Name = "lblStaySyncDashboardReceptionist";
-            lblStaySyncDashboardReceptionist.Size = new Size(149, 36);
+            lblStaySyncDashboardReceptionist.Size = new Size(248, 54);
             lblStaySyncDashboardReceptionist.TabIndex = 5;
             lblStaySyncDashboardReceptionist.Text = "StaySync";
             // 
@@ -228,21 +217,20 @@
             pnlDashboardCardReceptionist.Controls.Add(pnlDashboardDividerReceptionist);
             pnlDashboardCardReceptionist.Controls.Add(lblReceptionist);
             pnlDashboardCardReceptionist.Controls.Add(lblDashboardReceptionist);
-            pnlDashboardCardReceptionist.Location = new Point(178, 106);
-            pnlDashboardCardReceptionist.Margin = new Padding(2, 2, 2, 2);
+            pnlDashboardCardReceptionist.Location = new Point(254, 177);
             pnlDashboardCardReceptionist.Name = "pnlDashboardCardReceptionist";
-            pnlDashboardCardReceptionist.Size = new Size(685, 258);
+            pnlDashboardCardReceptionist.Size = new Size(979, 430);
             pnlDashboardCardReceptionist.TabIndex = 8;
             // 
             // Receptionist_Dashboard
             // 
-            AutoScaleDimensions = new SizeF(7F, 15F);
+            AutoScaleDimensions = new SizeF(10F, 25F);
             AutoScaleMode = AutoScaleMode.Font;
             AutoSize = true;
             BackColor = SystemColors.ButtonHighlight;
             BackgroundImage = Properties.Resources.artistic_blurry_colorful_wallpaper_background;
             BackgroundImageLayout = ImageLayout.Stretch;
-            ClientSize = new Size(956, 439);
+            ClientSize = new Size(1366, 732);
             Controls.Add(btnlogoutReceptionist);
             Controls.Add(lblTaglineDashboardReceptionist);
             Controls.Add(lblStaySyncDashboardReceptionist);
@@ -250,7 +238,8 @@
             Cursor = Cursors.Hand;
             ForeColor = SystemColors.ControlText;
             FormBorderStyle = FormBorderStyle.Fixed3D;
-            MinimumSize = new Size(706, 437);
+            Margin = new Padding(4, 5, 4, 5);
+            MinimumSize = new Size(997, 688);
             Name = "Receptionist_Dashboard";
             StartPosition = FormStartPosition.CenterScreen;
             Text = "Receptionist";

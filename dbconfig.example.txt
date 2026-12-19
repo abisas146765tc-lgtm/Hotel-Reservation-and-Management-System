@@ -1,0 +1,3 @@
+﻿Server=YOUR_SERVER_NAME;Database=HotelDB;Trusted_Connection=True;TrustServerCertificate=True;
+AdminUser=YOUR_ADMIN_USERNAME
+AdminPass=YOUR_ADMIN_PASSWORD

@@ -96,7 +96,7 @@ namespace Hotel_Reservation_and_Management_System.Data
             
             command.Parameters.AddWithValue("@idNumber", guest.IdNumber);
             
-            command.Parameters.AddWithValue("@classification", guest.Classification);
+            command.Parameters.AddWithValue("@classification", guest.Classification.ToString());
             
             connection.Open();
             
@@ -123,7 +123,7 @@ namespace Hotel_Reservation_and_Management_System.Data
 
             command.Parameters.AddWithValue("@idNumber", guest.IdNumber);
 
-            command.Parameters.AddWithValue("@classification", guest.Classification);
+            command.Parameters.AddWithValue("@classification", guest.Classification.ToString());
 
             command.Parameters.AddWithValue("@id", guest.GuestId);
 
@@ -134,13 +134,22 @@ namespace Hotel_Reservation_and_Management_System.Data
 
         public void Delete(int id)
         {
-            using var connection = Database.GetConnection();
-            string query = "DELETE FROM Guests WHERE GuestId = @id";
-            var command = new SqlCommand(query, connection);
-            command.Parameters.AddWithValue("@id", id);
-            connection.Open();
-            command.ExecuteNonQuery();
+            try
+            {
+                using var connection = Database.GetConnection();
+                string query = "DELETE FROM Guests WHERE GuestId = @id";
+                var command = new SqlCommand(query, connection);
+                command.Parameters.AddWithValue("@id", id);
+                connection.Open();
+                command.ExecuteNonQuery();
+            }
+            catch (SqlException ex) when (ex.Number == 547)
+            {
+                throw new InvalidOperationException(
+                    "Cannot delete this guest because they have existing reservations or billing records.");
+            }
         }
+ 
 
         private Guest MapGuest(SqlDataReader reader)
         {
@@ -152,7 +161,7 @@ namespace Hotel_Reservation_and_Management_System.Data
                 Phone = reader["phone"].ToString() ?? string.Empty,
                 IdNumber = reader["idNumber"].ToString() ?? string.Empty,
                 Classification = Enum.Parse<GuestClassification>(
-                    reader.GetString(reader.GetOrdinal("Classification")))
+                    reader.GetString(reader.GetOrdinal("Classification")))  
             };
         }
     }

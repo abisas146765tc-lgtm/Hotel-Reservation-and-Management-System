@@ -1,8 +1,4 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace Hotel_Reservation_and_Management_System.Models
 {
@@ -14,14 +10,23 @@ namespace Hotel_Reservation_and_Management_System.Models
         CheckedIn,
         CheckedOut
     }
+
     public class Reservation
     {
-        int ReservationID { get; set; }
-        int GuestID { get; set; }
-        int RoomID { get; set; }
-        DateTime CheckInDate { get; set; }
-        DateTime CheckOutDate { get; set; }
-        int NumberOfGuests { get; set; }
-        ReservationStatus Status { get; set; }
+        public int ReservationID { get; set; }
+        public int GuestID { get; set; }
+        public int RoomID { get; set; }
+        public DateTime CheckInDate { get; set; }
+        public DateTime CheckOutDate { get; set; }
+        public int NumberOfGuests { get; set; }
+        public decimal TotalAmount { get; set; }
+        public string? PromoCode { get; set; }
+        public decimal DiscountAmount { get; set; }
+        public ReservationStatus Status { get; set; }
+
+        // Helpful display fields when joining Guests & Rooms for Check-In / Check-Out grids
+        public string GuestName { get; set; } = string.Empty;
+        public string RoomNumber { get; set; } = string.Empty;
+        public string RoomType { get; set; } = string.Empty;
     }
 }

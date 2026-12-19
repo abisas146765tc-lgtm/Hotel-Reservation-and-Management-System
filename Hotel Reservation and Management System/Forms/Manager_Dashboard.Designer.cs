@@ -75,7 +75,7 @@
             lblTaglineDashboard.MaximumSize = new Size(210, 0);
             lblTaglineDashboard.Name = "lblTaglineDashboard";
             lblTaglineDashboard.RightToLeft = RightToLeft.No;
-            lblTaglineDashboard.Size = new Size(206, 30);
+            lblTaglineDashboard.Size = new Size(203, 44);
             lblTaglineDashboard.TabIndex = 1;
             lblTaglineDashboard.Text = "Seamless reservation, smarter hotel operations";
             // 
@@ -191,7 +191,7 @@
             lblAdministration.ForeColor = Color.White;
             lblAdministration.Location = new Point(44, 343);
             lblAdministration.Name = "lblAdministration";
-            lblAdministration.Size = new Size(110, 20);
+            lblAdministration.Size = new Size(165, 29);
             lblAdministration.TabIndex = 9;
             lblAdministration.Text = "Administration";
             // 
@@ -319,7 +319,7 @@
             lblFrontDeskOperation.ForeColor = Color.White;
             lblFrontDeskOperation.Location = new Point(35, 75);
             lblFrontDeskOperation.Name = "lblFrontDeskOperation";
-            lblFrontDeskOperation.Size = new Size(162, 20);
+            lblFrontDeskOperation.Size = new Size(243, 29);
             lblFrontDeskOperation.TabIndex = 1;
             lblFrontDeskOperation.Text = "Front Desk Operation";
             // 
@@ -332,7 +332,7 @@
             lblDashboard.ForeColor = Color.White;
             lblDashboard.Location = new Point(35, 27);
             lblDashboard.Name = "lblDashboard";
-            lblDashboard.Size = new Size(140, 29);
+            lblDashboard.Size = new Size(202, 40);
             lblDashboard.TabIndex = 0;
             lblDashboard.Text = "Dashboard";
             // 
@@ -340,11 +340,11 @@
             // 
             lblStaySyncDashboard.AutoSize = true;
             lblStaySyncDashboard.BackColor = Color.Transparent;
-            lblStaySyncDashboard.Font = new Font("Microsoft Sans Serif", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblStaySyncDashboard.Font = new Font("Showcard Gothic", 22F, FontStyle.Bold, GraphicsUnit.Point, 0);
             lblStaySyncDashboard.ForeColor = Color.White;
             lblStaySyncDashboard.Location = new Point(0, 9);
             lblStaySyncDashboard.Name = "lblStaySyncDashboard";
-            lblStaySyncDashboard.Size = new Size(149, 36);
+            lblStaySyncDashboard.Size = new Size(248, 54);
             lblStaySyncDashboard.TabIndex = 0;
             lblStaySyncDashboard.Text = "StaySync";
             // 

@@ -19,5 +19,18 @@ namespace Hotel_Reservation_and_Management_System.Configuration
         {
             return new GuestRepository();
         }
+
+        public static IBillRepository CreateBillRepository()
+        {
+            return new BillRepository();
+        }
+        public static IRateRepository CreateRateRepository()
+        {
+            return new RateRepository();
+        }
+        public static IUserRepository CreateUserRepository()
+        {
+            return new UserRepository();
+        }
     }
 }
