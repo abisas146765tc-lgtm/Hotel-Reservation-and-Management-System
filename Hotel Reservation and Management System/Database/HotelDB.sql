@@ -129,3 +129,4 @@ VALUES ('Juan Dela Cruz', 'juan@email.com', '09171234567', 'P1234567A', 'Regular
 INSERT INTO PromoCodes (Code, DiscountType, DiscountValue, ExpiryDate, IsActive)
 VALUES ('WELCOME20', 'Percentage', 20.00, '2026-12-31', 1);
 GO
+fp

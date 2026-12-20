@@ -15,12 +15,45 @@ namespace Hotel_Reservation_and_Management_System.Models
     }
     public class Room
     {
-        public int RoomId { get; set; }
-        public string RoomNumber { get; set; } = "";
-        public string RoomType { get; set; } = "";
-        public RoomStatus Status { get; set; }
-        public int MaxOccupancy { get; set; }
-        public string? Description { get; set; } //nullable
+        private int roomId;
+        private string roomNumber = "";
+        private string roomType = "";
+        private RoomStatus status;
+        private int maxOccupancy;
+        private string? description; 
+
+
+        public int RoomId
+        {
+            get { return roomId; }
+            set { roomId = value; }
+        }
+        public string RoomNumber
+        {
+            get { return roomNumber; }
+            set { roomNumber = value; }
+        }
+        public string RoomType
+        {
+            get { return roomType; }
+            set { roomType = value; }
+        }
+        public RoomStatus Status
+        {
+            get { return status; }
+            set { status = value; }
+        }
+        public int MaxOccupancy
+        {
+            get { return maxOccupancy; }
+            set { maxOccupancy = value; }
+        }
+
+        public string? Description
+        {
+            get { return description; }
+            set { description = value; }
+        }
 
     }
 }

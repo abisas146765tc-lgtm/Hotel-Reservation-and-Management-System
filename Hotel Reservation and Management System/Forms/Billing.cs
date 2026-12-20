@@ -1,15 +1,19 @@
+using Hotel_Reservation_and_Management_System.Configuration;
+using Hotel_Reservation_and_Management_System.Data;
+using Hotel_Reservation_and_Management_System.Interface;
+using Hotel_Reservation_and_Management_System.Models;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using Hotel_Reservation_and_Management_System.Data;
-using Hotel_Reservation_and_Management_System.Models;
 
 namespace Hotel_Reservation_and_Management_System
 {
     public partial class Billing : Form
     {
+        private readonly IPaymentRepository _paymentRepo =
+        RepositoryFactory.CreatePaymentRepository();
         private readonly ReservationRepository _resRepo = new();
         private readonly BillRepository _billRepo = new();
         private List<Reservation> _reservations = new();
@@ -79,7 +83,7 @@ namespace Hotel_Reservation_and_Management_System
             foreach (var res in _reservations)
             {
                 var bill = _billRepo.GetByReservationId(res.ReservationID);
-                decimal paid = PaymentRepository.GetTotalPaid(res.ReservationID);
+                decimal paid = _paymentRepo.GetTotalPaid(res.ReservationID); 
                 decimal roomCharge = res.TotalAmount;
                 decimal extras = bill != null ? Math.Max(0, bill.Subtotal - roomCharge) : 0m;
                 decimal total = bill?.TotalAmount ?? Math.Round(roomCharge * 1.12m, 2);
@@ -180,7 +184,7 @@ namespace Hotel_Reservation_and_Management_System
             }
 
             // 2. Save Payment via PaymentRepository.AddPayment
-            PaymentRepository.AddPayment(resId, total, method);
+            _paymentRepo.AddPayment(resId, total, method);
 
             MessageBox.Show($"Payment of ₱{total:N2} via {method} recorded for Reservation #{resId}!", "Payment Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
             ClearFields();

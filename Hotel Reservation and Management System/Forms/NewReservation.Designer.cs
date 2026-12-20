@@ -84,10 +84,9 @@ namespace Hotel_Reservation_and_Management_System
             pnlHeader.Controls.Add(btnBack);
             pnlHeader.Dock = DockStyle.Top;
             pnlHeader.Location = new Point(0, 0);
-            pnlHeader.Margin = new Padding(4);
             pnlHeader.Name = "pnlHeader";
-            pnlHeader.Padding = new Padding(36, 22, 36, 22);
-            pnlHeader.Size = new Size(1800, 105);
+            pnlHeader.Padding = new Padding(24, 15, 24, 15);
+            pnlHeader.Size = new Size(913, 70);
             pnlHeader.TabIndex = 1;
             // 
             // lblTitle
@@ -96,10 +95,9 @@ namespace Hotel_Reservation_and_Management_System
             lblTitle.Dock = DockStyle.Left;
             lblTitle.Font = new Font("Segoe UI", 18F, FontStyle.Bold);
             lblTitle.ForeColor = Color.White;
-            lblTitle.Location = new Point(36, 22);
-            lblTitle.Margin = new Padding(4, 0, 4, 0);
+            lblTitle.Location = new Point(24, 15);
             lblTitle.Name = "lblTitle";
-            lblTitle.Size = new Size(304, 48);
+            lblTitle.Size = new Size(207, 32);
             lblTitle.TabIndex = 0;
             lblTitle.Text = "New Reservation";
             lblTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -114,10 +112,9 @@ namespace Hotel_Reservation_and_Management_System
             btnBack.FlatStyle = FlatStyle.Flat;
             btnBack.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnBack.ForeColor = Color.White;
-            btnBack.Location = new Point(1606, 22);
-            btnBack.Margin = new Padding(4);
+            btnBack.Location = new Point(784, 15);
             btnBack.Name = "btnBack";
-            btnBack.Size = new Size(158, 61);
+            btnBack.Size = new Size(105, 40);
             btnBack.TabIndex = 1;
             btnBack.Text = "← Back";
             btnBack.UseVisualStyleBackColor = false;
@@ -128,11 +125,10 @@ namespace Hotel_Reservation_and_Management_System
             pnlBody.BackColor = Color.FromArgb(240, 243, 247);
             pnlBody.Controls.Add(tlpMain);
             pnlBody.Dock = DockStyle.Fill;
-            pnlBody.Location = new Point(0, 105);
-            pnlBody.Margin = new Padding(4);
+            pnlBody.Location = new Point(0, 70);
             pnlBody.Name = "pnlBody";
-            pnlBody.Padding = new Padding(36, 30, 36, 30);
-            pnlBody.Size = new Size(1800, 945);
+            pnlBody.Padding = new Padding(24, 20, 24, 20);
+            pnlBody.Size = new Size(913, 429);
             pnlBody.TabIndex = 0;
             // 
             // tlpMain
@@ -143,12 +139,11 @@ namespace Hotel_Reservation_and_Management_System
             tlpMain.Controls.Add(pnlFormContainer, 0, 0);
             tlpMain.Controls.Add(pnlGridContainer, 1, 0);
             tlpMain.Dock = DockStyle.Fill;
-            tlpMain.Location = new Point(36, 30);
-            tlpMain.Margin = new Padding(4);
+            tlpMain.Location = new Point(24, 20);
             tlpMain.Name = "tlpMain";
             tlpMain.RowCount = 1;
             tlpMain.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpMain.Size = new Size(1728, 885);
+            tlpMain.Size = new Size(865, 389);
             tlpMain.TabIndex = 0;
             // 
             // pnlFormContainer
@@ -159,10 +154,10 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormContainer.Controls.Add(lblFormTitle);
             pnlFormContainer.Dock = DockStyle.Fill;
             pnlFormContainer.Location = new Point(0, 0);
-            pnlFormContainer.Margin = new Padding(0, 0, 15, 0);
+            pnlFormContainer.Margin = new Padding(0, 0, 10, 0);
             pnlFormContainer.Name = "pnlFormContainer";
-            pnlFormContainer.Padding = new Padding(36, 27, 36, 27);
-            pnlFormContainer.Size = new Size(676, 885);
+            pnlFormContainer.Padding = new Padding(24, 18, 24, 18);
+            pnlFormContainer.Size = new Size(336, 389);
             pnlFormContainer.TabIndex = 0;
             // 
             // pnlFormScroll
@@ -170,11 +165,10 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormScroll.AutoScroll = true;
             pnlFormScroll.Controls.Add(pnlFormFields);
             pnlFormScroll.Dock = DockStyle.Fill;
-            pnlFormScroll.Location = new Point(36, 90);
-            pnlFormScroll.Margin = new Padding(4);
+            pnlFormScroll.Location = new Point(24, 60);
             pnlFormScroll.Name = "pnlFormScroll";
-            pnlFormScroll.Padding = new Padding(0, 6, 6, 6);
-            pnlFormScroll.Size = new Size(604, 684);
+            pnlFormScroll.Padding = new Padding(0, 4, 4, 4);
+            pnlFormScroll.Size = new Size(288, 255);
             pnlFormScroll.TabIndex = 0;
             // 
             // pnlFormFields
@@ -202,29 +196,28 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.Controls.Add(lblNotes, 0, 16);
             pnlFormFields.Controls.Add(txtNotes, 0, 17);
             pnlFormFields.Dock = DockStyle.Top;
-            pnlFormFields.Location = new Point(0, 6);
-            pnlFormFields.Margin = new Padding(4);
+            pnlFormFields.Location = new Point(0, 4);
             pnlFormFields.Name = "pnlFormFields";
             pnlFormFields.RowCount = 18;
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 54F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 114F));
-            pnlFormFields.Size = new Size(572, 870);
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 76F));
+            pnlFormFields.Size = new Size(267, 580);
             pnlFormFields.TabIndex = 0;
             // 
             // lblGuestName
@@ -232,10 +225,9 @@ namespace Hotel_Reservation_and_Management_System
             lblGuestName.Dock = DockStyle.Fill;
             lblGuestName.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblGuestName.ForeColor = Color.FromArgb(80, 80, 80);
-            lblGuestName.Location = new Point(4, 0);
-            lblGuestName.Margin = new Padding(4, 0, 4, 0);
+            lblGuestName.Location = new Point(3, 0);
             lblGuestName.Name = "lblGuestName";
-            lblGuestName.Size = new Size(564, 36);
+            lblGuestName.Size = new Size(261, 24);
             lblGuestName.TabIndex = 0;
             lblGuestName.Text = "Guest Full Name";
             lblGuestName.TextAlign = ContentAlignment.BottomLeft;
@@ -244,11 +236,10 @@ namespace Hotel_Reservation_and_Management_System
             // 
             txtGuestName.Dock = DockStyle.Fill;
             txtGuestName.Font = new Font("Segoe UI", 10.5F);
-            txtGuestName.Location = new Point(4, 40);
-            txtGuestName.Margin = new Padding(4);
+            txtGuestName.Location = new Point(3, 27);
             txtGuestName.Name = "txtGuestName";
             txtGuestName.PlaceholderText = "e.g. John Doe";
-            txtGuestName.Size = new Size(564, 35);
+            txtGuestName.Size = new Size(261, 26);
             txtGuestName.TabIndex = 1;
             // 
             // lblContact
@@ -256,10 +247,9 @@ namespace Hotel_Reservation_and_Management_System
             lblContact.Dock = DockStyle.Fill;
             lblContact.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblContact.ForeColor = Color.FromArgb(80, 80, 80);
-            lblContact.Location = new Point(4, 90);
-            lblContact.Margin = new Padding(4, 0, 4, 0);
+            lblContact.Location = new Point(3, 60);
             lblContact.Name = "lblContact";
-            lblContact.Size = new Size(564, 36);
+            lblContact.Size = new Size(261, 24);
             lblContact.TabIndex = 2;
             lblContact.Text = "Contact Number";
             lblContact.TextAlign = ContentAlignment.BottomLeft;
@@ -268,11 +258,10 @@ namespace Hotel_Reservation_and_Management_System
             // 
             txtContact.Dock = DockStyle.Fill;
             txtContact.Font = new Font("Segoe UI", 10.5F);
-            txtContact.Location = new Point(4, 130);
-            txtContact.Margin = new Padding(4);
+            txtContact.Location = new Point(3, 87);
             txtContact.Name = "txtContact";
             txtContact.PlaceholderText = "e.g. +63 912 345 6789";
-            txtContact.Size = new Size(564, 35);
+            txtContact.Size = new Size(261, 26);
             txtContact.TabIndex = 3;
             // 
             // lblEmail
@@ -280,10 +269,9 @@ namespace Hotel_Reservation_and_Management_System
             lblEmail.Dock = DockStyle.Fill;
             lblEmail.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblEmail.ForeColor = Color.FromArgb(80, 80, 80);
-            lblEmail.Location = new Point(4, 180);
-            lblEmail.Margin = new Padding(4, 0, 4, 0);
+            lblEmail.Location = new Point(3, 120);
             lblEmail.Name = "lblEmail";
-            lblEmail.Size = new Size(564, 36);
+            lblEmail.Size = new Size(261, 24);
             lblEmail.TabIndex = 4;
             lblEmail.Text = "Email Address";
             lblEmail.TextAlign = ContentAlignment.BottomLeft;
@@ -292,11 +280,10 @@ namespace Hotel_Reservation_and_Management_System
             // 
             txtEmail.Dock = DockStyle.Fill;
             txtEmail.Font = new Font("Segoe UI", 10.5F);
-            txtEmail.Location = new Point(4, 220);
-            txtEmail.Margin = new Padding(4);
+            txtEmail.Location = new Point(3, 147);
             txtEmail.Name = "txtEmail";
             txtEmail.PlaceholderText = "e.g. guest@email.com";
-            txtEmail.Size = new Size(564, 35);
+            txtEmail.Size = new Size(261, 26);
             txtEmail.TabIndex = 5;
             // 
             // lblRoomType
@@ -304,10 +291,9 @@ namespace Hotel_Reservation_and_Management_System
             lblRoomType.Dock = DockStyle.Fill;
             lblRoomType.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblRoomType.ForeColor = Color.FromArgb(80, 80, 80);
-            lblRoomType.Location = new Point(4, 270);
-            lblRoomType.Margin = new Padding(4, 0, 4, 0);
+            lblRoomType.Location = new Point(3, 180);
             lblRoomType.Name = "lblRoomType";
-            lblRoomType.Size = new Size(564, 36);
+            lblRoomType.Size = new Size(261, 24);
             lblRoomType.TabIndex = 6;
             lblRoomType.Text = "Room Type";
             lblRoomType.TextAlign = ContentAlignment.BottomLeft;
@@ -319,10 +305,9 @@ namespace Hotel_Reservation_and_Management_System
             cmbRoomType.Font = new Font("Segoe UI", 10.5F);
             cmbRoomType.FormattingEnabled = true;
             cmbRoomType.Items.AddRange(new object[] { "Single", "Double", "Suite", "Deluxe", "Family", "Penthouse" });
-            cmbRoomType.Location = new Point(4, 310);
-            cmbRoomType.Margin = new Padding(4);
+            cmbRoomType.Location = new Point(3, 207);
             cmbRoomType.Name = "cmbRoomType";
-            cmbRoomType.Size = new Size(564, 38);
+            cmbRoomType.Size = new Size(261, 27);
             cmbRoomType.TabIndex = 7;
             // 
             // lblRoomNumber
@@ -330,10 +315,9 @@ namespace Hotel_Reservation_and_Management_System
             lblRoomNumber.Dock = DockStyle.Fill;
             lblRoomNumber.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblRoomNumber.ForeColor = Color.FromArgb(80, 80, 80);
-            lblRoomNumber.Location = new Point(4, 360);
-            lblRoomNumber.Margin = new Padding(4, 0, 4, 0);
+            lblRoomNumber.Location = new Point(3, 240);
             lblRoomNumber.Name = "lblRoomNumber";
-            lblRoomNumber.Size = new Size(564, 36);
+            lblRoomNumber.Size = new Size(261, 24);
             lblRoomNumber.TabIndex = 8;
             lblRoomNumber.Text = "Room Number";
             lblRoomNumber.TextAlign = ContentAlignment.BottomLeft;
@@ -344,10 +328,9 @@ namespace Hotel_Reservation_and_Management_System
             cmbRoomNumber.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbRoomNumber.Font = new Font("Segoe UI", 10.5F);
             cmbRoomNumber.FormattingEnabled = true;
-            cmbRoomNumber.Location = new Point(4, 400);
-            cmbRoomNumber.Margin = new Padding(4);
+            cmbRoomNumber.Location = new Point(3, 267);
             cmbRoomNumber.Name = "cmbRoomNumber";
-            cmbRoomNumber.Size = new Size(564, 38);
+            cmbRoomNumber.Size = new Size(261, 27);
             cmbRoomNumber.TabIndex = 9;
             // 
             // lblCheckIn
@@ -355,10 +338,9 @@ namespace Hotel_Reservation_and_Management_System
             lblCheckIn.Dock = DockStyle.Fill;
             lblCheckIn.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblCheckIn.ForeColor = Color.FromArgb(80, 80, 80);
-            lblCheckIn.Location = new Point(4, 450);
-            lblCheckIn.Margin = new Padding(4, 0, 4, 0);
+            lblCheckIn.Location = new Point(3, 300);
             lblCheckIn.Name = "lblCheckIn";
-            lblCheckIn.Size = new Size(564, 36);
+            lblCheckIn.Size = new Size(261, 24);
             lblCheckIn.TabIndex = 10;
             lblCheckIn.Text = "Check-In Date";
             lblCheckIn.TextAlign = ContentAlignment.BottomLeft;
@@ -368,10 +350,9 @@ namespace Hotel_Reservation_and_Management_System
             dtpCheckIn.Dock = DockStyle.Fill;
             dtpCheckIn.Font = new Font("Segoe UI", 10.5F);
             dtpCheckIn.Format = DateTimePickerFormat.Short;
-            dtpCheckIn.Location = new Point(4, 490);
-            dtpCheckIn.Margin = new Padding(4);
+            dtpCheckIn.Location = new Point(3, 327);
             dtpCheckIn.Name = "dtpCheckIn";
-            dtpCheckIn.Size = new Size(564, 35);
+            dtpCheckIn.Size = new Size(261, 26);
             dtpCheckIn.TabIndex = 11;
             // 
             // lblCheckOut
@@ -379,10 +360,9 @@ namespace Hotel_Reservation_and_Management_System
             lblCheckOut.Dock = DockStyle.Fill;
             lblCheckOut.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblCheckOut.ForeColor = Color.FromArgb(80, 80, 80);
-            lblCheckOut.Location = new Point(4, 540);
-            lblCheckOut.Margin = new Padding(4, 0, 4, 0);
+            lblCheckOut.Location = new Point(3, 360);
             lblCheckOut.Name = "lblCheckOut";
-            lblCheckOut.Size = new Size(564, 36);
+            lblCheckOut.Size = new Size(261, 24);
             lblCheckOut.TabIndex = 12;
             lblCheckOut.Text = "Check-Out Date";
             lblCheckOut.TextAlign = ContentAlignment.BottomLeft;
@@ -392,10 +372,9 @@ namespace Hotel_Reservation_and_Management_System
             dtpCheckOut.Dock = DockStyle.Fill;
             dtpCheckOut.Font = new Font("Segoe UI", 10.5F);
             dtpCheckOut.Format = DateTimePickerFormat.Short;
-            dtpCheckOut.Location = new Point(4, 580);
-            dtpCheckOut.Margin = new Padding(4);
+            dtpCheckOut.Location = new Point(3, 387);
             dtpCheckOut.Name = "dtpCheckOut";
-            dtpCheckOut.Size = new Size(564, 35);
+            dtpCheckOut.Size = new Size(261, 26);
             dtpCheckOut.TabIndex = 13;
             // 
             // lblGuests
@@ -403,10 +382,9 @@ namespace Hotel_Reservation_and_Management_System
             lblGuests.Dock = DockStyle.Fill;
             lblGuests.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblGuests.ForeColor = Color.FromArgb(80, 80, 80);
-            lblGuests.Location = new Point(4, 630);
-            lblGuests.Margin = new Padding(4, 0, 4, 0);
+            lblGuests.Location = new Point(3, 420);
             lblGuests.Name = "lblGuests";
-            lblGuests.Size = new Size(564, 36);
+            lblGuests.Size = new Size(261, 24);
             lblGuests.TabIndex = 14;
             lblGuests.Text = "Number of Guests";
             lblGuests.TextAlign = ContentAlignment.BottomLeft;
@@ -415,12 +393,11 @@ namespace Hotel_Reservation_and_Management_System
             // 
             nudGuests.Dock = DockStyle.Fill;
             nudGuests.Font = new Font("Segoe UI", 10.5F);
-            nudGuests.Location = new Point(4, 670);
-            nudGuests.Margin = new Padding(4);
+            nudGuests.Location = new Point(3, 447);
             nudGuests.Maximum = new decimal(new int[] { 20, 0, 0, 0 });
             nudGuests.Minimum = new decimal(new int[] { 1, 0, 0, 0 });
             nudGuests.Name = "nudGuests";
-            nudGuests.Size = new Size(564, 35);
+            nudGuests.Size = new Size(261, 26);
             nudGuests.TabIndex = 15;
             nudGuests.Value = new decimal(new int[] { 1, 0, 0, 0 });
             // 
@@ -429,10 +406,9 @@ namespace Hotel_Reservation_and_Management_System
             lblNotes.Dock = DockStyle.Fill;
             lblNotes.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
             lblNotes.ForeColor = Color.FromArgb(80, 80, 80);
-            lblNotes.Location = new Point(4, 720);
-            lblNotes.Margin = new Padding(4, 0, 4, 0);
+            lblNotes.Location = new Point(3, 480);
             lblNotes.Name = "lblNotes";
-            lblNotes.Size = new Size(564, 36);
+            lblNotes.Size = new Size(261, 24);
             lblNotes.TabIndex = 16;
             lblNotes.Text = "Special Requests / Notes";
             lblNotes.TextAlign = ContentAlignment.BottomLeft;
@@ -441,13 +417,12 @@ namespace Hotel_Reservation_and_Management_System
             // 
             txtNotes.Dock = DockStyle.Fill;
             txtNotes.Font = new Font("Segoe UI", 10.5F);
-            txtNotes.Location = new Point(4, 760);
-            txtNotes.Margin = new Padding(4);
+            txtNotes.Location = new Point(3, 507);
             txtNotes.Multiline = true;
             txtNotes.Name = "txtNotes";
             txtNotes.PlaceholderText = "Early check-in, extra pillows, airport pickup...";
             txtNotes.ScrollBars = ScrollBars.Vertical;
-            txtNotes.Size = new Size(564, 106);
+            txtNotes.Size = new Size(261, 70);
             txtNotes.TabIndex = 17;
             // 
             // tlpButtons
@@ -458,13 +433,12 @@ namespace Hotel_Reservation_and_Management_System
             tlpButtons.Controls.Add(btnCreate, 0, 0);
             tlpButtons.Controls.Add(btnClear, 1, 0);
             tlpButtons.Dock = DockStyle.Bottom;
-            tlpButtons.Location = new Point(36, 774);
-            tlpButtons.Margin = new Padding(4);
+            tlpButtons.Location = new Point(24, 315);
             tlpButtons.Name = "tlpButtons";
-            tlpButtons.Padding = new Padding(0, 18, 0, 0);
+            tlpButtons.Padding = new Padding(0, 12, 0, 0);
             tlpButtons.RowCount = 1;
             tlpButtons.RowStyles.Add(new RowStyle(SizeType.Percent, 100F));
-            tlpButtons.Size = new Size(604, 84);
+            tlpButtons.Size = new Size(288, 56);
             tlpButtons.TabIndex = 1;
             // 
             // btnCreate
@@ -476,10 +450,10 @@ namespace Hotel_Reservation_and_Management_System
             btnCreate.FlatStyle = FlatStyle.Flat;
             btnCreate.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnCreate.ForeColor = Color.White;
-            btnCreate.Location = new Point(0, 18);
-            btnCreate.Margin = new Padding(0, 0, 15, 0);
+            btnCreate.Location = new Point(0, 12);
+            btnCreate.Margin = new Padding(0, 0, 10, 0);
             btnCreate.Name = "btnCreate";
-            btnCreate.Size = new Size(377, 66);
+            btnCreate.Size = new Size(177, 44);
             btnCreate.TabIndex = 0;
             btnCreate.Text = "➕  Book Reservation";
             btnCreate.UseVisualStyleBackColor = false;
@@ -494,10 +468,10 @@ namespace Hotel_Reservation_and_Management_System
             btnClear.FlatStyle = FlatStyle.Flat;
             btnClear.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             btnClear.ForeColor = Color.FromArgb(31, 58, 95);
-            btnClear.Location = new Point(392, 18);
+            btnClear.Location = new Point(187, 12);
             btnClear.Margin = new Padding(0);
             btnClear.Name = "btnClear";
-            btnClear.Size = new Size(212, 66);
+            btnClear.Size = new Size(101, 44);
             btnClear.TabIndex = 1;
             btnClear.Text = "✖  Clear";
             btnClear.UseVisualStyleBackColor = false;
@@ -508,10 +482,9 @@ namespace Hotel_Reservation_and_Management_System
             lblFormTitle.Dock = DockStyle.Top;
             lblFormTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblFormTitle.ForeColor = Color.FromArgb(31, 58, 95);
-            lblFormTitle.Location = new Point(36, 27);
-            lblFormTitle.Margin = new Padding(4, 0, 4, 0);
+            lblFormTitle.Location = new Point(24, 18);
             lblFormTitle.Name = "lblFormTitle";
-            lblFormTitle.Size = new Size(604, 63);
+            lblFormTitle.Size = new Size(288, 42);
             lblFormTitle.TabIndex = 2;
             lblFormTitle.Text = "Reservation Details";
             lblFormTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -524,11 +497,11 @@ namespace Hotel_Reservation_and_Management_System
             pnlGridContainer.Controls.Add(pnlSearchBar);
             pnlGridContainer.Controls.Add(lblGridTitle);
             pnlGridContainer.Dock = DockStyle.Fill;
-            pnlGridContainer.Location = new Point(706, 0);
-            pnlGridContainer.Margin = new Padding(15, 0, 0, 0);
+            pnlGridContainer.Location = new Point(356, 0);
+            pnlGridContainer.Margin = new Padding(10, 0, 0, 0);
             pnlGridContainer.Name = "pnlGridContainer";
-            pnlGridContainer.Padding = new Padding(36, 27, 36, 27);
-            pnlGridContainer.Size = new Size(1022, 885);
+            pnlGridContainer.Padding = new Padding(24, 18, 24, 18);
+            pnlGridContainer.Size = new Size(509, 389);
             pnlGridContainer.TabIndex = 1;
             // 
             // dgvRooms
@@ -563,8 +536,7 @@ namespace Hotel_Reservation_and_Management_System
             dgvRooms.Dock = DockStyle.Fill;
             dgvRooms.EnableHeadersVisualStyles = false;
             dgvRooms.GridColor = Color.FromArgb(230, 230, 230);
-            dgvRooms.Location = new Point(36, 156);
-            dgvRooms.Margin = new Padding(4);
+            dgvRooms.Location = new Point(24, 104);
             dgvRooms.MultiSelect = false;
             dgvRooms.Name = "dgvRooms";
             dgvRooms.ReadOnly = true;
@@ -572,7 +544,7 @@ namespace Hotel_Reservation_and_Management_System
             dgvRooms.RowHeadersWidth = 62;
             dgvRooms.RowTemplate.Height = 36;
             dgvRooms.SelectionMode = DataGridViewSelectionMode.FullRowSelect;
-            dgvRooms.Size = new Size(950, 702);
+            dgvRooms.Size = new Size(461, 267);
             dgvRooms.TabIndex = 0;
             dgvRooms.CellClick += dgvRooms_CellClick;
             // 
@@ -631,32 +603,29 @@ namespace Hotel_Reservation_and_Management_System
             pnlSearchBar.Controls.Add(cmbFilterRoomType);
             pnlSearchBar.Controls.Add(lblSearchIcon);
             pnlSearchBar.Dock = DockStyle.Top;
-            pnlSearchBar.Location = new Point(36, 90);
-            pnlSearchBar.Margin = new Padding(4);
+            pnlSearchBar.Location = new Point(24, 60);
             pnlSearchBar.Name = "pnlSearchBar";
-            pnlSearchBar.Padding = new Padding(0, 6, 0, 15);
-            pnlSearchBar.Size = new Size(950, 66);
+            pnlSearchBar.Padding = new Padding(0, 4, 0, 10);
+            pnlSearchBar.Size = new Size(461, 44);
             pnlSearchBar.TabIndex = 1;
             // 
             // txtSearch
             // 
             txtSearch.Dock = DockStyle.Fill;
             txtSearch.Font = new Font("Segoe UI", 10.5F);
-            txtSearch.Location = new Point(48, 6);
-            txtSearch.Margin = new Padding(4);
+            txtSearch.Location = new Point(32, 4);
             txtSearch.Name = "txtSearch";
             txtSearch.PlaceholderText = "Search available rooms by room # or type...";
-            txtSearch.Size = new Size(664, 35);
+            txtSearch.Size = new Size(269, 26);
             txtSearch.TabIndex = 0;
             txtSearch.TextChanged += txtSearch_TextChanged;
             // 
             // pnlFilterSpacer
             // 
             pnlFilterSpacer.Dock = DockStyle.Right;
-            pnlFilterSpacer.Location = new Point(712, 6);
-            pnlFilterSpacer.Margin = new Padding(4);
+            pnlFilterSpacer.Location = new Point(301, 4);
             pnlFilterSpacer.Name = "pnlFilterSpacer";
-            pnlFilterSpacer.Size = new Size(15, 45);
+            pnlFilterSpacer.Size = new Size(10, 30);
             pnlFilterSpacer.TabIndex = 1;
             // 
             // cmbFilterRoomType
@@ -666,20 +635,18 @@ namespace Hotel_Reservation_and_Management_System
             cmbFilterRoomType.Font = new Font("Segoe UI", 10F);
             cmbFilterRoomType.FormattingEnabled = true;
             cmbFilterRoomType.Items.AddRange(new object[] { "All Types", "Single", "Double", "Suite", "Deluxe", "Family", "Penthouse" });
-            cmbFilterRoomType.Location = new Point(727, 6);
-            cmbFilterRoomType.Margin = new Padding(4);
+            cmbFilterRoomType.Location = new Point(311, 4);
             cmbFilterRoomType.Name = "cmbFilterRoomType";
-            cmbFilterRoomType.Size = new Size(223, 36);
+            cmbFilterRoomType.Size = new Size(150, 25);
             cmbFilterRoomType.TabIndex = 2;
             // 
             // lblSearchIcon
             // 
             lblSearchIcon.Dock = DockStyle.Left;
             lblSearchIcon.Font = new Font("Segoe UI", 12F);
-            lblSearchIcon.Location = new Point(0, 6);
-            lblSearchIcon.Margin = new Padding(4, 0, 4, 0);
+            lblSearchIcon.Location = new Point(0, 4);
             lblSearchIcon.Name = "lblSearchIcon";
-            lblSearchIcon.Size = new Size(48, 45);
+            lblSearchIcon.Size = new Size(32, 30);
             lblSearchIcon.TabIndex = 3;
             lblSearchIcon.Text = "🔍";
             lblSearchIcon.TextAlign = ContentAlignment.MiddleCenter;
@@ -689,10 +656,9 @@ namespace Hotel_Reservation_and_Management_System
             lblGridTitle.Dock = DockStyle.Top;
             lblGridTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
             lblGridTitle.ForeColor = Color.FromArgb(31, 58, 95);
-            lblGridTitle.Location = new Point(36, 27);
-            lblGridTitle.Margin = new Padding(4, 0, 4, 0);
+            lblGridTitle.Location = new Point(24, 18);
             lblGridTitle.Name = "lblGridTitle";
-            lblGridTitle.Size = new Size(950, 63);
+            lblGridTitle.Size = new Size(461, 42);
             lblGridTitle.TabIndex = 2;
             lblGridTitle.Text = "Available Rooms";
             lblGridTitle.TextAlign = ContentAlignment.MiddleLeft;
@@ -700,12 +666,11 @@ namespace Hotel_Reservation_and_Management_System
             // 
             // NewReservation
             // 
-            AutoScaleDimensions = new SizeF(144F, 144F);
+            AutoScaleDimensions = new SizeF(96F, 96F);
             AutoScaleMode = AutoScaleMode.Dpi;
-            ClientSize = new Size(1800, 1050);
+            ClientSize = new Size(913, 499);
             Controls.Add(pnlBody);
             Controls.Add(pnlHeader);
-            Margin = new Padding(4);
             Name = "NewReservation";
             Text = "New Reservation — StaySync";
             Load += NewReservation_Load;

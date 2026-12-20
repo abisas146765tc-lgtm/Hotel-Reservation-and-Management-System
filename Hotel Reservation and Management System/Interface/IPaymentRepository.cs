@@ -3,14 +3,16 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Hotel_Reservation_and_Management_System.Models;
+using Hotel_Reservation_and_Management_System.Models.payment;
 
 namespace Hotel_Reservation_and_Management_System.Interface
 {
     public interface IPaymentRepository
     {
-        List<Payment> GetPaymentByBill(int billId);
-        void AddPayment(Payment payment);
-        decimal GetTotalPayments(int billId);
+        void AddPayment(int reservationId, decimal amount, string paymentMethod);
+
+        decimal GetTotalPaid(int reservationId);
+
+        List<PaymentRecord> GetAllPayments();
     }
 }
