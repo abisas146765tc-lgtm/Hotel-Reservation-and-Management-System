@@ -94,11 +94,15 @@ CREATE TABLE Reservations (
 
 CREATE TABLE Bills (
     BillId INT IDENTITY(1,1) PRIMARY KEY,
-    ReservationId INT NOT NULL FOREIGN KEY REFERENCES Reservations(ReservationId),
-    BillDate DATETIME NOT NULL DEFAULT GETDATE(),
-    Subtotal DECIMAL(10, 2) NOT NULL,
-    Tax DECIMAL(10, 2) NOT NULL DEFAULT 0,
-    TotalAmount DECIMAL(10, 2) NOT NULL
+    ReservationId INT NOT NULL,
+    BillDate DATETIME NOT NULL,
+    Subtotal DECIMAL(10,2) NOT NULL,
+    Discount DECIMAL(10,2) NOT NULL DEFAULT 0,
+    Tax DECIMAL(10,2) NOT NULL,
+    TotalAmount DECIMAL(10,2) NOT NULL,
+
+    FOREIGN KEY (ReservationId)
+        REFERENCES Reservations(ReservationID)
 );
 
 CREATE TABLE Payments (
@@ -129,4 +133,3 @@ VALUES ('Juan Dela Cruz', 'juan@email.com', '09171234567', 'P1234567A', 'Regular
 INSERT INTO PromoCodes (Code, DiscountType, DiscountValue, ExpiryDate, IsActive)
 VALUES ('WELCOME20', 'Percentage', 20.00, '2026-12-31', 1);
 GO
-fp

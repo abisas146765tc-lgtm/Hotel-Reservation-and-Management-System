@@ -12,6 +12,7 @@ namespace Hotel_Reservation_and_Management_System.Models
         private int reservationId;
         private DateTime billDate;
         private decimal subtotal;
+        private decimal discount;
         private decimal tax;
         private decimal totalAmount;
 
@@ -37,6 +38,12 @@ namespace Hotel_Reservation_and_Management_System.Models
         {
             get { return subtotal; }
             set { subtotal = value; }
+        }
+
+        public decimal Discount
+        {
+            get { return discount; }
+            set { discount = value; }
         }
 
         public decimal Tax
