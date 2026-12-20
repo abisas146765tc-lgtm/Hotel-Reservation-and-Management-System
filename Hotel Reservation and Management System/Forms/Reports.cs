@@ -1,3 +1,7 @@
+using Hotel_Reservation_and_Management_System.Configuration;
+using Hotel_Reservation_and_Management_System.Data;
+using Hotel_Reservation_and_Management_System.Interface;
+using Hotel_Reservation_and_Management_System.Models;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -5,13 +9,13 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using System.Windows.Forms;
-using Hotel_Reservation_and_Management_System.Data;
-using Hotel_Reservation_and_Management_System.Models;
 
 namespace Hotel_Reservation_and_Management_System
 {
     public partial class Reports : Form
     {
+        private readonly IPaymentRepository _paymentRepo =
+        RepositoryFactory.CreatePaymentRepository();
         private readonly ReservationRepository _resRepo = new();
         private readonly RoomRepository _roomRepo = new();
 
@@ -64,7 +68,7 @@ namespace Hotel_Reservation_and_Management_System
         {
             var rooms = _roomRepo.GetAllRooms();
             var reservations = _resRepo.GetAllReservation();
-            var payments = PaymentRepository.GetAllPayments();
+            var payments = _paymentRepo.GetAllPayments();
 
             DateTime from = dtpFrom.Value.Date;
             DateTime to = dtpTo.Value.Date.AddDays(1).AddTicks(-1);

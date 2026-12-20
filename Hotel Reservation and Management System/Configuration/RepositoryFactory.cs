@@ -32,5 +32,9 @@ namespace Hotel_Reservation_and_Management_System.Configuration
         {
             return new UserRepository();
         }
+        public static IPaymentRepository CreatePaymentRepository()
+        {
+            return new PaymentRepository();
+        }
     }
 }

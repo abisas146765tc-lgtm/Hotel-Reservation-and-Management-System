@@ -53,10 +53,6 @@ namespace Hotel_Reservation_and_Management_System
             lblFormTitle = new Label();
             pnlGridContainer = new Panel();
             dgvRates = new DataGridView();
-            pnlSearchBar = new Panel();
-            txtSearch = new TextBox();
-            lblSearchIcon = new Label();
-            lblGridTitle = new Label();
             colRateId = new DataGridViewTextBoxColumn();
             colRoomType = new DataGridViewTextBoxColumn();
             colSeason = new DataGridViewTextBoxColumn();
@@ -66,6 +62,10 @@ namespace Hotel_Reservation_and_Management_System
             colEffectiveTo = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
             colDescription = new DataGridViewTextBoxColumn();
+            pnlSearchBar = new Panel();
+            txtSearch = new TextBox();
+            lblSearchIcon = new Label();
+            lblGridTitle = new Label();
             pnlHeader.SuspendLayout();
             pnlBody.SuspendLayout();
             tlpMain.SuspendLayout();
@@ -572,52 +572,6 @@ namespace Hotel_Reservation_and_Management_System
             dgvRates.TabIndex = 0;
             dgvRates.CellClick += dgvRates_CellClick;
             // 
-            // pnlSearchBar
-            // 
-            pnlSearchBar.Controls.Add(txtSearch);
-            pnlSearchBar.Controls.Add(lblSearchIcon);
-            pnlSearchBar.Dock = DockStyle.Top;
-            pnlSearchBar.Location = new Point(24, 60);
-            pnlSearchBar.Name = "pnlSearchBar";
-            pnlSearchBar.Padding = new Padding(0, 4, 0, 10);
-            pnlSearchBar.Size = new Size(634, 44);
-            pnlSearchBar.TabIndex = 1;
-            // 
-            // txtSearch
-            // 
-            txtSearch.Dock = DockStyle.Fill;
-            txtSearch.Font = new Font("Segoe UI", 10.5F);
-            txtSearch.Location = new Point(32, 4);
-            txtSearch.Name = "txtSearch";
-            txtSearch.PlaceholderText = "Search rates by room type, tier, or status...";
-            txtSearch.Size = new Size(602, 26);
-            txtSearch.TabIndex = 0;
-            txtSearch.TextChanged += txtSearch_TextChanged;
-            // 
-            // lblSearchIcon
-            // 
-            lblSearchIcon.Dock = DockStyle.Left;
-            lblSearchIcon.Font = new Font("Segoe UI", 12F);
-            lblSearchIcon.Location = new Point(0, 4);
-            lblSearchIcon.Name = "lblSearchIcon";
-            lblSearchIcon.Size = new Size(32, 30);
-            lblSearchIcon.TabIndex = 1;
-            lblSearchIcon.Text = "🔍";
-            lblSearchIcon.TextAlign = ContentAlignment.MiddleCenter;
-            // 
-            // lblGridTitle
-            // 
-            lblGridTitle.Dock = DockStyle.Top;
-            lblGridTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
-            lblGridTitle.ForeColor = Color.FromArgb(31, 58, 95);
-            lblGridTitle.Location = new Point(24, 18);
-            lblGridTitle.Name = "lblGridTitle";
-            lblGridTitle.Size = new Size(634, 42);
-            lblGridTitle.TabIndex = 2;
-            lblGridTitle.Text = "Configured Room Rates";
-            lblGridTitle.TextAlign = ContentAlignment.MiddleLeft;
-            lblGridTitle.UseMnemonic = false;
-            // 
             // colRateId
             // 
             colRateId.FillWeight = 45F;
@@ -675,6 +629,52 @@ namespace Hotel_Reservation_and_Management_System
             colDescription.HeaderText = "Description";
             colDescription.Name = "colDescription";
             colDescription.ReadOnly = true;
+            // 
+            // pnlSearchBar
+            // 
+            pnlSearchBar.Controls.Add(txtSearch);
+            pnlSearchBar.Controls.Add(lblSearchIcon);
+            pnlSearchBar.Dock = DockStyle.Top;
+            pnlSearchBar.Location = new Point(24, 60);
+            pnlSearchBar.Name = "pnlSearchBar";
+            pnlSearchBar.Padding = new Padding(0, 4, 0, 10);
+            pnlSearchBar.Size = new Size(634, 44);
+            pnlSearchBar.TabIndex = 1;
+            // 
+            // txtSearch
+            // 
+            txtSearch.Dock = DockStyle.Fill;
+            txtSearch.Font = new Font("Segoe UI", 10.5F);
+            txtSearch.Location = new Point(32, 4);
+            txtSearch.Name = "txtSearch";
+            txtSearch.PlaceholderText = "Search rates by room type, tier, or status...";
+            txtSearch.Size = new Size(602, 26);
+            txtSearch.TabIndex = 0;
+            txtSearch.TextChanged += txtSearch_TextChanged;
+            // 
+            // lblSearchIcon
+            // 
+            lblSearchIcon.Dock = DockStyle.Left;
+            lblSearchIcon.Font = new Font("Segoe UI", 12F);
+            lblSearchIcon.Location = new Point(0, 4);
+            lblSearchIcon.Name = "lblSearchIcon";
+            lblSearchIcon.Size = new Size(32, 30);
+            lblSearchIcon.TabIndex = 1;
+            lblSearchIcon.Text = "🔍";
+            lblSearchIcon.TextAlign = ContentAlignment.MiddleCenter;
+            // 
+            // lblGridTitle
+            // 
+            lblGridTitle.Dock = DockStyle.Top;
+            lblGridTitle.Font = new Font("Segoe UI", 14F, FontStyle.Bold);
+            lblGridTitle.ForeColor = Color.FromArgb(31, 58, 95);
+            lblGridTitle.Location = new Point(24, 18);
+            lblGridTitle.Name = "lblGridTitle";
+            lblGridTitle.Size = new Size(634, 42);
+            lblGridTitle.TabIndex = 2;
+            lblGridTitle.Text = "Configured Room Rates";
+            lblGridTitle.TextAlign = ContentAlignment.MiddleLeft;
+            lblGridTitle.UseMnemonic = false;
             // 
             // RateManagement
             // 

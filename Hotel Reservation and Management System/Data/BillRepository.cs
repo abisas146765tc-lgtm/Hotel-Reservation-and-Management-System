@@ -124,6 +124,7 @@ namespace Hotel_Reservation_and_Management_System.Data
                 ReservationId = Convert.ToInt32(reader["ReservationId"]),
                 BillDate = Convert.ToDateTime(reader["BillDate"]),
                 Subtotal = Convert.ToDecimal(reader["Subtotal"]),
+                Discount = reader.GetDecimal(reader.GetOrdinal("Discount")),
                 Tax = Convert.ToDecimal(reader["Tax"]),
                 TotalAmount = Convert.ToDecimal(reader["TotalAmount"])
             };

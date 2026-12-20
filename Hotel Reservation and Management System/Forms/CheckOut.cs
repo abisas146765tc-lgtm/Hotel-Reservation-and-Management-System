@@ -1,15 +1,19 @@
-using System;
+using Hotel_Reservation_and_Management_System.Configuration;
+using Hotel_Reservation_and_Management_System.Data;
+using Hotel_Reservation_and_Management_System.Interface;
+using Hotel_Reservation_and_Management_System.Models;
+    using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using Hotel_Reservation_and_Management_System.Data;
-using Hotel_Reservation_and_Management_System.Models;
 
 namespace Hotel_Reservation_and_Management_System
 {
     public partial class CheckOut : Form
     {
+        private readonly IPaymentRepository _paymentRepo =
+        RepositoryFactory.CreatePaymentRepository();
         private readonly ReservationRepository _resRepo = new();
         private readonly RoomRepository _roomRepo = new();
         private readonly BillRepository _billRepo = new();
@@ -79,7 +83,7 @@ namespace Hotel_Reservation_and_Management_System
             {
                 var bill = _billRepo.GetByReservationId(res.ReservationID);
                 decimal total = bill?.TotalAmount ?? Math.Round(res.TotalAmount * 1.12m, 2);
-                decimal paid = PaymentRepository.GetTotalPaid(res.ReservationID);
+                decimal paid = _paymentRepo.GetTotalPaid(res.ReservationID);
                 decimal balance = Math.Max(0, total - paid);
 
                 dgvCheckedIn.Rows.Add(
@@ -120,7 +124,7 @@ namespace Hotel_Reservation_and_Management_System
             decimal.TryParse(txtExtraCharges.Text, out decimal extra);
 
             decimal totalWithTax = Math.Round((room + extra) * 1.12m, 2);
-            decimal paid = PaymentRepository.GetTotalPaid(resId);
+            decimal paid = _paymentRepo.GetTotalPaid(resId);
             decimal due = Math.Max(0, totalWithTax - paid);
             txtTotalDue.Text = due.ToString("F2");
         }
@@ -147,7 +151,7 @@ namespace Hotel_Reservation_and_Management_System
                     "Settle Balance & Check Out", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
                 if (settle != DialogResult.Yes) return;
-                PaymentRepository.AddPayment(resId, balanceDue, "Cash");
+                _paymentRepo.AddPayment(resId, balanceDue, "Cash");
             }
 
             // 1. Update Reservation Status to CheckedOut
