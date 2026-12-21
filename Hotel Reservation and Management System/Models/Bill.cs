@@ -8,11 +8,54 @@ namespace Hotel_Reservation_and_Management_System.Models
 {
     public class Bill
     {
-        public int BillId { get; set; }
-        public int ReservationId { get; set; }
-        public DateTime BillDate { get; set; }
-        public decimal Subtotal { get; set; }
-        public decimal Tax { get; set; }
-        public decimal TotalAmount { get; set; }
+        private int billId;
+        private int reservationId;
+        private DateTime billDate;
+        private decimal subtotal;
+        private decimal discount;
+        private decimal tax;
+        private decimal totalAmount;
+
+        public int BillId
+        {
+            get { return billId; }
+            set { billId = value; }
+        }
+
+        public int ReservationId
+        {
+            get { return reservationId; }
+            set { reservationId = value; }
+        }
+
+        public DateTime BillDate
+        {
+            get { return billDate; }
+            set { billDate = value; }
+        }
+
+        public decimal Subtotal
+        {
+            get { return subtotal; }
+            set { subtotal = value; }
+        }
+
+        public decimal Discount
+        {
+            get { return discount; }
+            set { discount = value; }
+        }
+
+        public decimal Tax
+        {
+            get { return tax; }
+            set { tax = value; }
+        }
+
+        public decimal TotalAmount
+        {
+            get { return totalAmount; }
+            set { totalAmount = value; }
+        }
     }
 }

@@ -1,10 +1,12 @@
-using System;
+using Hotel_Reservation_and_Management_System.Configuration;
+using Hotel_Reservation_and_Management_System.Data;
+using Hotel_Reservation_and_Management_System.Interface;
+using Hotel_Reservation_and_Management_System.Models;
+    using System;
 using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
-using Hotel_Reservation_and_Management_System.Data;
-using Hotel_Reservation_and_Management_System.Models;
 
 namespace Hotel_Reservation_and_Management_System
 {
@@ -97,13 +99,19 @@ namespace Hotel_Reservation_and_Management_System
                 r.GuestName.Contains(keyword, StringComparison.OrdinalIgnoreCase) ||
                 r.RoomNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase));
 
-            foreach (var res in filtered)
-            {
-                var bill = _billRepo.GetByReservationId(res.ReservationID);
-                decimal originalExtra = bill != null ? Math.Max(0, bill.Subtotal - res.TotalAmount) : 0m;
-                decimal total = ComputeCharges(res, originalExtra, bill).Total;
-                decimal paid = PaymentRepository.GetTotalPaid(res.ReservationID);
-                decimal balance = Math.Max(0, total - paid);
+       foreach (var res in filtered)
+          {
+               var bill = _billRepo.GetByReservationId(res.ReservationID);
+
+               decimal originalExtra = bill != null
+                ? Math.Max(0, bill.Subtotal + bill.Discount - res.TotalAmount)
+                : 0m;
+
+               decimal total = ComputeCharges(res, originalExtra, bill).Total;
+
+               decimal paid = _paymentRepo.GetTotalPaid(res.ReservationID);
+
+               decimal balance = Math.Max(0, total - paid);
 
                 dgvCheckedIn.Rows.Add(
                     res.ReservationID,
