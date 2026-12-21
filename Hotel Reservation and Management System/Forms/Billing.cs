@@ -32,6 +32,7 @@ namespace Hotel_Reservation_and_Management_System
             MinimumSize = new Size(1050, 650);
 
             // These events are not already registered in the Designer.
+            txtPaymentAmount.TextChanged += (s, e) => UpdatePaymentPreview();
             txtServiceCharges.TextChanged += (s, e) => RecalculateTotals();
             txtDiscount.TextChanged += (s, e) => RecalculateTotals();
             cmbFilterStatus.SelectedIndexChanged += (s, e) => RefreshGrid();
@@ -166,7 +167,7 @@ namespace Hotel_Reservation_and_Management_System
                      $"₱{extras:N2}",
                      $"₱{discount:N2}", 
                      $"₱{total:N2}",
-                     status,
+                     $"₱{paid:N2}",
                      status);
                 }
             }
@@ -230,6 +231,10 @@ namespace Hotel_Reservation_and_Management_System
 
             // 8. Recalculate the invoice
             RecalculateTotals();
+
+            decimal.TryParse(txtTotalAmount.Text, out decimal totalNow);
+            decimal paidNow = _paymentRepo.GetTotalPaid(resId);
+            txtPaymentAmount.Text = Math.Max(0, totalNow - paidNow).ToString("F2"); // default = balance
         }
 
         private void RecalculateTotals()
@@ -380,52 +385,46 @@ namespace Hotel_Reservation_and_Management_System
                     };
                 }
 
-                // 5. Calculate the outstanding balance
                 decimal paid = _paymentRepo.GetTotalPaid(resId);
                 decimal outstanding = billToPay.TotalAmount - paid;
 
                 if (outstanding <= 0)
                 {
-                    MessageBox.Show(
-                        "This invoice has already been fully paid.",
-                        "Payment Complete",
-                        MessageBoxButtons.OK,
-                        MessageBoxIcon.Information);
-
+                    MessageBox.Show("This invoice has already been fully paid.", "Payment Complete",
+                        MessageBoxButtons.OK, MessageBoxIcon.Information);
                     LoadInvoices();
                     return;
                 }
 
-                // 6. Get the selected payment method
-                string method = cmbPaymentMethod.SelectedItem!.ToString()!;
+                // NEW: use the amount the cashier typed
+                if (!decimal.TryParse(txtPaymentAmount.Text, out decimal payAmount) || payAmount <= 0)
+                {
+                    MessageBox.Show("Enter a valid payment amount.", "Invalid Amount",
+                        MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
 
-                // 7. Ask for confirmation
+                if (payAmount > outstanding)
+                {
+                    MessageBox.Show($"Payment cannot exceed the balance of ₱{outstanding:N2}.",
+                        "Invalid Amount", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                    return;
+                }
+
+                string method = cmbPaymentMethod.SelectedItem!.ToString()!;
+                string newStatus = GetPaymentStatus(billToPay.TotalAmount, paid + payAmount);
+
                 DialogResult confirmation = MessageBox.Show(
                     $"Invoice Total: ₱{billToPay.TotalAmount:N2}\n" +
                     $"Previously Paid: ₱{paid:N2}\n" +
-                    $"Outstanding Balance: ₱{outstanding:N2}\n\n" +
-                    $"Record payment of ₱{outstanding:N2} via {method}?",
-                    "Confirm Payment",
-                    MessageBoxButtons.YesNo,
-                    MessageBoxIcon.Question);
+                    $"This Payment: ₱{payAmount:N2} via {method}\n" +
+                    $"Remaining After: ₱{outstanding - payAmount:N2}\n" +
+                    $"New Status: {newStatus}\n\nRecord this payment?",
+                    "Confirm Payment", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
 
-                if (confirmation != DialogResult.Yes)
-                    return;
+                if (confirmation != DialogResult.Yes) return;
 
-                // 8. SAVE BILL AND PAYMENT TOGETHER
-                _paymentRepo.RecordPayment(
-                    billToPay,
-                    outstanding,
-                    method);
-
-                MessageBox.Show(
-                    $"Payment successfully recorded!\n\n" +
-                    $"Reservation: #{resId}\n" +
-                    $"Amount Paid: ₱{outstanding:N2}\n" +
-                    $"Method: {method}",
-                    "Payment Successful",
-                    MessageBoxButtons.OK,
-                    MessageBoxIcon.Information);
+                _paymentRepo.RecordPayment(billToPay, payAmount, method);
 
                 // 9. Refresh the form
                 ClearFields();
@@ -452,6 +451,7 @@ namespace Hotel_Reservation_and_Management_System
             txtDiscount.Clear();
             txtTax.Clear();
             txtTotalAmount.Clear();
+            txtPaymentAmount.Clear();   
 
             cmbPaymentStatus.SelectedIndex = 0;
             cmbPaymentMethod.SelectedIndex = 0;
@@ -461,6 +461,17 @@ namespace Hotel_Reservation_and_Management_System
             _selectedBill = null;
             txtServiceCharges.Enabled = true;
             txtDiscount.Enabled = true;
+        }
+
+        private void UpdatePaymentPreview()
+        {
+            if (!int.TryParse(txtReservationId.Text, out int resId)) return;
+            if (!decimal.TryParse(txtTotalAmount.Text, out decimal total)) return;
+
+            decimal paid = _paymentRepo.GetTotalPaid(resId);
+            decimal.TryParse(txtPaymentAmount.Text, out decimal entering);
+
+            cmbPaymentStatus.SelectedItem = GetPaymentStatus(total, paid + entering);
         }
 
         // Designer event hooks (if wired)

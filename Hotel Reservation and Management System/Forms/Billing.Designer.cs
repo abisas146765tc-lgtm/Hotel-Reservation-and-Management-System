@@ -55,12 +55,6 @@ namespace Hotel_Reservation_and_Management_System
             lblFormTitle = new Label();
             pnlGridContainer = new Panel();
             dgvInvoices = new DataGridView();
-            pnlSearchBar = new Panel();
-            txtSearch = new TextBox();
-            pnlFilterSpacer = new Panel();
-            cmbFilterStatus = new ComboBox();
-            lblSearchIcon = new Label();
-            lblGridTitle = new Label();
             colInvoiceNo = new DataGridViewTextBoxColumn();
             colResId = new DataGridViewTextBoxColumn();
             colGuestName = new DataGridViewTextBoxColumn();
@@ -71,6 +65,14 @@ namespace Hotel_Reservation_and_Management_System
             colTotal = new DataGridViewTextBoxColumn();
             colMethod = new DataGridViewTextBoxColumn();
             colStatus = new DataGridViewTextBoxColumn();
+            pnlSearchBar = new Panel();
+            txtSearch = new TextBox();
+            pnlFilterSpacer = new Panel();
+            cmbFilterStatus = new ComboBox();
+            lblSearchIcon = new Label();
+            lblGridTitle = new Label();
+            lblPaymentAmount = new Label();
+            txtPaymentAmount = new TextBox();
             pnlHeader.SuspendLayout();
             pnlBody.SuspendLayout();
             tlpMain.SuspendLayout();
@@ -203,10 +205,12 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.Controls.Add(cmbPaymentMethod, 0, 17);
             pnlFormFields.Controls.Add(lblPaymentStatus, 0, 18);
             pnlFormFields.Controls.Add(cmbPaymentStatus, 0, 19);
+            pnlFormFields.Controls.Add(txtPaymentAmount, 0, 21);
+            pnlFormFields.Controls.Add(lblPaymentAmount, 0, 20);
             pnlFormFields.Dock = DockStyle.Top;
             pnlFormFields.Location = new Point(0, 4);
             pnlFormFields.Name = "pnlFormFields";
-            pnlFormFields.RowCount = 20;
+            pnlFormFields.RowCount = 22;
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
@@ -225,9 +229,11 @@ namespace Hotel_Reservation_and_Management_System
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
             pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 24F));
-            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 36F));
-            pnlFormFields.Size = new Size(267, 600);
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 18F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 32F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 19F));
+            pnlFormFields.RowStyles.Add(new RowStyle(SizeType.Absolute, 31F));
+            pnlFormFields.Size = new Size(267, 640);
             pnlFormFields.TabIndex = 0;
             // 
             // lblInvoiceNo
@@ -445,7 +451,7 @@ namespace Hotel_Reservation_and_Management_System
             lblPaymentStatus.ForeColor = Color.FromArgb(80, 80, 80);
             lblPaymentStatus.Location = new Point(3, 540);
             lblPaymentStatus.Name = "lblPaymentStatus";
-            lblPaymentStatus.Size = new Size(261, 24);
+            lblPaymentStatus.Size = new Size(261, 18);
             lblPaymentStatus.TabIndex = 18;
             lblPaymentStatus.Text = "Payment Status";
             lblPaymentStatus.TextAlign = ContentAlignment.BottomLeft;
@@ -457,7 +463,7 @@ namespace Hotel_Reservation_and_Management_System
             cmbPaymentStatus.Font = new Font("Segoe UI", 10.5F);
             cmbPaymentStatus.FormattingEnabled = true;
             cmbPaymentStatus.Items.AddRange(new object[] { "Unpaid", "Partial", "Paid", "Refunded" });
-            cmbPaymentStatus.Location = new Point(3, 567);
+            cmbPaymentStatus.Location = new Point(3, 561);
             cmbPaymentStatus.Name = "cmbPaymentStatus";
             cmbPaymentStatus.Size = new Size(261, 27);
             cmbPaymentStatus.TabIndex = 19;
@@ -605,6 +611,84 @@ namespace Hotel_Reservation_and_Management_System
             dgvInvoices.TabIndex = 0;
             dgvInvoices.CellClick += dgvInvoices_CellClick;
             // 
+            // colInvoiceNo
+            // 
+            colInvoiceNo.FillWeight = 70F;
+            colInvoiceNo.HeaderText = "Invoice #";
+            colInvoiceNo.MinimumWidth = 8;
+            colInvoiceNo.Name = "colInvoiceNo";
+            colInvoiceNo.ReadOnly = true;
+            // 
+            // colResId
+            // 
+            colResId.FillWeight = 60F;
+            colResId.HeaderText = "Res #";
+            colResId.MinimumWidth = 8;
+            colResId.Name = "colResId";
+            colResId.ReadOnly = true;
+            // 
+            // colGuestName
+            // 
+            colGuestName.FillWeight = 110F;
+            colGuestName.HeaderText = "Guest Name";
+            colGuestName.MinimumWidth = 8;
+            colGuestName.Name = "colGuestName";
+            colGuestName.ReadOnly = true;
+            // 
+            // colRoomNumber
+            // 
+            colRoomNumber.FillWeight = 60F;
+            colRoomNumber.HeaderText = "Room #";
+            colRoomNumber.MinimumWidth = 8;
+            colRoomNumber.Name = "colRoomNumber";
+            colRoomNumber.ReadOnly = true;
+            // 
+            // colRoomCharges
+            // 
+            colRoomCharges.FillWeight = 70F;
+            colRoomCharges.HeaderText = "Room";
+            colRoomCharges.MinimumWidth = 8;
+            colRoomCharges.Name = "colRoomCharges";
+            colRoomCharges.ReadOnly = true;
+            // 
+            // colExtras
+            // 
+            colExtras.FillWeight = 65F;
+            colExtras.HeaderText = "Extras";
+            colExtras.MinimumWidth = 8;
+            colExtras.Name = "colExtras";
+            colExtras.ReadOnly = true;
+            // 
+            // colDiscount
+            // 
+            colDiscount.HeaderText = "Discount";
+            colDiscount.Name = "colDiscount";
+            colDiscount.ReadOnly = true;
+            // 
+            // colTotal
+            // 
+            colTotal.FillWeight = 75F;
+            colTotal.HeaderText = "Total";
+            colTotal.MinimumWidth = 8;
+            colTotal.Name = "colTotal";
+            colTotal.ReadOnly = true;
+            // 
+            // colMethod
+            // 
+            colMethod.FillWeight = 80F;
+            colMethod.HeaderText = "Amount Paid";
+            colMethod.MinimumWidth = 8;
+            colMethod.Name = "colMethod";
+            colMethod.ReadOnly = true;
+            // 
+            // colStatus
+            // 
+            colStatus.FillWeight = 70F;
+            colStatus.HeaderText = "Status";
+            colStatus.MinimumWidth = 8;
+            colStatus.Name = "colStatus";
+            colStatus.ReadOnly = true;
+            // 
             // pnlSearchBar
             // 
             pnlSearchBar.Controls.Add(txtSearch);
@@ -673,83 +757,23 @@ namespace Hotel_Reservation_and_Management_System
             lblGridTitle.TextAlign = ContentAlignment.MiddleLeft;
             lblGridTitle.UseMnemonic = false;
             // 
-            // colInvoiceNo
+            // lblPaymentAmount
             // 
-            colInvoiceNo.FillWeight = 70F;
-            colInvoiceNo.HeaderText = "Invoice #";
-            colInvoiceNo.MinimumWidth = 8;
-            colInvoiceNo.Name = "colInvoiceNo";
-            colInvoiceNo.ReadOnly = true;
+            lblPaymentAmount.AutoSize = true;
+            lblPaymentAmount.Font = new Font("Segoe UI", 9.75F, FontStyle.Bold, GraphicsUnit.Point, 0);
+            lblPaymentAmount.ForeColor = Color.FromArgb(80, 80, 80);
+            lblPaymentAmount.Location = new Point(3, 590);
+            lblPaymentAmount.Name = "lblPaymentAmount";
+            lblPaymentAmount.Size = new Size(116, 17);
+            lblPaymentAmount.TabIndex = 20;
+            lblPaymentAmount.Text = "Payment Amount";
             // 
-            // colResId
+            // txtPaymentAmount
             // 
-            colResId.FillWeight = 60F;
-            colResId.HeaderText = "Res #";
-            colResId.MinimumWidth = 8;
-            colResId.Name = "colResId";
-            colResId.ReadOnly = true;
-            // 
-            // colGuestName
-            // 
-            colGuestName.FillWeight = 110F;
-            colGuestName.HeaderText = "Guest Name";
-            colGuestName.MinimumWidth = 8;
-            colGuestName.Name = "colGuestName";
-            colGuestName.ReadOnly = true;
-            // 
-            // colRoomNumber
-            // 
-            colRoomNumber.FillWeight = 60F;
-            colRoomNumber.HeaderText = "Room #";
-            colRoomNumber.MinimumWidth = 8;
-            colRoomNumber.Name = "colRoomNumber";
-            colRoomNumber.ReadOnly = true;
-            // 
-            // colRoomCharges
-            // 
-            colRoomCharges.FillWeight = 70F;
-            colRoomCharges.HeaderText = "Room";
-            colRoomCharges.MinimumWidth = 8;
-            colRoomCharges.Name = "colRoomCharges";
-            colRoomCharges.ReadOnly = true;
-            // 
-            // colExtras
-            // 
-            colExtras.FillWeight = 65F;
-            colExtras.HeaderText = "Extras";
-            colExtras.MinimumWidth = 8;
-            colExtras.Name = "colExtras";
-            colExtras.ReadOnly = true;
-            // 
-            // colDiscount
-            // 
-            colDiscount.HeaderText = "Discount";
-            colDiscount.Name = "colDiscount";
-            colDiscount.ReadOnly = true;
-            // 
-            // colTotal
-            // 
-            colTotal.FillWeight = 75F;
-            colTotal.HeaderText = "Total";
-            colTotal.MinimumWidth = 8;
-            colTotal.Name = "colTotal";
-            colTotal.ReadOnly = true;
-            // 
-            // colMethod
-            // 
-            colMethod.FillWeight = 80F;
-            colMethod.HeaderText = "Method";
-            colMethod.MinimumWidth = 8;
-            colMethod.Name = "colMethod";
-            colMethod.ReadOnly = true;
-            // 
-            // colStatus
-            // 
-            colStatus.FillWeight = 70F;
-            colStatus.HeaderText = "Status";
-            colStatus.MinimumWidth = 8;
-            colStatus.Name = "colStatus";
-            colStatus.ReadOnly = true;
+            txtPaymentAmount.Location = new Point(3, 612);
+            txtPaymentAmount.Name = "txtPaymentAmount";
+            txtPaymentAmount.Size = new Size(261, 23);
+            txtPaymentAmount.TabIndex = 21;
             // 
             // Billing
             // 
@@ -833,5 +857,7 @@ namespace Hotel_Reservation_and_Management_System
         private DataGridViewTextBoxColumn colTotal;
         private DataGridViewTextBoxColumn colMethod;
         private DataGridViewTextBoxColumn colStatus;
+        private Label lblPaymentAmount;
+        private TextBox txtPaymentAmount;
     }
 }
