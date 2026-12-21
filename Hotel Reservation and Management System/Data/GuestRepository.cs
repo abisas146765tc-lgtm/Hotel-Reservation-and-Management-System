@@ -102,6 +102,21 @@ namespace Hotel_Reservation_and_Management_System.Data
             
             command.ExecuteNonQuery();
         }
+        public int AddAndReturnId(Guest guest)
+        {
+            using var connection = Database.GetConnection();
+            string query = @"INSERT INTO Guests (name, email, phone, idNumber, classification)
+                     OUTPUT INSERTED.GuestId
+                     VALUES (@name, @email, @phone, @idNumber, @classification)";
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@name", guest.Name);
+            command.Parameters.AddWithValue("@email", guest.Email);
+            command.Parameters.AddWithValue("@phone", guest.Phone);
+            command.Parameters.AddWithValue("@idNumber", guest.IdNumber);
+            command.Parameters.AddWithValue("@classification", guest.Classification.ToString());
+            connection.Open();
+            return (int)command.ExecuteScalar()!;
+        }
 
         public void Update(Guest guest)
         {

@@ -11,10 +11,14 @@ namespace Hotel_Reservation_and_Management_System
 {
     public partial class NewReservation : Form
     {
+        // Peso sign written as an escape so a file-encoding problem can never turn it into "?"
+        private const string Peso = "\u20B1";
+
         private readonly RoomRepository _roomRepo = new();
         private readonly GuestRepository _guestRepo = new();
         private readonly ReservationRepository _resRepo = new();
         private List<Room> _allRooms = new();
+        private bool _loading; // stops the date/combo events from firing while we set values in code
 
         public NewReservation()
         {
@@ -22,55 +26,101 @@ namespace Hotel_Reservation_and_Management_System
             this.StartPosition = FormStartPosition.CenterScreen;
             this.MinimumSize = new Size(1050, 650);
 
-            cmbRoomType.SelectedIndexChanged += (s, e) => FilterRoomsByType();
-            cmbFilterRoomType.SelectedIndexChanged += (s, e) => RefreshGrid();
+            cmbRoomType.SelectedIndexChanged += (s, e) => { if (!_loading) FilterRoomsByType(); };
+            cmbFilterRoomType.SelectedIndexChanged += (s, e) => { if (!_loading) RefreshGrid(); };
+
+            // The list of rooms now depends on the chosen dates, so it refreshes when the dates change.
+            dtpCheckIn.ValueChanged += (s, e) => OnDatesChanged();
+            dtpCheckOut.ValueChanged += (s, e) => OnDatesChanged();
+
             LoadRoomsAndTypes();
         }
 
         private void LoadRoomsAndTypes()
         {
-            dtpCheckIn.Value = DateTime.Today;
-            dtpCheckOut.Value = DateTime.Today.AddDays(1);
-            nudGuests.Minimum = 1;
-            nudGuests.Value = 1;
-
-            _allRooms = _roomRepo.GetAllRooms();
-            var types = _allRooms.Select(r => r.RoomType).Distinct().OrderBy(t => t).ToList();
-
-            cmbRoomType.Items.Clear();
-            cmbFilterRoomType.Items.Clear();
-            cmbFilterRoomType.Items.Add("All Types");
-
-            foreach (var t in types)
+            _loading = true;
+            try
             {
-                cmbRoomType.Items.Add(t);
-                cmbFilterRoomType.Items.Add(t);
+                // No bookings in the past, and check-out is always at least one day after check-in.
+                dtpCheckIn.MinDate = DateTime.Today;
+                dtpCheckOut.MinDate = DateTime.Today.AddDays(1);
+                dtpCheckIn.Value = DateTime.Today;
+                dtpCheckOut.Value = DateTime.Today.AddDays(1);
+                nudGuests.Minimum = 1;
+                nudGuests.Value = 1;
+
+                _allRooms = _roomRepo.GetAllRooms();
+                var types = _allRooms.Select(r => r.RoomType).Distinct().OrderBy(t => t).ToList();
+
+                cmbRoomType.Items.Clear();
+                cmbFilterRoomType.Items.Clear();
+                cmbFilterRoomType.Items.Add("All Types");
+
+                foreach (var t in types)
+                {
+                    cmbRoomType.Items.Add(t);
+                    cmbFilterRoomType.Items.Add(t);
+                }
+
+                cmbFilterRoomType.SelectedIndex = 0;
+                if (cmbRoomType.Items.Count > 0)
+                    cmbRoomType.SelectedIndex = 0;
+            }
+            finally
+            {
+                _loading = false;
             }
 
-            cmbFilterRoomType.SelectedIndex = 0;
-            if (cmbRoomType.Items.Count > 0)
-            {
-                cmbRoomType.SelectedIndex = 0;
-                FilterRoomsByType();
-            }
+            FilterRoomsByType();
             RefreshGrid();
         }
 
-        private void NewReservation_Load(object sender, EventArgs e) => LoadRoomsAndTypes();
+        private void NewReservation_Load(object sender, EventArgs e) { /* already loaded in the constructor */ }
+
+        private void OnDatesChanged()
+        {
+            if (_loading) return;
+
+            _loading = true;
+            try
+            {
+                if (dtpCheckOut.Value.Date <= dtpCheckIn.Value.Date)
+                    dtpCheckOut.Value = dtpCheckIn.Value.Date.AddDays(1);
+            }
+            finally
+            {
+                _loading = false;
+            }
+
+            FilterRoomsByType();
+            RefreshGrid();
+        }
+
+        // Rooms that can actually be booked for the chosen dates:
+        // not in maintenance and with no overlapping booking. (A room that is occupied TODAY
+        // can still be booked for a later date once the current guest leaves.)
+        private List<Room> GetBookableRooms()
+        {
+            var busy = _resRepo.GetUnavailableRoomIds(dtpCheckIn.Value.Date, dtpCheckOut.Value.Date);
+            return _allRooms
+                .Where(r => r.Status != RoomStatus.Maintenance && !busy.Contains(r.RoomId))
+                .ToList();
+        }
 
         private void FilterRoomsByType()
         {
             string? selectedType = cmbRoomType.SelectedItem?.ToString();
+            string? previous = cmbRoomNumber.SelectedItem?.ToString();
             cmbRoomNumber.Items.Clear();
             if (string.IsNullOrEmpty(selectedType)) return;
 
-            var matching = _allRooms
-                .Where(r => r.RoomType == selectedType && r.Status == RoomStatus.Available)
-                .Select(r => r.RoomNumber)
-                .ToList();
+            foreach (var room in GetBookableRooms().Where(r => r.RoomType == selectedType))
+                cmbRoomNumber.Items.Add(room.RoomNumber);
 
-            foreach (var num in matching) cmbRoomNumber.Items.Add(num);
-            if (cmbRoomNumber.Items.Count > 0) cmbRoomNumber.SelectedIndex = 0;
+            if (previous != null && cmbRoomNumber.Items.Contains(previous))
+                cmbRoomNumber.SelectedItem = previous;
+            else if (cmbRoomNumber.Items.Count > 0)
+                cmbRoomNumber.SelectedIndex = 0;
         }
 
         private decimal GetRoomRate(int roomId)
@@ -91,8 +141,7 @@ namespace Hotel_Reservation_and_Management_System
 
             string filterType = cmbFilterRoomType.SelectedItem?.ToString() ?? "All Types";
 
-            var filtered = _allRooms.Where(r =>
-                r.Status == RoomStatus.Available &&
+            var filtered = GetBookableRooms().Where(r =>
                 (filterType == "All Types" || r.RoomType == filterType) &&
                 (string.IsNullOrEmpty(search) ||
                  r.RoomNumber.Contains(search, StringComparison.OrdinalIgnoreCase) ||
@@ -105,27 +154,49 @@ namespace Hotel_Reservation_and_Management_System
                     room.RoomNumber,
                     room.RoomType,
                     room.MaxOccupancy,
-                    $"₱{rate:N2}",
-                    room.Status.ToString(),
+                    $"{Peso}{rate:N2}",
+                    "Available",
                     room.Description ?? "");
             }
         }
 
+        // Placeholder text such as "e.g. Juan Dela Cruz" counts as empty.
+        private static string Clean(string text)
+        {
+            string t = text.Trim();
+            return t.StartsWith("e.g.", StringComparison.OrdinalIgnoreCase) ? "" : t;
+        }
+
         private void btnCreate_Click(object sender, EventArgs e)
         {
-            string guestName = txtGuestName.Text.Trim();
-            string contact = txtContact.Text.Trim();
-            string email = txtEmail.Text.Trim();
+            string guestName = Clean(txtGuestName.Text);
+            string contact = Clean(txtContact.Text);
+            string email = Clean(txtEmail.Text);
             string? roomNum = cmbRoomNumber.SelectedItem?.ToString();
 
-            if (string.IsNullOrWhiteSpace(guestName) || guestName.StartsWith("e.g."))
+            if (guestName == "")
             {
                 MessageBox.Show("Please enter the guest's full name.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (contact.Count(char.IsDigit) < 7)
+            {
+                MessageBox.Show("Please enter a valid contact number (at least 7 digits).", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (email != "" && !email.Contains('@'))
+            {
+                MessageBox.Show("Please enter a valid email address, or leave it blank.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (string.IsNullOrEmpty(roomNum))
             {
                 MessageBox.Show("Please select an available room number.", "Validation", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+            if (dtpCheckIn.Value.Date < DateTime.Today)
+            {
+                MessageBox.Show("Check-in date cannot be in the past.", "Invalid Dates", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
             if (dtpCheckOut.Value.Date <= dtpCheckIn.Value.Date)
@@ -137,58 +208,78 @@ namespace Hotel_Reservation_and_Management_System
             var room = _allRooms.FirstOrDefault(r => r.RoomNumber == roomNum);
             if (room == null) return;
 
+            if (room.Status == RoomStatus.Maintenance)
+            {
+                MessageBox.Show($"Room {room.RoomNumber} is under maintenance and cannot be booked.", "Room Unavailable", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             if ((int)nudGuests.Value > room.MaxOccupancy)
             {
                 MessageBox.Show($"Room {room.RoomNumber} allows a maximum of {room.MaxOccupancy} guest(s).", "Capacity Exceeded", MessageBoxButtons.OK, MessageBoxIcon.Warning);
                 return;
             }
 
+            // Final check right before saving (another receptionist may have booked it a moment ago).
             if (!_resRepo.IsRoomAvailable(room.RoomId, dtpCheckIn.Value, dtpCheckOut.Value))
             {
                 MessageBox.Show($"Room {room.RoomNumber} is already booked for those dates.", "Double-Booking Blocked", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                FilterRoomsByType();
+                RefreshGrid();
                 return;
             }
 
-            var existingGuest = _guestRepo.GetAllGuests()
-                .FirstOrDefault(g => g.Name.Equals(guestName, StringComparison.OrdinalIgnoreCase));
+            try
+            {
+                // Same person = same name AND same phone. Matching on name alone merged different guests.
+                var existingGuest = _guestRepo.GetAllGuests().FirstOrDefault(g =>
+                    g.Name.Equals(guestName, StringComparison.OrdinalIgnoreCase) &&
+                    g.Phone.Trim() == contact);
 
-            int guestId;
-            if (existingGuest != null)
-            {
-                guestId = existingGuest.GuestId;
-            }
-            else
-            {
-                _guestRepo.Add(new Guest
+                int guestId;
+                if (existingGuest != null)
                 {
-                    Name = guestName,
-                    Email = email.StartsWith("e.g.") ? "" : email,
-                    Phone = contact.StartsWith("e.g.") ? "" : contact,
-                    IdNumber = "WALK-IN",
-                    Classification = GuestClassification.Regular
+                    guestId = existingGuest.GuestId;
+                }
+                else
+                {
+                    // AddAndReturnId: see Patch_Notes.md (paste into GuestRepository first).
+                    guestId = _guestRepo.AddAndReturnId(new Guest
+                    {
+                        Name = guestName,
+                        Email = email,
+                        Phone = contact,
+                        IdNumber = "WALK-IN",
+                        Classification = GuestClassification.Regular
+                    });
+                }
+
+                int nights = Math.Max((dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days, 1);
+                decimal total = GetRoomRate(room.RoomId) * nights;
+
+                _resRepo.Add(new Reservation
+                {
+                    GuestID = guestId,
+                    RoomID = room.RoomId,
+                    CheckInDate = dtpCheckIn.Value.Date,
+                    CheckOutDate = dtpCheckOut.Value.Date,
+                    NumberOfGuests = (int)nudGuests.Value,
+                    TotalAmount = total,
+                    Status = ReservationStatus.Confirmed
                 });
-                guestId = _guestRepo.GetAllGuests().Max(g => g.GuestId);
+
+                MessageBox.Show(
+                    $"Reservation confirmed for {guestName}!\nRoom: {room.RoomNumber} ({room.RoomType})\nNights: {nights} | Total: {Peso}{total:N2}",
+                    "Reservation Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
             }
-
-            int nights = Math.Max((dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days, 1);
-            decimal total = GetRoomRate(room.RoomId) * nights;
-
-            _resRepo.Add(new Reservation
+            catch (Exception ex)
             {
-                GuestID = guestId,
-                RoomID = room.RoomId,
-                CheckInDate = dtpCheckIn.Value.Date,
-                CheckOutDate = dtpCheckOut.Value.Date,
-                NumberOfGuests = (int)nudGuests.Value,
-                TotalAmount = total,
-                Status = ReservationStatus.Confirmed
-            });
-
-            MessageBox.Show(
-                $"Reservation confirmed for {guestName}!\nRoom: {room.RoomNumber} ({room.RoomType})\nNights: {nights} | Total: ₱{total:N2}",
-                "Reservation Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                MessageBox.Show("Could not save the reservation.\n\n" + ex.Message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+                return;
+            }
 
             btnClear_Click(sender, e);
+            FilterRoomsByType();
             RefreshGrid();
         }
 
@@ -198,9 +289,21 @@ namespace Hotel_Reservation_and_Management_System
             txtContact.Clear();
             txtEmail.Clear();
             txtNotes.Clear();
-            dtpCheckIn.Value = DateTime.Today;
-            dtpCheckOut.Value = DateTime.Today.AddDays(1);
-            nudGuests.Value = 1;
+
+            _loading = true;
+            try
+            {
+                dtpCheckIn.Value = DateTime.Today;
+                dtpCheckOut.Value = DateTime.Today.AddDays(1);
+                nudGuests.Value = 1;
+            }
+            finally
+            {
+                _loading = false;
+            }
+
+            FilterRoomsByType();
+            RefreshGrid();
         }
 
         private void btnBack_Click(object sender, EventArgs e) => this.Close();
