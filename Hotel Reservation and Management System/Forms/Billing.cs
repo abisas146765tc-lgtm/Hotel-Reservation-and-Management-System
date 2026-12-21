@@ -76,6 +76,10 @@ namespace Hotel_Reservation_and_Management_System
             if (keyword.StartsWith("Search", StringComparison.OrdinalIgnoreCase)) keyword = "";
             string filter = cmbFilterStatus.SelectedItem?.ToString() ?? "All";
 
+            var lastMethod = PaymentRepository.GetAllPayments()
+            .GroupBy(p => p.ReservationId)
+            .ToDictionary(g => g.Key, g => g.First().PaymentMethod);
+
             foreach (var res in _reservations)
             {
                 var bill = _billRepo.GetByReservationId(res.ReservationID);
@@ -84,6 +88,7 @@ namespace Hotel_Reservation_and_Management_System
                 decimal extras = bill != null ? Math.Max(0, bill.Subtotal - roomCharge) : 0m;
                 decimal total = bill?.TotalAmount ?? Math.Round(roomCharge * 1.12m, 2);
                 string status = paid >= total && total > 0 ? "Paid" : "Unpaid";
+                string payMethod = lastMethod.TryGetValue(res.ReservationID, out var m) ? m : "-";
 
                 if (filter != "All" && status != filter) continue;
                 if (!string.IsNullOrEmpty(keyword) &&
@@ -100,7 +105,7 @@ namespace Hotel_Reservation_and_Management_System
                     $"₱{roomCharge:N2}",
                     $"₱{extras:N2}",
                     $"₱{total:N2}",
-                    status,
+                    payMethod,
                     status);
             }
         }
@@ -157,6 +162,15 @@ namespace Hotel_Reservation_and_Management_System
             decimal subtotal = Math.Max(0, room + service - discount);
             string method = cmbPaymentMethod.SelectedItem?.ToString() ?? "Cash";
 
+            // Only the unpaid balance can be paid.
+            decimal alreadyPaid = PaymentRepository.GetTotalPaid(resId);
+            decimal due = Math.Max(0, total - alreadyPaid);
+            if (due <= 0)
+            {
+                MessageBox.Show("This reservation is already fully paid.", "Nothing to Pay", MessageBoxButtons.OK, MessageBoxIcon.Information);
+                return;
+            }
+
             // 1. Create or Update Bill record
             var existingBill = _billRepo.GetByReservationId(resId);
             if (existingBill == null)
@@ -174,17 +188,15 @@ namespace Hotel_Reservation_and_Management_System
             {
                 existingBill.BillDate = DateTime.Now;
                 existingBill.Subtotal = subtotal;
-                existingBill.Tax = tax;
+                existingBill.Tax = tax; 
                 existingBill.TotalAmount = total;
                 _billRepo.UpdateBill(existingBill);
             }
 
-            // 2. Save Payment via PaymentRepository.AddPayment
-            PaymentRepository.AddPayment(resId, total, method);
+            // 2. Save Payment (balance only)
+            PaymentRepository.AddPayment(resId, due, method);
 
-            MessageBox.Show($"Payment of ₱{total:N2} via {method} recorded for Reservation #{resId}!", "Payment Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            ClearFields();
-            LoadInvoices();
+            MessageBox.Show($"Payment of \u20B1{due:N2} via {method} recorded for Reservation #{resId}!", "Payment Saved", MessageBoxButtons.OK, MessageBoxIcon.Information);
         }
 
         private void ClearFields()

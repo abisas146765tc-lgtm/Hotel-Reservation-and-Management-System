@@ -31,6 +31,12 @@ namespace Hotel_Reservation_and_Management_System
         private void LoadInitialData()
         {
             txtReservationId.ReadOnly = true;
+            // These fields are display-only. Only the status can be changed on this screen.
+            txtGuestName.ReadOnly = true;
+            cmbRoomNumber.Enabled = false;
+            dtpCheckIn.Enabled = false;
+            dtpCheckOut.Enabled = false;
+            nudGuests.Enabled = false;
             _allRooms = _roomRepo.GetAllRooms();
 
             cmbRoomNumber.Items.Clear();
@@ -114,11 +120,34 @@ namespace Hotel_Reservation_and_Management_System
             if (cmbStatus.SelectedItem == null) return;
             var newStatus = Enum.Parse<ReservationStatus>(cmbStatus.SelectedItem.ToString()!);
 
-            _resRepo.Update(new Reservation
+            var current = _allReservations.FirstOrDefault(r => r.ReservationID == id);
+            if (current == null) return;
+
+            if (current.Status != ReservationStatus.Pending && current.Status != ReservationStatus.Confirmed)
             {
-                ReservationID = id,
-                Status = newStatus
-            });
+                MessageBox.Show($"A {current.Status} reservation can no longer be changed here.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            if (newStatus == ReservationStatus.CheckedIn || newStatus == ReservationStatus.CheckedOut)
+            {
+                MessageBox.Show("Use the Check-In / Check-Out screens for that. They also update the room status.", "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
+            try
+            {
+                if (newStatus == ReservationStatus.Cancelled)
+                    _resRepo.Cancel(id);
+                else
+                    _resRepo.Update(new Reservation { ReservationID = id, Status = newStatus });
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Not Allowed", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LoadReservations();
+                return;
+            }
 
             MessageBox.Show($"Reservation #{id} updated to {newStatus}.", "Updated", MessageBoxButtons.OK, MessageBoxIcon.Information);
             LoadReservations();
@@ -135,7 +164,17 @@ namespace Hotel_Reservation_and_Management_System
             var confirm = MessageBox.Show($"Cancel Reservation #{id}?", "Confirm Cancel", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
             if (confirm != DialogResult.Yes) return;
 
-            _resRepo.Cancel(id);
+            try
+            {
+                _resRepo.Cancel(id);
+            }
+            catch (InvalidOperationException ex)
+            {
+                MessageBox.Show(ex.Message, "Cannot Cancel", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                LoadReservations();
+                return;
+            }
+
             MessageBox.Show($"Reservation #{id} has been cancelled.", "Cancelled", MessageBoxButtons.OK, MessageBoxIcon.Information);
             ClearFields();
             LoadReservations();
