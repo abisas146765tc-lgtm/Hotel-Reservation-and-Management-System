@@ -2,6 +2,7 @@ using Hotel_Reservation_and_Management_System.Configuration;
 using Hotel_Reservation_and_Management_System.Data;
 using Hotel_Reservation_and_Management_System.Interface;
 using Hotel_Reservation_and_Management_System.Models;
+using Hotel_Reservation_and_Management_System.Models.Report;
 using System;
 using System.Collections.Generic;
 using System.Drawing;
@@ -14,189 +15,254 @@ namespace Hotel_Reservation_and_Management_System
 {
     public partial class Reports : Form
     {
-        private readonly IPaymentRepository _paymentRepo =
-        RepositoryFactory.CreatePaymentRepository();
-        private readonly ReservationRepository _resRepo = new();
-        private readonly RoomRepository _roomRepo = new();
+        private readonly IReportRepository _reportRepository;
+
+        // The rows currently shown in the grid
+        private List<ReportRow> _currentRows = new();
 
         public Reports()
         {
             InitializeComponent();
+            ConfigureReportGrid();
+
             this.StartPosition = FormStartPosition.CenterScreen;
             this.MinimumSize = new Size(1050, 650);
 
-            btnGenerate.Click += (s, e) => GenerateReport();
-            btnExport.Click += (s, e) => ExportCsv();
-            btnPrint.Click += (s, e) => MessageBox.Show("Report summary is ready for printing.", "Print Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
-            btnBack.Click += (s, e) => this.Close();
-            txtSearch.TextChanged += (s, e) => GenerateReport();
-            cmbReportType.SelectedIndexChanged += (s, e) => GenerateReport();
-            cmbRoomType.SelectedIndexChanged += (s, e) => GenerateReport();
-            cmbStatus.SelectedIndexChanged += (s, e) => GenerateReport();
+            _reportRepository = RepositoryFactory.CreateReportRepository();
+        }
 
-            LoadFilters();
+        // Runs once when the form opens.
+        private void Reports_Load(object? sender, EventArgs e)
+        {
+            try
+            {
+                LoadFilters();
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not load the report filters.\n\n" + ex.Message);
+                return;
+            }
+
+            // Connect these AFTER the filters are filled, so filling them
+            // does not run the report again and again.
+            cmbReportType.SelectedIndexChanged += ReportTypeChanged;
+            cmbRoomType.SelectedIndexChanged += FilterChanged;
+            cmbStatus.SelectedIndexChanged += FilterChanged;
+            dtpFrom.ValueChanged += FilterChanged;
+            dtpTo.ValueChanged += FilterChanged;
+            btnExport.Click += btnExport_Click;
+            btnPrint.Click += btnPrint_Click;
+
+            UpdateFilterStates();
             GenerateReport();
+        }
+
+        // ---------------------------------------------------------------
+        // Buttons and filters
+        // ---------------------------------------------------------------
+        private void btnGenerate_Click(object? sender, EventArgs e)
+        {
+            GenerateReport();
+        }
+
+        private void txtSearch_TextChanged(object? sender, EventArgs e)
+        {
+            GenerateReport();
+        }
+
+        private void btnBack_Click(object? sender, EventArgs e)
+        {
+            this.Close();
+        }
+
+        private void FilterChanged(object? sender, EventArgs e)
+        {
+            GenerateReport();
+        }
+
+        private void ReportTypeChanged(object? sender, EventArgs e)
+        {
+            UpdateFilterStates();
+            GenerateReport();
+        }
+
+        // ---------------------------------------------------------------
+        // The main job: ask the repository, show the answer
+        // ---------------------------------------------------------------
+        private void GenerateReport()
+        {
+            int reportType = cmbReportType.SelectedIndex;   // 0 = Revenue, 1 = Reservations, 2 = Occupancy
+
+            if (reportType != 2 && dtpFrom.Value.Date > dtpTo.Value.Date)
+            {
+                MessageBox.Show("The 'From' date cannot be later than the 'To' date.");
+                return;
+            }
+
+            try
+            {
+                DateTime fromDate = dtpFrom.Value.Date;
+                DateTime toDate = dtpTo.Value.Date;
+
+                // "" means "no filter"
+                string roomType = cmbRoomType.SelectedIndex <= 0 ? "" : cmbRoomType.Text;
+                string status = cmbStatus.SelectedIndex <= 0 ? "" : cmbStatus.Text;
+                string keyword = txtSearch.Text.Trim();
+
+                ShowSummary(_reportRepository.GetSummary(fromDate, toDate));
+
+                List<ReportRow> rows;
+
+                if (reportType == 0)
+                {
+                    lblGridTitle.Text = "Revenue & Payment Transactions";
+                    rows = _reportRepository.GetRevenueReport(fromDate, toDate, roomType, keyword);
+                }
+                else if (reportType == 1)
+                {
+                    lblGridTitle.Text = "Reservations Summary";
+                    rows = _reportRepository.GetReservationReport(fromDate, toDate, roomType, status, keyword);
+                }
+                else
+                {
+                    lblGridTitle.Text = "Room Inventory & Occupancy";
+                    rows = _reportRepository.GetOccupancyReport(roomType, keyword);
+                }
+
+                _currentRows = rows;
+                dgvReport.DataSource = rows;
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not generate the report.\n\n" + ex.Message);
+            }
+        }
+
+        private void ShowSummary(ReportSummary summary)
+        {
+            lblCardRevenueValue.Text = "₱" + summary.TotalRevenue.ToString("N2");
+            lblCardBookingsValue.Text = summary.TotalBookings.ToString();
+            lblCardOccupancyValue.Text = summary.OccupancyRate.ToString("F1") + "%";
+            lblCardAvailableValue.Text = summary.AvailableRooms + " / " + summary.TotalRooms;
+        }
+
+        // ---------------------------------------------------------------
+        // Export to CSV (opens in Excel)
+        // ---------------------------------------------------------------
+        private void btnExport_Click(object? sender, EventArgs e)
+        {
+            if (_currentRows.Count == 0)
+            {
+                MessageBox.Show("There are no report rows to export.");
+                return;
+            }
+
+            using SaveFileDialog dialog = new SaveFileDialog();
+            dialog.Filter = "CSV file (*.csv)|*.csv";
+            dialog.FileName = "StaySync_Report_" + DateTime.Now.ToString("yyyyMMdd") + ".csv";
+
+            if (dialog.ShowDialog() != DialogResult.OK) return;
+
+            try
+            {
+                StringBuilder csv = new StringBuilder();
+                csv.AppendLine("Date,Reference,Category,Guest / Room,Details,Amount,Status");
+
+                foreach (ReportRow row in _currentRows)
+                {
+                    string amount = row.Amount.HasValue ? row.Amount.Value.ToString("0.00") : "";
+
+                    csv.AppendLine(
+                        Quote(row.Date.ToString("yyyy-MM-dd")) + "," +
+                        Quote(row.RefNo) + "," +
+                        Quote(row.Category) + "," +
+                        Quote(row.GuestOrRoom) + "," +
+                        Quote(row.Details) + "," +
+                        Quote(amount) + "," +
+                        Quote(row.Status));
+                }
+
+                File.WriteAllText(dialog.FileName, csv.ToString(), Encoding.UTF8);
+                MessageBox.Show("Report exported successfully!");
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Could not export the report.\n\n" + ex.Message);
+            }
+        }
+
+        // Puts quotes around a value so commas inside it do not break the CSV columns.
+        private string Quote(string text)
+        {
+            return "\"" + text.Replace("\"", "\"\"") + "\"";
+        }
+
+        // Print is still only a message (same as before).
+        private void btnPrint_Click(object? sender, EventArgs e)
+        {
+            MessageBox.Show("Report summary is ready for printing.", "Print Report");
+        }
+
+        // ---------------------------------------------------------------
+        // Small helpers
+        // ---------------------------------------------------------------
+        private void ConfigureReportGrid()
+        {
+            dgvReport.AutoGenerateColumns = false;
+            dgvReport.ReadOnly = true;
+            dgvReport.AllowUserToAddRows = false;
+
+            colDate.DataPropertyName = nameof(ReportRow.Date);
+            colRefNo.DataPropertyName = nameof(ReportRow.RefNo);
+            colCategory.DataPropertyName = nameof(ReportRow.Category);
+            colGuestOrRoom.DataPropertyName = nameof(ReportRow.GuestOrRoom);
+            colDetails.DataPropertyName = nameof(ReportRow.Details);
+            colAmount.DataPropertyName = nameof(ReportRow.Amount);
+            colStatus.DataPropertyName = nameof(ReportRow.Status);
+
+            colDate.DefaultCellStyle.Format = "MMM dd, yyyy";
+            colAmount.DefaultCellStyle.Format = "₱#,##0.00";
+            colAmount.DefaultCellStyle.NullValue = "-";
+            colAmount.DefaultCellStyle.Alignment = DataGridViewContentAlignment.MiddleRight;
         }
 
         private void LoadFilters()
         {
             dtpFrom.Value = new DateTime(DateTime.Today.Year, DateTime.Today.Month, 1);
-            dtpTo.Value = DateTime.Today.AddDays(1);
+            dtpTo.Value = DateTime.Today;
 
             cmbReportType.Items.Clear();
-            cmbReportType.Items.AddRange(new object[]
-            {
-                "Revenue & Payments",
-                "Reservations Summary",
-                "Room Occupancy"
-            });
+            cmbReportType.Items.Add("Revenue & Payments");
+            cmbReportType.Items.Add("Reservations Summary");
+            cmbReportType.Items.Add("Room Occupancy");
             cmbReportType.SelectedIndex = 0;
 
-            var roomTypes = _roomRepo.GetAllRooms().Select(r => r.RoomType).Distinct().OrderBy(t => t).ToList();
             cmbRoomType.Items.Clear();
             cmbRoomType.Items.Add("All Room Types");
-            foreach (var t in roomTypes) cmbRoomType.Items.Add(t);
+            foreach (string type in _reportRepository.GetRoomTypes())
+            {
+                cmbRoomType.Items.Add(type);
+            }
             cmbRoomType.SelectedIndex = 0;
 
             cmbStatus.Items.Clear();
             cmbStatus.Items.Add("All Status");
-            foreach (var st in Enum.GetNames(typeof(ReservationStatus))) cmbStatus.Items.Add(st);
+            foreach (string status in Enum.GetNames(typeof(ReservationStatus)))
+            {
+                cmbStatus.Items.Add(status);
+            }
             cmbStatus.SelectedIndex = 0;
         }
 
-        private void GenerateReport()
+        // Turns off the filters that do not apply to the chosen report.
+        private void UpdateFilterStates()
         {
-            var rooms = _roomRepo.GetAllRooms();
-            var reservations = _resRepo.GetAllReservation();
-            var payments = _paymentRepo.GetAllPayments();
+            int reportType = cmbReportType.SelectedIndex;
 
-            DateTime from = dtpFrom.Value.Date;
-            DateTime to = dtpTo.Value.Date.AddDays(1).AddTicks(-1);
-
-            // 1. Update Top 4 KPI Cards
-            decimal totalRevenue = payments
-                .Where(p => p.PaymentDate >= from && p.PaymentDate <= to)
-                .Sum(p => p.Amount);
-
-            int totalBookings = reservations
-                .Count(r => r.CheckInDate.Date >= from && r.CheckInDate.Date <= to && r.Status != ReservationStatus.Cancelled);
-
-            int occupiedRooms = rooms.Count(r => r.Status == RoomStatus.Occupied);
-            int availableRooms = rooms.Count(r => r.Status == RoomStatus.Available);
-            double occupancyRate = rooms.Count > 0 ? (occupiedRooms * 100.0 / rooms.Count) : 0;
-
-            lblCardRevenueValue.Text = $"₱{totalRevenue:N2}";
-            lblCardBookingsValue.Text = totalBookings.ToString();
-            lblCardOccupancyValue.Text = $"{occupancyRate:F1}%";
-            lblCardAvailableValue.Text = $"{availableRooms} / {rooms.Count}";
-
-            // 2. Populate Report DataGridView
-            dgvReport.Rows.Clear();
-            string reportType = cmbReportType.SelectedItem?.ToString() ?? "Revenue & Payments";
-            string roomFilter = cmbRoomType.SelectedItem?.ToString() ?? "All Room Types";
-            string statusFilter = cmbStatus.SelectedItem?.ToString() ?? "All Status";
-            string keyword = txtSearch.Text.Trim();
-            if (keyword.StartsWith("Search", StringComparison.OrdinalIgnoreCase)) keyword = "";
-
-            if (reportType == "Revenue & Payments")
-            {
-                lblGridTitle.Text = "Revenue & Payment Transactions";
-                foreach (var p in payments.Where(p => p.PaymentDate >= from && p.PaymentDate <= to))
-                {
-                    var res = reservations.FirstOrDefault(r => r.ReservationID == p.ReservationId);
-                    if (roomFilter != "All Room Types" && res?.RoomType != roomFilter) continue;
-                    if (!string.IsNullOrEmpty(keyword) &&
-                        !p.GuestName.Contains(keyword, StringComparison.OrdinalIgnoreCase) &&
-                        !p.PaymentId.ToString().Contains(keyword)) continue;
-
-                    dgvReport.Rows.Add(
-                        p.PaymentDate.ToString("MMM dd, yyyy"),
-                        $"PAY-{p.PaymentId:D4}",
-                        "Payment",
-                        $"{p.GuestName} (Room {res?.RoomNumber ?? "-"})",
-                        $"Method: {p.PaymentMethod} | Res #{p.ReservationId}",
-                        $"₱{p.Amount:N2}",
-                        "Paid");
-                }
-            }
-            else if (reportType == "Reservations Summary")
-            {
-                lblGridTitle.Text = "Reservations Summary";
-                foreach (var r in reservations.Where(r => r.CheckInDate.Date >= from && r.CheckInDate.Date <= to))
-                {
-                    if (roomFilter != "All Room Types" && r.RoomType != roomFilter) continue;
-                    if (statusFilter != "All Status" && r.Status.ToString() != statusFilter) continue;
-                    if (!string.IsNullOrEmpty(keyword) &&
-                        !r.GuestName.Contains(keyword, StringComparison.OrdinalIgnoreCase) &&
-                        !r.RoomNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase)) continue;
-
-                    dgvReport.Rows.Add(
-                        r.CheckInDate.ToString("MMM dd, yyyy"),
-                        $"RES-{r.ReservationID:D4}",
-                        r.RoomType,
-                        $"{r.GuestName} (Room {r.RoomNumber})",
-                        $"{r.CheckInDate:MMM dd} - {r.CheckOutDate:MMM dd} ({r.NumberOfGuests} guests)",
-                        $"₱{r.TotalAmount:N2}",
-                        r.Status.ToString());
-                }
-            }
-            else
-            {
-                lblGridTitle.Text = "Room Inventory & Occupancy";
-                foreach (var rm in rooms)
-                {
-                    if (roomFilter != "All Room Types" && rm.RoomType != roomFilter) continue;
-                    if (!string.IsNullOrEmpty(keyword) &&
-                        !rm.RoomNumber.Contains(keyword, StringComparison.OrdinalIgnoreCase) &&
-                        !rm.RoomType.Contains(keyword, StringComparison.OrdinalIgnoreCase)) continue;
-
-                    dgvReport.Rows.Add(
-                        DateTime.Today.ToString("MMM dd, yyyy"),
-                        $"RM-{rm.RoomNumber}",
-                        rm.RoomType,
-                        $"Room {rm.RoomNumber} (Max {rm.MaxOccupancy} pax)",
-                        rm.Description ?? "Standard room",
-                        "-",
-                        rm.Status.ToString());
-                }
-            }
+            cmbStatus.Enabled = (reportType == 1);    // status only applies to reservations
+            dtpFrom.Enabled = (reportType != 2);      // occupancy shows "right now", so no dates
+            dtpTo.Enabled = (reportType != 2);
         }
-
-        private void ExportCsv()
-        {
-            if (dgvReport.Rows.Count == 0)
-            {
-                MessageBox.Show("No report rows to export.", "Export", MessageBoxButtons.OK, MessageBoxIcon.Information);
-                return;
-            }
-
-            using SaveFileDialog sfd = new()
-            {
-                Filter = "CSV File (*.csv)|*.csv",
-                FileName = $"StaySync_Report_{DateTime.Now:yyyyMMdd}.csv"
-            };
-            if (sfd.ShowDialog() != DialogResult.OK) return;
-
-            var sb = new StringBuilder();
-            sb.AppendLine("Date,Reference,Category,Guest / Room,Details,Amount,Status");
-            foreach (DataGridViewRow row in dgvReport.Rows)
-            {
-                if (row.IsNewRow) continue;
-                var cells = row.Cells.Cast<DataGridViewCell>().Select(c => $"\"{c.Value}\"");
-                sb.AppendLine(string.Join(",", cells));
-            }
-            File.WriteAllText(sfd.FileName, sb.ToString());
-            MessageBox.Show("Report exported successfully!", "Export Complete", MessageBoxButtons.OK, MessageBoxIcon.Information);
-        }
-
-        // Designer event hooks (if wired)
-        private void Reports_Load(object? sender, EventArgs e) => GenerateReport();
-        private void btnBack_Click(object? sender, EventArgs e) => this.Close();
-        private void btnGenerate_Click(object? sender, EventArgs e) => GenerateReport();
-        private void txtSearch_TextChanged(object? sender, EventArgs e) => GenerateReport();
-        private void dgvReport_CellContentClick(object? sender, DataGridViewCellEventArgs e) { }
-        private void btnExport_Click(object? sender, EventArgs e) => ExportCsv();
-        private void btnPrint_Click(object? sender, EventArgs e) => MessageBox.Show("Report summary is ready for printing.", "Print Report", MessageBoxButtons.OK, MessageBoxIcon.Information);
-
     }
 }
