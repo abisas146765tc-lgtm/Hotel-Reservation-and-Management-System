@@ -19,6 +19,7 @@ namespace Hotel_Reservation_and_Management_System
         private readonly ReservationRepository _resRepo = new();
         private readonly RoomRepository _roomRepo = new();
         private readonly BillRepository _billRepo = new();
+        private readonly IPaymentRepository _paymentRepo = RepositoryFactory.CreatePaymentRepository();
         private List<Reservation> _checkedInReservations = new();
         private List<Room> _allRooms = new();
 
@@ -161,7 +162,7 @@ namespace Hotel_Reservation_and_Management_System
 
             var bill = _billRepo.GetByReservationId(resId);
             var charges = ComputeCharges(res, extra, bill);
-            decimal paid = PaymentRepository.GetTotalPaid(resId);
+            decimal paid = _paymentRepo.GetTotalPaid(resId);
             decimal due = Math.Max(0, charges.Total - paid);
             txtTotalDue.Text = due.ToString("F2");
         }
@@ -204,7 +205,7 @@ namespace Hotel_Reservation_and_Management_System
 
             var existingBill = _billRepo.GetByReservationId(resId);
             var charges = ComputeCharges(res, extra, existingBill);
-            decimal paid = PaymentRepository.GetTotalPaid(resId);
+            decimal paid = _paymentRepo.GetTotalPaid(resId);
             decimal balanceDue = Math.Max(0, charges.Total - paid);
 
             decimal paymentAmount = 0;
