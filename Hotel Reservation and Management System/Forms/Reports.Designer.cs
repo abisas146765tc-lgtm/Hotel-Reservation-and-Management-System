@@ -438,7 +438,8 @@ namespace Hotel_Reservation_and_Management_System
             dgvReport.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
             dgvReport.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvReport.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvReport.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvReport.ScrollBars = ScrollBars.Both;
             dgvReport.BackgroundColor = Color.White;
             dgvReport.BorderStyle = BorderStyle.None;
             dgvReport.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -447,6 +448,7 @@ namespace Hotel_Reservation_and_Management_System
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvReport.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvReport.ColumnHeadersHeight = 42;
             dgvReport.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
@@ -618,7 +620,7 @@ namespace Hotel_Reservation_and_Management_System
             lblCardRevenueValue.Name = "lblCardRevenueValue";
             lblCardRevenueValue.Size = new Size(88, 37);
             lblCardRevenueValue.TabIndex = 0;
-            lblCardRevenueValue.Text = "$0.00";
+            lblCardRevenueValue.Text = "₱0.00";
             // 
             // lblCardRevenueTitle
             // 

@@ -466,7 +466,8 @@ namespace Hotel_Reservation_and_Management_System
             dgvGuests.AllowUserToResizeRows = false;
             dataGridViewCellStyle4.BackColor = Color.FromArgb(248, 250, 252);
             dgvGuests.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle4;
-            dgvGuests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvGuests.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvGuests.ScrollBars = ScrollBars.Both;
             dgvGuests.BackgroundColor = Color.White;
             dgvGuests.BorderStyle = BorderStyle.None;
             dgvGuests.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -475,6 +476,7 @@ namespace Hotel_Reservation_and_Management_System
             dataGridViewCellStyle5.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle5.ForeColor = Color.White;
             dataGridViewCellStyle5.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle5.WrapMode = DataGridViewTriState.False;
             dgvGuests.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle5;
             dgvGuests.ColumnHeadersHeight = 42;
             dgvGuests.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;

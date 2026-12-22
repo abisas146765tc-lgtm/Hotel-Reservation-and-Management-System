@@ -85,6 +85,105 @@ namespace Hotel_Reservation_and_Management_System.Data
             return ratePlans;
         }
 
+        // SEARCH RATE PLANS (partial match)
+        public List<RatePlan> Search(string keyword)
+        {
+            List<RatePlan> ratePlans = new();
+
+            using var connection = Database.GetConnection();
+
+            string query = @"
+                SELECT * FROM RatePlans
+                WHERE RoomType LIKE @keyword
+                   OR Season LIKE @keyword
+                   OR Status LIKE @keyword
+                   OR Description LIKE @keyword";
+
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@keyword", "%" + keyword + "%");
+
+            connection.Open();
+            using var reader = command.ExecuteReader();
+
+            while (reader.Read())
+            {
+                ratePlans.Add(MapRatePlan(reader));
+            }
+
+            return ratePlans;
+        }
+
+        // GET ACTIVE RATE PLAN FOR A ROOM TYPE ON A SPECIFIC DATE
+        // Seasonal/non-Regular plans take priority over Regular; newest RateId wins ties.
+        public RatePlan? GetActiveRate(string roomType, DateTime date)
+        {
+            using var connection = Database.GetConnection();
+
+            string query = @"
+                SELECT TOP 1 * FROM RatePlans
+                WHERE RoomType = @roomType
+                  AND Status = 'Active'
+                  AND CAST(@date AS DATE) BETWEEN CAST(EffectiveFrom AS DATE) AND CAST(EffectiveTo AS DATE)
+                ORDER BY
+                    CASE WHEN Season = 'Regular' THEN 1 ELSE 0 END,
+                    RateId DESC";
+
+            using var command = new SqlCommand(query, connection);
+            command.Parameters.AddWithValue("@roomType", roomType);
+            command.Parameters.AddWithValue("@date", date.Date);
+
+            connection.Open();
+            using var reader = command.ExecuteReader();
+
+            if (reader.Read())
+            {
+                return MapRatePlan(reader);
+            }
+
+            return null;
+        }
+
+        // CALCULATE TOTAL ROOM CHARGE ACROSS A STAY USING ACTIVE RATE PLANS
+        // Applies WeekendSurcharge (%) on Saturday and Sunday nights.
+        // Returns null if any night has no active rate plan configured.
+        public decimal? CalculateStayTotal(string roomType, DateTime checkIn, DateTime checkOut)
+        {
+            DateTime start = checkIn.Date;
+            DateTime end = checkOut.Date <= start ? start.AddDays(1) : checkOut.Date;
+
+            var activePlans = GetByRoomType(roomType)
+                .Where(p => p.Status == RateStatus.Active)
+                .ToList();
+
+            decimal total = 0m;
+            for (DateTime night = start; night < end; night = night.AddDays(1))
+            {
+                var plan = activePlans
+                    .Where(p => night >= p.EffectiveFrom.Date && night <= p.EffectiveTo.Date)
+                    .OrderBy(p => string.Equals(p.Season, "Regular", StringComparison.OrdinalIgnoreCase) ? 1 : 0)
+                    .ThenByDescending(p => p.RateId)
+                    .FirstOrDefault();
+
+                if (plan == null)
+                    return null;
+
+                total += GetNightlyRate(plan, night);
+            }
+
+            return total;
+        }
+
+        // Compute the effective rate for a single night from a RatePlan.
+        public static decimal GetNightlyRate(RatePlan plan, DateTime night)
+        {
+            bool isWeekend = night.DayOfWeek == DayOfWeek.Saturday || night.DayOfWeek == DayOfWeek.Sunday;
+            decimal rate = isWeekend
+                ? plan.BaseRate * (1m + plan.WeekendSurcharge / 100m)
+                : plan.BaseRate;
+
+            return Math.Round(rate, 2, MidpointRounding.AwayFromZero);
+        }
+
         // ADD RATE PLAN
         public void AddRatePlan(RatePlan ratePlan)
         {

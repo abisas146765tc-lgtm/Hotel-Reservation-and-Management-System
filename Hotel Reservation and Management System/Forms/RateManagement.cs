@@ -41,11 +41,17 @@ namespace Hotel_Reservation_and_Management_System
             }
             else
             {
+                if (!decimal.TryParse(txtBaseRate.Text.Trim(), out decimal baseRate) || baseRate <= 0)
+                {
+                    MessageBox.Show("Please enter a valid positive Base Rate.");
+                    return;
+                }
+
                 RatePlan ratePlan = new RatePlan();
 
                 ratePlan.RoomType = cmbRoomType.Text;
                 ratePlan.Season = cmbSeason.Text;
-                ratePlan.BaseRate = decimal.Parse(txtBaseRate.Text);
+                ratePlan.BaseRate = baseRate;
                 ratePlan.WeekendSurcharge = nudWeekendSurcharge.Value;
                 ratePlan.EffectiveFrom = dtpEffectiveFrom.Value;
                 ratePlan.EffectiveTo = dtpEffectiveTo.Value;
@@ -174,7 +180,7 @@ namespace Hotel_Reservation_and_Management_System
             }
             else
             {
-                dgvRates.DataSource = _rateRepository.GetByRoomType(keyword);
+                dgvRates.DataSource = _rateRepository.Search(keyword);
             }
         }
         private void ClearForm()
@@ -188,7 +194,7 @@ namespace Hotel_Reservation_and_Management_System
             nudWeekendSurcharge.Value = 0;
             dtpEffectiveFrom.Value = DateTime.Today;
             dtpEffectiveTo.Value = DateTime.Today;
-            cmbStatus.SelectedItem = RateStatus.Active;
+            cmbStatus.SelectedItem = RateStatus.Active.ToString();
             txtDescription.Clear();
 
             btnSave.Text = "Save Rate";

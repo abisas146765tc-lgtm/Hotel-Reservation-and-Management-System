@@ -15,6 +15,7 @@ namespace Hotel_Reservation_and_Management_System
     {
         private readonly IUserRepository _userRepository = RepositoryFactory.CreateUserRepository();
         private readonly IRoomRepository _roomRepository = RepositoryFactory.CreateRoomRepository();
+        private readonly IRateRepository _rateRepository = RepositoryFactory.CreateRateRepository();
 
         private Label lblNavHome = null!;
         private Label lblNavRooms = null!;
@@ -241,7 +242,8 @@ namespace Hotel_Reservation_and_Management_System
                 AllowUserToDeleteRows = false,
                 RowHeadersVisible = false,
                 SelectionMode = DataGridViewSelectionMode.FullRowSelect,
-                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill,
+                AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells,
+                ScrollBars = ScrollBars.Both,
                 BackgroundColor = Color.FromArgb(15, 23, 42),
                 BorderStyle = BorderStyle.None,
                 EnableHeadersVisualStyles = false
@@ -250,6 +252,7 @@ namespace Hotel_Reservation_and_Management_System
             dgvPublicRooms.ColumnHeadersDefaultCellStyle.BackColor = Color.FromArgb(30, 41, 59);
             dgvPublicRooms.ColumnHeadersDefaultCellStyle.ForeColor = Color.White;
             dgvPublicRooms.ColumnHeadersDefaultCellStyle.Font = new Font("Segoe UI", 9.5F, FontStyle.Bold);
+            dgvPublicRooms.ColumnHeadersDefaultCellStyle.WrapMode = DataGridViewTriState.False;
             dgvPublicRooms.ColumnHeadersHeight = 36;
 
             dgvPublicRooms.DefaultCellStyle.BackColor = Color.FromArgb(15, 23, 42);
@@ -276,21 +279,14 @@ namespace Hotel_Reservation_and_Management_System
             RoundControl(btnGoLogin, 14);
         }
 
-        private decimal GetRoomRate(int roomId)
-        {
-            using var conn = Database.GetConnection();
-            using var cmd = new SqlCommand("SELECT RatePerNight FROM Rooms WHERE RoomId = @id", conn);
-            cmd.Parameters.AddWithValue("@id", roomId);
-            conn.Open();
-            var result = cmd.ExecuteScalar();
-            return result != null && result != DBNull.Value ? Convert.ToDecimal(result) : 1500m;
-        }
-
         private void LoadPublicRooms()
         {
             try
             {
                 var rooms = _roomRepository.GetAllRooms();
+                var plans = _rateRepository.GetRatePlans();
+                DateTime today = DateTime.Today;
+
                 if (cmbPublicRoomFilter.Items.Count <= 1)
                 {
                     foreach (var t in rooms.Select(r => r.RoomType).Distinct().OrderBy(t => t))
@@ -307,12 +303,24 @@ namespace Hotel_Reservation_and_Management_System
                 dgvPublicRooms.Rows.Clear();
                 foreach (var r in filtered)
                 {
-                    decimal rate = GetRoomRate(r.RoomId);
+                    var activePlan = plans
+                        .Where(p => p.Status == RateStatus.Active &&
+                                    string.Equals(p.RoomType, r.RoomType, StringComparison.OrdinalIgnoreCase) &&
+                                    today >= p.EffectiveFrom.Date &&
+                                    today <= p.EffectiveTo.Date)
+                        .OrderBy(p => string.Equals(p.Season, "Regular", StringComparison.OrdinalIgnoreCase) ? 1 : 0)
+                        .ThenByDescending(p => p.RateId)
+                        .FirstOrDefault();
+
+                    string rateDisplay = activePlan != null
+                        ? $"₱{RateRepository.GetNightlyRate(activePlan, today):N2}"
+                        : "N/A";
+
                     dgvPublicRooms.Rows.Add(
                         r.RoomNumber,
                         r.RoomType,
                         $"{r.MaxOccupancy} pax",
-                        $"₱{rate:N2}",
+                        rateDisplay,
                         r.Status.ToString(),
                         r.Description ?? "Standard amenities included");
                 }

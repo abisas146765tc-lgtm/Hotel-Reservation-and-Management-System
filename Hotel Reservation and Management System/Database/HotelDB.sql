@@ -52,7 +52,6 @@ CREATE TABLE Rooms (
     RoomType NVARCHAR(50) NOT NULL,
     RoomStatus NVARCHAR(30) NOT NULL DEFAULT 'Available',
     MaxOccupancy INT NOT NULL DEFAULT 2,
-    RatePerNight DECIMAL(10, 2) NOT NULL DEFAULT 1500.00,
     Description NVARCHAR(255) NULL
 );
 
@@ -114,18 +113,21 @@ CREATE TABLE Payments (
 );
 GO
 
-INSERT INTO Rooms (RoomNumber, RoomType, RoomStatus, MaxOccupancy, RatePerNight, Description)
+INSERT INTO Rooms (RoomNumber, RoomType, RoomStatus, MaxOccupancy, Description)
 VALUES
-('101', 'Standard Single', 'Available', 1, 1500.00, 'Cozy single room with city view'),
-('102', 'Standard Double', 'Available', 2, 2200.00, 'Comfortable double bed room'),
-('201', 'Deluxe King', 'Available', 2, 3500.00, 'Spacious deluxe room with king bed'),
-('202', 'Family Suite', 'Available', 4, 5000.00, 'Two-bedroom suite ideal for families'),
-('301', 'Presidential Suite', 'Available', 6, 8500.00, 'Luxury penthouse suite with panoramic view');
+('101', 'Standard Single', 'Available', 1, 'Cozy single room with city view'),
+('102', 'Standard Double', 'Available', 2, 'Comfortable double bed room'),
+('201', 'Deluxe King', 'Available', 2, 'Spacious deluxe room with king bed'),
+('202', 'Family Suite', 'Available', 4, 'Two-bedroom suite ideal for families'),
+('301', 'Presidential Suite', 'Available', 6, 'Luxury penthouse suite with panoramic view');
 
 INSERT INTO RatePlans (RoomType, Season, BaseRate, WeekendSurcharge, EffectiveFrom, EffectiveTo, Status, Description)
 VALUES
-('Standard Single', 'Regular', 1500.00, 15.00, '2026-01-01', '2026-12-31', 'Active', 'Standard weekday/weekend rate'),
-('Deluxe King', 'Regular', 3500.00, 20.00, '2026-01-01', '2026-12-31', 'Active', 'Deluxe king room rate');
+('Standard Single', 'Regular', 1500.00, 15.00, '2026-01-01', '2027-12-31', 'Active', 'Standard weekday/weekend rate'),
+('Standard Double', 'Regular', 2200.00, 15.00, '2026-01-01', '2027-12-31', 'Active', 'Standard double weekday/weekend rate'),
+('Deluxe King', 'Regular', 3500.00, 20.00, '2026-01-01', '2027-12-31', 'Active', 'Deluxe king room rate'),
+('Family Suite', 'Regular', 5000.00, 20.00, '2026-01-01', '2027-12-31', 'Active', 'Family suite weekday/weekend rate'),
+('Presidential Suite', 'Regular', 8500.00, 25.00, '2026-01-01', '2027-12-31', 'Active', 'Presidential suite weekday/weekend rate');
 
 INSERT INTO Guests (Name, Email, Phone, IdNumber, Classification)
 VALUES ('Juan Dela Cruz', 'juan@email.com', '09171234567', 'P1234567A', 'Regular');
@@ -133,3 +135,5 @@ VALUES ('Juan Dela Cruz', 'juan@email.com', '09171234567', 'P1234567A', 'Regular
 INSERT INTO PromoCodes (Code, DiscountType, DiscountValue, ExpiryDate, IsActive)
 VALUES ('WELCOME20', 'Percentage', 20.00, '2026-12-31', 1);
 GO
+
+

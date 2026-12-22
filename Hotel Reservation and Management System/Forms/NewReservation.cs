@@ -3,9 +3,10 @@ using System.Collections.Generic;
 using System.Drawing;
 using System.Linq;
 using System.Windows.Forms;
+using Hotel_Reservation_and_Management_System.Configuration;
 using Hotel_Reservation_and_Management_System.Data;
+using Hotel_Reservation_and_Management_System.Interface;
 using Hotel_Reservation_and_Management_System.Models;
-using Microsoft.Data.SqlClient;
 
 namespace Hotel_Reservation_and_Management_System
 {
@@ -17,6 +18,7 @@ namespace Hotel_Reservation_and_Management_System
         private readonly RoomRepository _roomRepo = new();
         private readonly GuestRepository _guestRepo = new();
         private readonly ReservationRepository _resRepo = new();
+        private readonly IRateRepository _rateRepo = RepositoryFactory.CreateRateRepository();
         private List<Room> _allRooms = new();
         private bool _loading; // stops the date/combo events from firing while we set values in code
 
@@ -123,14 +125,17 @@ namespace Hotel_Reservation_and_Management_System
                 cmbRoomNumber.SelectedIndex = 0;
         }
 
-        private decimal GetRoomRate(int roomId)
+        private RatePlan? FindActivePlan(List<RatePlan> plans, string roomType, DateTime date)
         {
-            using var conn = Database.GetConnection();
-            using var cmd = new SqlCommand("SELECT RatePerNight FROM Rooms WHERE RoomId = @id", conn);
-            cmd.Parameters.AddWithValue("@id", roomId);
-            conn.Open();
-            var result = cmd.ExecuteScalar();
-            return result != null && result != DBNull.Value ? Convert.ToDecimal(result) : 1500m;
+            DateTime target = date.Date;
+            return plans
+                .Where(p => p.Status == RateStatus.Active &&
+                            string.Equals(p.RoomType, roomType, StringComparison.OrdinalIgnoreCase) &&
+                            target >= p.EffectiveFrom.Date &&
+                            target <= p.EffectiveTo.Date)
+                .OrderBy(p => string.Equals(p.Season, "Regular", StringComparison.OrdinalIgnoreCase) ? 1 : 0)
+                .ThenByDescending(p => p.RateId)
+                .FirstOrDefault();
         }
 
         private void RefreshGrid()
@@ -141,6 +146,9 @@ namespace Hotel_Reservation_and_Management_System
 
             string filterType = cmbFilterRoomType.SelectedItem?.ToString() ?? "All Types";
 
+            var plans = _rateRepo.GetRatePlans();
+            DateTime checkIn = dtpCheckIn.Value.Date;
+
             var filtered = GetBookableRooms().Where(r =>
                 (filterType == "All Types" || r.RoomType == filterType) &&
                 (string.IsNullOrEmpty(search) ||
@@ -149,12 +157,16 @@ namespace Hotel_Reservation_and_Management_System
 
             foreach (var room in filtered)
             {
-                decimal rate = GetRoomRate(room.RoomId);
+                var plan = FindActivePlan(plans, room.RoomType, checkIn);
+                string rateDisplay = plan != null
+                    ? $"{Peso}{RateRepository.GetNightlyRate(plan, checkIn):N2}"
+                    : "No Rate Plan";
+
                 dgvRooms.Rows.Add(
                     room.RoomNumber,
                     room.RoomType,
                     room.MaxOccupancy,
-                    $"{Peso}{rate:N2}",
+                    rateDisplay,
                     "Available",
                     room.Description ?? "");
             }
@@ -220,6 +232,16 @@ namespace Hotel_Reservation_and_Management_System
                 return;
             }
 
+            // Look up active rate plan(s) for the entire stay before saving or creating a guest record.
+            decimal? calculatedTotal = _rateRepo.CalculateStayTotal(room.RoomType, dtpCheckIn.Value.Date, dtpCheckOut.Value.Date);
+            if (calculatedTotal == null)
+            {
+                MessageBox.Show(
+                    $"No active rate plan is configured for \"{room.RoomType}\" covering {dtpCheckIn.Value:MMM dd, yyyy} to {dtpCheckOut.Value:MMM dd, yyyy}.\n\nPlease configure a rate plan in Rate Management first.",
+                    "Missing Rate Plan", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                return;
+            }
+
             // Final check right before saving (another receptionist may have booked it a moment ago).
             if (!_resRepo.IsRoomAvailable(room.RoomId, dtpCheckIn.Value, dtpCheckOut.Value))
             {
@@ -255,7 +277,7 @@ namespace Hotel_Reservation_and_Management_System
                 }
 
                 int nights = Math.Max((dtpCheckOut.Value.Date - dtpCheckIn.Value.Date).Days, 1);
-                decimal total = GetRoomRate(room.RoomId) * nights;
+                decimal total = calculatedTotal.Value;
 
                 _resRepo.Add(new Reservation
                 {
