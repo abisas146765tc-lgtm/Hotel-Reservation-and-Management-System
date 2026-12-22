@@ -315,7 +315,7 @@ namespace Hotel_Reservation_and_Management_System
             lblRoomCharges.Name = "lblRoomCharges";
             lblRoomCharges.Size = new Size(261, 24);
             lblRoomCharges.TabIndex = 6;
-            lblRoomCharges.Text = "Room Charges ($)";
+            lblRoomCharges.Text = "Room Charges (₱)";
             lblRoomCharges.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtRoomCharges
@@ -338,7 +338,7 @@ namespace Hotel_Reservation_and_Management_System
             lblServiceCharges.Name = "lblServiceCharges";
             lblServiceCharges.Size = new Size(261, 24);
             lblServiceCharges.TabIndex = 8;
-            lblServiceCharges.Text = "Additional Services / Extras ($)";
+            lblServiceCharges.Text = "Additional Services / Extras (₱)";
             lblServiceCharges.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtServiceCharges
@@ -360,7 +360,7 @@ namespace Hotel_Reservation_and_Management_System
             lblDiscount.Name = "lblDiscount";
             lblDiscount.Size = new Size(261, 24);
             lblDiscount.TabIndex = 10;
-            lblDiscount.Text = "Discount ($)";
+            lblDiscount.Text = "Discount (₱)";
             lblDiscount.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtDiscount
@@ -382,7 +382,7 @@ namespace Hotel_Reservation_and_Management_System
             lblTax.Name = "lblTax";
             lblTax.Size = new Size(261, 24);
             lblTax.TabIndex = 12;
-            lblTax.Text = "Tax / VAT ($)";
+            lblTax.Text = "Tax / VAT (₱)";
             lblTax.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtTax
@@ -405,7 +405,7 @@ namespace Hotel_Reservation_and_Management_System
             lblTotalAmount.Name = "lblTotalAmount";
             lblTotalAmount.Size = new Size(261, 24);
             lblTotalAmount.TabIndex = 14;
-            lblTotalAmount.Text = "Grand Total ($)";
+            lblTotalAmount.Text = "Grand Total (₱)";
             lblTotalAmount.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtTotalAmount
@@ -574,7 +574,8 @@ namespace Hotel_Reservation_and_Management_System
             dgvInvoices.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
             dgvInvoices.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvInvoices.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvInvoices.ScrollBars = ScrollBars.Both;
             dgvInvoices.BackgroundColor = Color.White;
             dgvInvoices.BorderStyle = BorderStyle.None;
             dgvInvoices.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -583,6 +584,7 @@ namespace Hotel_Reservation_and_Management_System
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvInvoices.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvInvoices.ColumnHeadersHeight = 42;
             dgvInvoices.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;

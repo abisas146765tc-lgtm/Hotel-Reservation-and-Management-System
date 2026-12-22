@@ -382,7 +382,7 @@ namespace Hotel_Reservation_and_Management_System
             lblDeposit.Name = "lblDeposit";
             lblDeposit.Size = new Size(564, 36);
             lblDeposit.TabIndex = 12;
-            lblDeposit.Text = "Security Deposit ($)";
+            lblDeposit.Text = "Security Deposit (₱)";
             lblDeposit.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtDeposit
@@ -510,7 +510,8 @@ namespace Hotel_Reservation_and_Management_System
             dgvArrivals.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
             dgvArrivals.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvArrivals.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvArrivals.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvArrivals.ScrollBars = ScrollBars.Both;
             dgvArrivals.BackgroundColor = Color.White;
             dgvArrivals.BorderStyle = BorderStyle.None;
             dgvArrivals.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -519,6 +520,7 @@ namespace Hotel_Reservation_and_Management_System
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvArrivals.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvArrivals.ColumnHeadersHeight = 42;
             dgvArrivals.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;

@@ -264,7 +264,7 @@ namespace Hotel_Reservation_and_Management_System
             cmbRoomType.DropDownStyle = ComboBoxStyle.DropDownList;
             cmbRoomType.Font = new Font("Segoe UI", 10.5F);
             cmbRoomType.FormattingEnabled = true;
-            cmbRoomType.Items.AddRange(new object[] { "Single", "Double", "Suite", "Deluxe", "Family", "Penthouse" });
+            cmbRoomType.Items.AddRange(new object[] { "Standard Single", "Standard Double", "Deluxe King", "Family Suite", "Presidential Suite" });
             cmbRoomType.Location = new Point(3, 87);
             cmbRoomType.Name = "cmbRoomType";
             cmbRoomType.Size = new Size(375, 27);
@@ -303,7 +303,7 @@ namespace Hotel_Reservation_and_Management_System
             lblBaseRate.Name = "lblBaseRate";
             lblBaseRate.Size = new Size(375, 24);
             lblBaseRate.TabIndex = 6;
-            lblBaseRate.Text = "Base Nightly Rate ($)";
+            lblBaseRate.Text = "Base Nightly Rate (₱)";
             lblBaseRate.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtBaseRate
@@ -312,7 +312,7 @@ namespace Hotel_Reservation_and_Management_System
             txtBaseRate.Font = new Font("Segoe UI", 10.5F);
             txtBaseRate.Location = new Point(3, 207);
             txtBaseRate.Name = "txtBaseRate";
-            txtBaseRate.PlaceholderText = "e.g. 120.00";
+            txtBaseRate.PlaceholderText = "e.g. 1500.00";
             txtBaseRate.Size = new Size(375, 26);
             txtBaseRate.TabIndex = 7;
             // 
@@ -536,7 +536,8 @@ namespace Hotel_Reservation_and_Management_System
             dgvRates.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
             dgvRates.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvRates.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvRates.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvRates.ScrollBars = ScrollBars.Both;
             dgvRates.BackgroundColor = Color.White;
             dgvRates.BorderStyle = BorderStyle.None;
             dgvRates.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -545,6 +546,7 @@ namespace Hotel_Reservation_and_Management_System
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvRates.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvRates.ColumnHeadersHeight = 42;
             dgvRates.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
@@ -595,7 +597,7 @@ namespace Hotel_Reservation_and_Management_System
             // colBaseRate
             // 
             colBaseRate.FillWeight = 80F;
-            colBaseRate.HeaderText = "Base Rate";
+            colBaseRate.HeaderText = "Base Rate (₱)";
             colBaseRate.Name = "colBaseRate";
             colBaseRate.ReadOnly = true;
             // 

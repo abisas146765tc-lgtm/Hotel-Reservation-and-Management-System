@@ -364,7 +364,7 @@ namespace Hotel_Reservation_and_Management_System
             lblRoomCharges.Name = "lblRoomCharges";
             lblRoomCharges.Size = new Size(564, 36);
             lblRoomCharges.TabIndex = 10;
-            lblRoomCharges.Text = "Room Charges ($)";
+            lblRoomCharges.Text = "Room Charges (₱)";
             lblRoomCharges.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtRoomCharges
@@ -389,7 +389,7 @@ namespace Hotel_Reservation_and_Management_System
             lblExtraCharges.Name = "lblExtraCharges";
             lblExtraCharges.Size = new Size(564, 36);
             lblExtraCharges.TabIndex = 12;
-            lblExtraCharges.Text = "Extra Charges / Damages ($)";
+            lblExtraCharges.Text = "Extra Charges / Damages (₱)";
             lblExtraCharges.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtExtraCharges
@@ -413,7 +413,7 @@ namespace Hotel_Reservation_and_Management_System
             lblTotalDue.Name = "lblTotalDue";
             lblTotalDue.Size = new Size(564, 36);
             lblTotalDue.TabIndex = 14;
-            lblTotalDue.Text = "Total Amount Due ($)";
+            lblTotalDue.Text = "Total Amount Due (₱)";
             lblTotalDue.TextAlign = ContentAlignment.BottomLeft;
             // 
             // txtTotalDue
@@ -563,7 +563,8 @@ namespace Hotel_Reservation_and_Management_System
             dgvCheckedIn.AllowUserToResizeRows = false;
             dataGridViewCellStyle1.BackColor = Color.FromArgb(248, 250, 252);
             dgvCheckedIn.AlternatingRowsDefaultCellStyle = dataGridViewCellStyle1;
-            dgvCheckedIn.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.Fill;
+            dgvCheckedIn.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.AllCells;
+            dgvCheckedIn.ScrollBars = ScrollBars.Both;
             dgvCheckedIn.BackgroundColor = Color.White;
             dgvCheckedIn.BorderStyle = BorderStyle.None;
             dgvCheckedIn.CellBorderStyle = DataGridViewCellBorderStyle.SingleHorizontal;
@@ -572,6 +573,7 @@ namespace Hotel_Reservation_and_Management_System
             dataGridViewCellStyle2.Font = new Font("Segoe UI", 10F, FontStyle.Bold);
             dataGridViewCellStyle2.ForeColor = Color.White;
             dataGridViewCellStyle2.Padding = new Padding(6, 0, 6, 0);
+            dataGridViewCellStyle2.WrapMode = DataGridViewTriState.False;
             dgvCheckedIn.ColumnHeadersDefaultCellStyle = dataGridViewCellStyle2;
             dgvCheckedIn.ColumnHeadersHeight = 42;
             dgvCheckedIn.ColumnHeadersHeightSizeMode = DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
